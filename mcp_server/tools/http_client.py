@@ -51,7 +51,7 @@ def openalex_api_key() -> str | None:
 
 def polite_headers(extra: dict[str, str] | None = None) -> dict[str, str]:
     headers = {
-        "User-Agent": f"MedStoryMCP/0.5 (https://github.com/your-org/medstory-agent; mailto:{contact_email()})",
+        "User-Agent": f"MedStoryMCP/0.6 (https://github.com/lauyeehow1986-hub/medstory-agent; mailto:{contact_email()})",
         "Accept": "application/json, application/xml, text/html;q=0.9, */*;q=0.8",
     }
     if extra:

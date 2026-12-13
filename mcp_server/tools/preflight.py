@@ -114,7 +114,7 @@ async def run_preflight_check(
       - Runtime & optional tooling (Python 3.12+, uv, node, npx, httpx, fastmcp, trafilatura, textstat, kokoro, piper)
       - Environment keys (MEDSTORY_CONTACT_EMAIL, NCBI_API_KEY, OPENALEX_API_KEY)
       - Templates, server.json (<=100 char desc + README mcp-name marker), fastmcp.json
-      - 10-case Clinical Safety & Accessibility Eval Harness
+      - 14-case Clinical Safety & Accessibility Eval Harness
       - Optional live latency/HTTP reachability probe across all 6 biomedical APIs
     """
     env_status = {
@@ -165,7 +165,7 @@ async def run_preflight_check(
 def cli_main() -> None:
     parser = argparse.ArgumentParser(description="MedStory v0.6 Pre-Flight Readiness Audit")
     parser.add_argument("--live-network", action="store_true", help="Probe all 6 live biomedical APIs over HTTPS")
-    parser.add_argument("--skip-eval", action="store_true", help="Skip 10-case clinical safety eval harness")
+    parser.add_argument("--skip-eval", action="store_true", help="Skip 14-case clinical safety eval harness")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON")
     args = parser.parse_args()
 

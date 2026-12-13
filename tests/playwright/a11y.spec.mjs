@@ -115,6 +115,19 @@ test.describe("MedStory v0.6 Zero-CDN Offline, Clinic Handout, WCAG 2.2 AA & Dys
       await page.selectOption("#locale-select", "ar");
       const dir = await page.evaluate(() => document.documentElement.dir);
       expect(dir).toBe("rtl");
+
+      await page.focus("#d3-icon-array");
+      await page.keyboard.press("Home");
+      const box0 = await page.locator("#d3-icon-array .icon-cell-focused").boundingBox();
+      await page.keyboard.press("ArrowLeft");
+      const box1 = await page.locator("#d3-icon-array .icon-cell-focused").boundingBox();
+      expect(box0).not.toBeNull();
+      expect(box1).not.toBeNull();
+      expect(box1.x).toBeLessThan(box0.x);
+      const arReadout = await page.locator("#icon-array-live-cell").textContent();
+      expect(arReadout).toContain("2");
+      await page.keyboard.press("Home");
+
       const rtlScan = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();

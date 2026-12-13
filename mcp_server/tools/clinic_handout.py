@@ -225,6 +225,7 @@ def build_static_icon_array_svg(
     tx_per_100: int,
     adverse_per_100: int = 0,
     caption_template: str | None = None,
+    direction: str = "ltr",
 ) -> str:
     """Builds a print-safe, color-blind-safe 4-shape 100-person SVG array for the A4 clinic handout."""
     prevented = max(0, ctrl_per_100 - tx_per_100)
@@ -236,7 +237,8 @@ def build_static_icon_array_svg(
     shapes: list[str] = []
     for i in range(100):
         r, c = divmod(i, 10)
-        cx = pad + c * cell + cell // 2
+        vis_c = (9 - c) if direction == "rtl" else c
+        cx = pad + vis_c * cell + cell // 2
         cy = pad + r * cell + cell // 2
         if i < still:
             shapes.append(f'<rect x="{cx - 6}" y="{cy - 6}" width="12" height="12" fill="#a62639" stroke="#181c20" stroke-width="1"/>')
@@ -291,6 +293,7 @@ def generate_clinic_handout(
         tx_per_100=arr.treatment_events_per_denom,
         adverse_per_100=arr.adverse_events_per_denom,
         caption_template=ui["svg_summary"],
+        direction=bundle.direction,
     )
 
     localized_measurements = lir.get("measurements")

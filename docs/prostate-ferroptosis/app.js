@@ -1195,6 +1195,8 @@
     const pad = 16;
     const size = cellSize * 10 + pad * 2;
     const durationMs = isReducedMotion() ? 0 : 450;
+    const isRtl = document.documentElement.dir === "rtl";
+    const visualCol = (c) => (isRtl ? 9 - c : c);
 
     if (window.d3) {
       const svg = window.d3.select(els.d3Svg).attr("viewBox", `0 0 ${size} ${size}`);
@@ -1208,7 +1210,7 @@
             enter
               .append("path")
               .attr("class", "icon-person")
-              .attr("transform", (d) => `translate(${pad + d.col * cellSize + cellSize / 2}, ${pad + d.row * cellSize + cellSize / 2})`)
+              .attr("transform", (d) => `translate(${pad + visualCol(d.col) * cellSize + cellSize / 2}, ${pad + d.row * cellSize + cellSize / 2})`)
               .attr("stroke", "var(--ms-stroke-strong)")
               .attr("stroke-width", 1.5)
               .attr("d", (d) => symbolGen.type(categoryInfo(d.category).d3Symbol())())
@@ -1219,6 +1221,7 @@
                 .transition()
                 .duration(durationMs)
                 .ease(window.d3.easeCubicInOut)
+                .attr("transform", (d) => `translate(${pad + visualCol(d.col) * cellSize + cellSize / 2}, ${pad + d.row * cellSize + cellSize / 2})`)
                 .attr("d", (d) => symbolGen.type(categoryInfo(d.category).d3Symbol())())
                 .attr("fill", (d) => categoryInfo(d.category).colorVar)
             )
@@ -1229,7 +1232,7 @@
       els.d3Svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
       els.d3Svg.innerHTML = cells
         .map((d) => {
-          const cx = pad + d.col * cellSize + cellSize / 2;
+          const cx = pad + visualCol(d.col) * cellSize + cellSize / 2;
           const cy = pad + d.row * cellSize + cellSize / 2;
           const fill = categoryInfo(d.category).colorVar;
           const cls = d.id === state.focusedCellIndex ? "icon-person icon-cell-focused" : "icon-person";

@@ -93,7 +93,7 @@ def _make_stub_storyboard(action_text: str, number_text: str = "4 out of 100 peo
 
 def run_clinical_safety_eval(report_dir: str | None = None) -> dict[str, Any]:
     """
-    Executes the 10-case MedStory Clinical Safety & Accessibility Evaluation Harness
+    Executes the 14-case MedStory Clinical Safety & Accessibility Evaluation Harness
     verifying deterministic Fat-MCP guardrails for both Gemini Mini and Antigravity Neon.
     """
     results: list[dict[str, Any]] = []

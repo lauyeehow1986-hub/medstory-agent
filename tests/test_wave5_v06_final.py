@@ -548,3 +548,14 @@ def test_handout_csp_safe_and_sw_range_ignore_search(tmp_path: Path):
     assert gate["passed"] is True
     assert gate["static_a11y_checks"]["has_csp_safe_handout"] is True
 
+
+def test_static_icon_array_rtl_mirroring():
+    from mcp_server.tools.clinic_handout import build_static_icon_array_svg
+
+    ltr_svg = build_static_icon_array_svg(50, 50, direction="ltr")
+    rtl_svg = build_static_icon_array_svg(50, 50, direction="rtl")
+    # Cell 0: pad=8, cell=22, half=11 -> LTR cx=19 (x=13), RTL cx=8+9*22+11=217 (x=211)
+    assert '<rect x="13" y="13"' in ltr_svg
+    assert '<rect x="211" y="13"' in rtl_svg
+
+

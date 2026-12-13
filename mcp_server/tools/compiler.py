@@ -87,7 +87,7 @@ def compile_medstory_bundle(
     video_vtt_files: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """
-    Compiles a zero-backend static HTML/CSS/JS interactive patient story bundle (v0.4):
+    Compiles a zero-backend static HTML/CSS/JS interactive patient story bundle (v0.6):
       - offline_mode=True (default): 100% Zero-CDN air-gapped CSP, native IntersectionObserver + SVG fallback.
       - Emits Offline PWA (`manifest.webmanifest` + `sw.js`).
       - Emits printable A4 Clinic Handout (`handout.html`) with scannable ISO/IEC 18004 QR code SVG.
