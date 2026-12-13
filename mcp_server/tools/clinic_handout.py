@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -347,6 +348,10 @@ def generate_clinic_handout(
     )
     handout_path = out / filename
     handout_path.write_text(rendered, encoding="utf-8")
+    js_src = TEMPLATES_DIR / "handout.js"
+    js_dst = out / "handout.js"
+    if js_src.exists() and (not js_dst.exists() or js_dst.read_text(encoding="utf-8") != js_src.read_text(encoding="utf-8")):
+        shutil.copy2(js_src, js_dst)
     return {
         "handout_path": str(handout_path.resolve()),
         "qr_target_url": base_url if filename == "handout.html" else target_url,

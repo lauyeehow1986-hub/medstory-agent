@@ -440,3 +440,111 @@ def test_mechanism_diagram_cjk_wrapping_rtl_and_badge_dedup():
     )
     assert 'direction="rtl"' in ar_spec.inline_svg
     assert 'text-anchor="start"' in ar_spec.inline_svg
+
+
+def test_handout_csp_safe_and_sw_range_ignore_search(tmp_path: Path):
+    from mcp_server.schemas.clinical_ir import ClinicalStoryIR, RetractionInfo
+    from mcp_server.schemas.storyboard import (
+        BackTranslationAudit,
+        DualTrackAct,
+        LocalizedStoryboardBundle,
+        PatientActionItem,
+        PatientStoryboardJSON,
+    )
+    from mcp_server.tools.clinical_math import compute_clinical_risk_and_units
+    from mcp_server.tools.compiler import compile_medstory_bundle
+    from mcp_server.tools.verify_gate import verify_wcag_and_fidelity_gate
+
+    risk = compute_clinical_risk_and_units("outcome", "1 year", 20, 100, 10, 100)
+    ir = ClinicalStoryIR(
+        source_url="https://pubmed.ncbi.nlm.nih.gov/43165685/",
+        pmid="43165685",
+        title="CSP & SW Test Study",
+        study_design="rct",
+        evidence_completeness="abstract_only",
+        sample_size_total=200,
+        followup_window="1 year",
+        population_summary="200 adults.",
+        intervention_summary="Drug A",
+        comparator_summary="Placebo",
+        primary_outcome=risk,
+        grade_certainty="low",
+        grade_plain_reason="Small trial.",
+        retraction=RetractionInfo(status="clean"),
+    )
+
+    def _bundle(loc: str) -> LocalizedStoryboardBundle:
+        acts = [
+            DualTrackAct(
+                act_key=k,  # type: ignore[arg-type]
+                heading_plain=f"{loc} {k}",
+                heading_easy_read=f"{loc} {k}",
+                plain_paragraphs=["Short text."],
+                easy_read_bullets=["Short text."],
+                visual_type=vt,  # type: ignore[arg-type]
+                visual_alt_short="Alt.",
+                visual_long_description="Long alt.",
+                usp_pictogram_id="general_instruction",
+            )
+            for k, vt in [
+                ("what_happens_in_body", "mechanism_diagram"),
+                ("people_like_me", "cohort_card"),
+                ("act_vs_wait_100_people", "icon_array_100"),
+                ("harms_and_certainty", "harms_grade_meter"),
+                ("today_actions_and_doctor_questions", "action_checklist"),
+            ]
+        ]
+        sb = PatientStoryboardJSON(
+            story_id="csp-sw-test",
+            locale=loc,
+            direction="ltr",
+            title_plain=f"Title {loc}",
+            title_easy_read=f"Title {loc}",
+            key_takeaways=["Takeaway 100.", "Takeaway 20."],
+            acts=acts,
+            patient_actions=[
+                PatientActionItem(
+                    action_id="a1",
+                    polarity="DISCUSS_WITH_DOCTOR",
+                    plain_text="Talk with doctor.",
+                    easy_read_text="Ask doctor.",
+                    usp_pictogram_id="talk_to_doctor",
+                )
+            ],
+            doctor_questions=["Q1?", "Q2?", "Q3?"],
+            glossary={"Term": "Def"},
+        )
+        return LocalizedStoryboardBundle(
+            locale=loc,
+            direction="ltr",
+            preferred_unit_system="si",
+            storyboard=sb,
+            audit=BackTranslationAudit(
+                locale=loc, passed=True, human_review_required=False, numeric_parity_ok=True, polarity_invariance_ok=True
+            ),
+        )
+
+    compiled = compile_medstory_bundle(
+        ir,
+        [_bundle("en"), _bundle("zh-Hans")],
+        str(tmp_path),
+        offline_mode=True,
+    )
+    assert "handout.js" in compiled["files_written"]
+    assert (tmp_path / "handout.js").exists()
+
+    for hname in ("handout.html", "handout_zh-Hans.html"):
+        h_html = (tmp_path / hname).read_text(encoding="utf-8")
+        assert "onclick=" not in h_html
+        assert 'src="handout.js"' in h_html
+
+    sw_js = (tmp_path / "sw.js").read_text(encoding="utf-8")
+    assert '"./handout.js"' in sw_js
+    assert "ignoreSearch: true" in sw_js
+    assert "206" in sw_js
+    assert "Content-Range" in sw_js
+
+    gate = verify_wcag_and_fidelity_gate(str(tmp_path), ir)
+    assert gate["passed"] is True
+    assert gate["static_a11y_checks"]["has_csp_safe_handout"] is True
+

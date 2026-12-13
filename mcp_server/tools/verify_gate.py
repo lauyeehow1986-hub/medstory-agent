@@ -48,6 +48,11 @@ def verify_wcag_and_fidelity_gate(bundle_dir: str, clinical_ir: ClinicalStoryIR)
         "has_pwa_manifest": (out / "manifest.webmanifest").exists(),
         "has_service_worker": (out / "sw.js").exists(),
         "has_clinic_handout": (out / "handout.html").exists(),
+        "has_csp_safe_handout": (
+            (out / "handout.js").exists()
+            and (out / "handout.html").exists()
+            and "onclick=" not in (out / "handout.html").read_text(encoding="utf-8")
+        ),
         "has_clinic_qr_svg": 'class="clinic-qr-svg"' in html,
         "has_remotion_props": (out / "remotion-props.json").exists(),
     }

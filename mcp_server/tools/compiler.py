@@ -21,6 +21,35 @@ def _build_service_worker(cache_name: str, files_to_cache: list[str]) -> str:
     return (
         f'const CACHE_NAME = "{cache_name}";\n'
         f"const PRECACHE_URLS = {entries};\n\n"
+        "async function buildRangeResponse(cached, rangeHeader) {\n"
+        "  const buf = await cached.arrayBuffer();\n"
+        "  const total = buf.byteLength;\n"
+        '  const match = /^bytes=(\\d*)-(\\d*)$/i.exec((rangeHeader || "").trim());\n'
+        "  if (!match) {\n"
+        '    return new Response(buf, { status: 200, headers: { "Content-Type": cached.headers.get("Content-Type") || "application/octet-stream", "Accept-Ranges": "bytes", "Content-Length": String(total) } });\n'
+        "  }\n"
+        "  let start = match[1] ? parseInt(match[1], 10) : 0;\n"
+        "  let end = match[2] ? parseInt(match[2], 10) : total - 1;\n"
+        "  if (!match[1] && match[2]) {\n"
+        "    start = Math.max(0, total - parseInt(match[2], 10));\n"
+        "    end = total - 1;\n"
+        "  }\n"
+        "  end = Math.min(end, total - 1);\n"
+        "  if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || start >= total || start > end) {\n"
+        '    return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${total}` } });\n'
+        "  }\n"
+        "  const sliced = buf.slice(start, end + 1);\n"
+        "  return new Response(sliced, {\n"
+        "    status: 206,\n"
+        '    statusText: "Partial Content",\n'
+        "    headers: {\n"
+        '      "Content-Type": cached.headers.get("Content-Type") || "application/octet-stream",\n'
+        '      "Accept-Ranges": "bytes",\n'
+        '      "Content-Range": `bytes ${start}-${end}/${total}`,\n'
+        '      "Content-Length": String(sliced.byteLength),\n'
+        "    },\n"
+        "  });\n"
+        "}\n\n"
         'self.addEventListener("install", (event) => {\n'
         "  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)));\n"
         "  self.skipWaiting();\n"
@@ -35,8 +64,13 @@ def _build_service_worker(cache_name: str, files_to_cache: list[str]) -> str:
         "});\n\n"
         'self.addEventListener("fetch", (event) => {\n'
         '  if (event.request.method !== "GET") return;\n'
+        '  const rangeHeader = event.request.headers.get("range");\n'
         "  event.respondWith(\n"
-        "    caches.match(event.request).then((cached) => cached || fetch(event.request))\n"
+        "    caches.match(event.request, { ignoreSearch: true }).then((cached) => {\n"
+        "      if (!cached) return fetch(event.request);\n"
+        "      if (rangeHeader) return buildRangeResponse(cached, rangeHeader);\n"
+        "      return cached;\n"
+        "    })\n"
         "  );\n"
         "});\n"
     )
@@ -148,7 +182,7 @@ def compile_medstory_bundle(
     }
     (out / "manifest.webmanifest").write_text(json.dumps(pwa_manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    cache_files = ["./index.html", "./styles.css", "./app.js", "./story-data.json", "./handout.html", "./manifest.webmanifest"]
+    cache_files = ["./index.html", "./styles.css", "./app.js", "./story-data.json", "./handout.html", "./handout.js", "./manifest.webmanifest"]
     for extra_name in extra_handout_names:
         cache_files.append(f"./{extra_name}")
     for v_rel in [*((video_files or {}).values()), *((video_vtt_files or {}).values())]:
@@ -162,7 +196,7 @@ def compile_medstory_bundle(
                 cache_files.append(f"./{tinfo['vtt_file']}")
             if tinfo.get("audio_file"):
                 cache_files.append(f"./{tinfo['audio_file']}")
-    sw_code = _build_service_worker(f"medstory-{default_bundle.storyboard.story_id}-v07", cache_files)
+    sw_code = _build_service_worker(f"medstory-{default_bundle.storyboard.story_id}-v08", cache_files)
     (out / "sw.js").write_text(sw_code, encoding="utf-8")
 
     return {
@@ -174,6 +208,7 @@ def compile_medstory_bundle(
             "app.js",
             "story-data.json",
             "handout.html",
+            "handout.js",
             *extra_handout_names,
             "manifest.webmanifest",
             "sw.js",

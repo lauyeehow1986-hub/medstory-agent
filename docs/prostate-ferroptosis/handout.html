@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <script src="handout.js" defer></script>
   <title>How Hormone Care Triggers Iron-Linked Cell Death in Lab Tests — A4 Clinic Patient Handout</title>
   <style>
     @page { size: A4; margin: 14mm; }
@@ -17,7 +18,9 @@
       font-size: 10.5pt;
       line-height: 1.5;
       text-align: start;
+      overflow-wrap: anywhere;
     }
+    svg { max-inline-size: 100%; block-size: auto; }
     .sheet {
       max-inline-size: 190mm;
       margin-inline: auto;
@@ -79,13 +82,16 @@
       padding-block-start: 8px;
       font-size: 8.5pt;
       color: #404852;
+      overflow-wrap: anywhere;
     }
     .print-bar {
       max-inline-size: 190mm;
       margin: 0 auto 10px auto;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .print-bar a, .print-bar button {
       padding: 6px 12px;
@@ -97,6 +103,14 @@
       text-decoration: none;
       cursor: pointer;
     }
+    @media screen and (max-width: 640px) {
+      body { padding: 0.65rem; }
+      .sheet { padding: 12px 14px; }
+      .header-grid,
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
     @media print {
       body { background: #ffffff; padding: 0; }
       .print-bar { display: none; }
@@ -107,7 +121,7 @@
 <body>
   <nav class="print-bar" aria-label="Handout actions">
     <a href="index.html">← Back to Interactive Story</a>
-    <button type="button" onclick="window.print()">Print A4 Patient Handout</button>
+    <button id="print-handout-btn" type="button">Print A4 Patient Handout</button>
   </nav>
 
   <main class="sheet">
@@ -190,7 +204,7 @@
     </p>
     
     
-    <p style="font-size:8.8pt;margin:6px 0;"><strong>Study Funding:</strong> Funding source was not listed in public PubMed/Crossref metadata; check the full paper.</p>
+    <p style="font-size:8.8pt;margin:6px 0;"><strong>Study Funding:</strong> Funded or sponsored by: National Institutes of Health (NIH P01CA265768), National Institutes of Health (R01CA238005), National Institutes of Health (U01CA261822), National Institutes of Health (R01HL136520).</p>
     
 
     <footer class="footer">

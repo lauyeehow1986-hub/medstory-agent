@@ -168,28 +168,46 @@
       },
       {
         "source": "Cochrane Database Syst Rev",
-        "pmid": "33314020",
-        "doi": "10.1002/14651858.CD013245.pub2",
-        "title": "Abiraterone acetate in combination with androgen deprivation therapy compared to androgen deprivation therapy only for metastatic hormone-sensitive prostate cancer",
-        "year": 2020,
-        "url": "https://pubmed.ncbi.nlm.nih.gov/33314020/",
-        "plain_context_note": "Independent Cochrane systematic review combining multiple clinical studies."
-      },
-      {
-        "source": "Cochrane Database Syst Rev",
         "pmid": "17054269",
         "doi": "10.1002/14651858.CD006019.pub2",
         "title": "Neo-adjuvant and adjuvant hormone therapy for localised and locally advanced prostate cancer",
         "year": 2006,
         "url": "https://pubmed.ncbi.nlm.nih.gov/17054269/",
         "plain_context_note": "Independent Cochrane systematic review combining multiple clinical studies."
+      },
+      {
+        "source": "Cochrane Database Syst Rev",
+        "pmid": "29845595",
+        "doi": "10.1002/14651858.CD005010.pub3",
+        "title": "Primary cryotherapy for localised or locally advanced prostate cancer",
+        "year": 2018,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29845595/",
+        "plain_context_note": "Independent Cochrane systematic review combining multiple clinical studies."
       }
     ],
     "funding_and_coi": {
-      "funders": [],
+      "funders": [
+        "National Institutes of Health (NIH P01CA265768)",
+        "National Institutes of Health (R01CA238005)",
+        "National Institutes of Health (U01CA261822)",
+        "National Institutes of Health (R01HL136520)",
+        "National Institutes of Health (R01CA266342)",
+        "National Institutes of Health (R01CA272946)",
+        "National Institutes of Health (R01CA304719)",
+        "National Institutes of Health (P01CA291697)",
+        "National Institutes of Health (P30CA008748)",
+        "National Institutes of Health (5P30DK132710)",
+        "National Institute of Food and Agriculture (2022-67018)",
+        "USDA Agricultural Research Service (58-8050-3-003)",
+        "Prostate Cancer Foundation",
+        "Urology Care Foundation",
+        "U.S. Department of Agriculture",
+        "Dr. Robert C. and Veronica Atkins Foundation",
+        "T.J. Martell Foundation"
+      ],
       "industry_sponsored_flag": false,
       "coi_statement": "",
-      "plain_funding_summary": "Funding source was not listed in public PubMed/Crossref metadata; check the full paper."
+      "plain_funding_summary": "Funded or sponsored by: National Institutes of Health (NIH P01CA265768), National Institutes of Health (R01CA238005), National Institutes of Health (U01CA261822), National Institutes of Health (R01HL136520)."
     },
     "key_harms": [
       "Because this is a mouse and tissue-dish study, real human side effects of ferroptosis-targeted drugs or diets are unknown.",
@@ -540,16 +558,16 @@
             },
             {
               "source": "Cochrane Database Syst Rev",
-              "year": 2020,
+              "year": 2006,
               "title": "前列腺癌雄激素剥夺治疗的系统综述与循证证据汇总",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/33314020/",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/17054269/",
               "plain_context_note": "来自较大规模临床研究汇总的背景参考（说明规范激素治疗的已有循证基础）。"
             },
             {
               "source": "Cochrane Database Syst Rev",
-              "year": 2006,
+              "year": 2018,
               "title": "前列腺癌雄激素剥夺治疗的系统综述与循证证据汇总",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/17054269/",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/29845595/",
               "plain_context_note": "来自较大规模临床研究汇总的背景参考（说明规范激素治疗的已有循证基础）。"
             }
           ],
@@ -793,16 +811,16 @@
             },
             {
               "source": "Cochrane Database Syst Rev",
-              "year": 2020,
+              "year": 2006,
               "title": "Ulasan sistematik terapi sekatan androgen dalam kanser prostat",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/33314020/",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/17054269/",
               "plain_context_note": "Rujukan ulasan bebas bagi rawatan hormon standard berbanding dapatan makmal baharu ini."
             },
             {
               "source": "Cochrane Database Syst Rev",
-              "year": 2006,
+              "year": 2018,
               "title": "Ulasan sistematik terapi sekatan androgen dalam kanser prostat",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/17054269/",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/29845595/",
               "plain_context_note": "Rujukan ulasan bebas bagi rawatan hormon standard berbanding dapatan makmal baharu ini."
             }
           ],
@@ -1046,16 +1064,16 @@
             },
             {
               "source": "Cochrane Database Syst Rev",
-              "year": 2020,
+              "year": 2006,
               "title": "مراجعة منهجية للعلاج الهرموني (حرمان الأندروجين) لسرطان البروستاتا",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/33314020/",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/17054269/",
               "plain_context_note": "مرجع من مراجعة أوسع يوضح العلاج القياسي المثبت مقارنة بهذا الاكتشاف المخبري المبكر."
             },
             {
               "source": "Cochrane Database Syst Rev",
-              "year": 2006,
+              "year": 2018,
               "title": "مراجعة منهجية للعلاج الهرموني (حرمان الأندروجين) لسرطان البروستاتا",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/17054269/",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/29845595/",
               "plain_context_note": "مرجع من مراجعة أوسع يوضح العلاج القياسي المثبت مقارنة بهذا الاكتشاف المخبري المبكر."
             }
           ],

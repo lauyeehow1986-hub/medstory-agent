@@ -36,12 +36,27 @@ test.describe("MedStory v0.6 Zero-CDN Offline, Clinic Handout, WCAG 2.2 AA & Dys
     expect(easyScan.violations).toEqual([]);
   });
 
-  test("A4 Printable Clinic Handout renders scannable QR SVG & passes axe-core WCAG 2.2 AA", async ({ page }) => {
+  test("A4 Printable Clinic Handout renders scannable QR SVG, CSP-safe print btn & passes axe-core WCAG 2.2 AA", async ({ page }) => {
+    const cspErrors = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") cspErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => cspErrors.push(String(err)));
+
     await page.goto(handoutUrl);
     await expect(page.locator("svg.clinic-qr-svg[role='img']")).toBeVisible();
     if (storyData.clinical_ir.evidence_completeness === "abstract_only") {
       await expect(page.locator(".abstract-only-banner")).toBeVisible();
     }
+    await page.evaluate(() => {
+      window.__printed = false;
+      window.print = () => { window.__printed = true; };
+    });
+    await page.click("#print-handout-btn");
+    const printed = await page.evaluate(() => window.__printed === true);
+    expect(printed).toBe(true);
+    expect(cspErrors).toEqual([]);
+
     const handoutScan = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -215,6 +230,45 @@ test.describe("MedStory v0.6 Zero-CDN Offline, Clinic Handout, WCAG 2.2 AA & Dys
           expect(scan.violations).toEqual([]);
         }
         await page.selectOption("#theme-select", "cream");
+      }
+    }
+  });
+
+  test("Zero horizontal overflow across ALL locales at 390x844 (Easy Read + Wide Dyslexia + High Contrast) and 320x568 Reflow (including handouts)", async ({ page }) => {
+    const locales = Object.keys(storyData.bundles || { en: true });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(indexUrl);
+    await page.click("#toggle-easy-read");
+    await page.click("#toggle-dyslexia");
+    await page.selectOption("#theme-select", "high-contrast");
+    for (const loc of locales) {
+      await page.selectOption("#locale-select", loc);
+      const overflow390 = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(overflow390).toBe(false);
+    }
+
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.selectOption("#theme-select", "cream");
+    for (const loc of locales) {
+      await page.selectOption("#locale-select", loc);
+      const overflow320 = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(overflow320).toBe(false);
+    }
+
+    const handoutFiles = new Set(["handout.html", ...Object.values(storyData.handout_files || {})]);
+    for (const hFile of handoutFiles) {
+      const hPath = path.join(bundleDir, hFile);
+      if (fs.existsSync(hPath)) {
+        await page.goto(pathToFileURL(hPath).href);
+        const hOverflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+        );
+        expect(hOverflow).toBe(false);
       }
     }
   });

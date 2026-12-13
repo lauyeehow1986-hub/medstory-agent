@@ -1939,6 +1939,15 @@
     const b = currentBundle();
     state.unitSystem = b.preferred_unit_system;
     els.unitSelect.value = state.unitSystem;
+    if (/^https?:$/.test(window.location.protocol) && window.history && window.history.replaceState) {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set("locale", state.locale);
+        window.history.replaceState(null, "", u.toString());
+      } catch (_err) {
+        /* ignore URL sync errors */
+      }
+    }
     renderStory();
   });
 

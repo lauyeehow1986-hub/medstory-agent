@@ -1,10 +1,11 @@
-const CACHE_NAME = "medstory-prostate-ferroptosis-43165685-v07";
+const CACHE_NAME = "medstory-prostate-ferroptosis-43165685-v08";
 const PRECACHE_URLS = [
   "./index.html",
   "./styles.css",
   "./app.js",
   "./story-data.json",
   "./handout.html",
+  "./handout.js",
   "./manifest.webmanifest",
   "./handout_zh-Hans.html",
   "./handout_ms.html",
@@ -27,6 +28,36 @@ const PRECACHE_URLS = [
   "./audio/ar_easy_read.vtt"
 ];
 
+async function buildRangeResponse(cached, rangeHeader) {
+  const buf = await cached.arrayBuffer();
+  const total = buf.byteLength;
+  const match = /^bytes=(\d*)-(\d*)$/i.exec((rangeHeader || "").trim());
+  if (!match) {
+    return new Response(buf, { status: 200, headers: { "Content-Type": cached.headers.get("Content-Type") || "application/octet-stream", "Accept-Ranges": "bytes", "Content-Length": String(total) } });
+  }
+  let start = match[1] ? parseInt(match[1], 10) : 0;
+  let end = match[2] ? parseInt(match[2], 10) : total - 1;
+  if (!match[1] && match[2]) {
+    start = Math.max(0, total - parseInt(match[2], 10));
+    end = total - 1;
+  }
+  end = Math.min(end, total - 1);
+  if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || start >= total || start > end) {
+    return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${total}` } });
+  }
+  const sliced = buf.slice(start, end + 1);
+  return new Response(sliced, {
+    status: 206,
+    statusText: "Partial Content",
+    headers: {
+      "Content-Type": cached.headers.get("Content-Type") || "application/octet-stream",
+      "Accept-Ranges": "bytes",
+      "Content-Range": `bytes ${start}-${end}/${total}`,
+      "Content-Length": String(sliced.byteLength),
+    },
+  });
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)));
   self.skipWaiting();
@@ -43,7 +74,12 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const rangeHeader = event.request.headers.get("range");
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+      if (!cached) return fetch(event.request);
+      if (rangeHeader) return buildRangeResponse(cached, rangeHeader);
+      return cached;
+    })
   );
 });

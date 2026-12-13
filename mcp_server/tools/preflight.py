@@ -100,7 +100,7 @@ def _validate_registry_manifests() -> dict[str, Any]:
 
     checks["fastmcp_json_present"] = fastmcp_json.exists()
     checks["templates_present"] = all(
-        (TEMPLATES_DIR / f).exists() for f in ("index.html.j2", "handout.html.j2", "styles.css", "app.js")
+        (TEMPLATES_DIR / f).exists() for f in ("index.html.j2", "handout.html.j2", "handout.js", "styles.css", "app.js")
     )
     return checks
 
