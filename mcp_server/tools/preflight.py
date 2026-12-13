@@ -102,6 +102,18 @@ def _validate_registry_manifests() -> dict[str, Any]:
     checks["templates_present"] = all(
         (TEMPLATES_DIR / f).exists() for f in ("index.html.j2", "handout.html.j2", "handout.js", "styles.css", "app.js")
     )
+    checks["storyboard_renderer_present"] = (REPO_ROOT / "scripts" / "render_storyboard_video.mjs").exists()
+    checks["six_agent_skills_present"] = all(
+        (REPO_ROOT / "skills" / skill_name / "SKILL.md").exists()
+        for skill_name in (
+            "medstory-orchestrator",
+            "medstory-clinical-evidence",
+            "medstory-plain-easy-read",
+            "medstory-safe-localization",
+            "medstory-a11y-multimodal",
+            "medstory-motion-storyboard",
+        )
+    )
     return checks
 
 
@@ -136,6 +148,7 @@ async def run_preflight_check(
         "textstat_installed": _module_available("textstat"),
         "kokoro_tts_optional": _module_available("kokoro"),
         "piper_tts_optional": _module_available("piper"),
+        "ffmpeg_cli_optional": shutil.which("ffmpeg") is not None,
     }
 
     manifests = _validate_registry_manifests()

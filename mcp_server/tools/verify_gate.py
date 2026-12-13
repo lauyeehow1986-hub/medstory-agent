@@ -55,6 +55,12 @@ def verify_wcag_and_fidelity_gate(bundle_dir: str, clinical_ir: ClinicalStoryIR)
         ),
         "has_clinic_qr_svg": 'class="clinic-qr-svg"' in html,
         "has_remotion_props": (out / "remotion-props.json").exists(),
+        "has_kinetic_storyboard": 'id="guided-visual-canvas"' in html and 'id="guided-beat-rail"' in html,
+        "has_secondary_video_drawer": 'id="video-mp4-drawer"' in html,
+        "has_lazy_sw_video_cache": (
+            (out / "sw.js").exists()
+            and "RUNTIME_VIDEO_URLS" in (out / "sw.js").read_text(encoding="utf-8")
+        ),
     }
     if payload.get("offline_mode"):
         static_checks["zero_external_cdn_links"] = (

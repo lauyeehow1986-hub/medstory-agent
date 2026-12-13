@@ -25,7 +25,7 @@ foreach ($target in $targets) {
         if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
         Copy-Item -Recurse -Force $_.FullName $dest
     }
-    Write-Host "Installed 5 MedStory Agent Skills into $target"
+    Write-Host "Installed 6 MedStory Agent Skills into $target"
 }
 
 uv run pytest -v

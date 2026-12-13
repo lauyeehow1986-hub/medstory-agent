@@ -23,7 +23,7 @@ for TARGET in "$HOME/.antigravity/skills" "$HOME/.gemini/skills"; do
     rm -rf "$TARGET/$SKILL_NAME"
     cp -R "$SKILL_DIR" "$TARGET/$SKILL_NAME"
   done
-  echo "Installed 5 MedStory Agent Skills into $TARGET"
+  echo "Installed 6 MedStory Agent Skills into $TARGET"
 done
 
 echo "Running unit tests & building golden demo..."

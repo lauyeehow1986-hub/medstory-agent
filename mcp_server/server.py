@@ -43,9 +43,12 @@ from mcp_server.tools.video_bridge import export_remotion_video_spec as _export_
 mcp = FastMCP(
     name="MedStoryMCP",
     instructions=(
-        "Deterministic biomedical storytelling server (v0.6) for lay patients. "
+        "Deterministic biomedical Storyboard-First Dual-Output server (v0.6) for lay patients. "
+        "Compiles Zero-CDN Offline PWAs with a learner-paced Interactive Kinetic Storyboard (12-16 PanelBeats), "
+        "secondary shared-DOM/SVG MP4 + WebVTT explainers (`scripts/render_storyboard_video.mjs`), and CSP-safe A4 QR handouts. "
         "Never perform clinical risk math, HR/OR-to-absolute conversions, time-horizon projections, "
-        "lab unit conversions, QR encoding, or raw HTML/SVG generation in prose; always invoke these typed MCP tools."
+        "lab unit conversions, QR encoding, raw HTML/SVG generation, or autonomous generative clinical video in prose; "
+        "always invoke these typed MCP tools."
     ),
 )
 
@@ -180,7 +183,7 @@ def build_mechanism_diagram(
     role_badges: dict[str, str] | None = None,
     direction: str | None = None,
 ) -> MechanismDiagramSpec:
-    """Compile 3-5 everyday biological steps into accessible Mermaid (accTitle/accDescr) + WCAG 2.2 AA inline SVG."""
+    """Compile 3-5 everyday biological steps into accessible Mermaid (accTitle/accDescr) + WCAG 2.2 AA inline SVG with localized role_badges, direction ('rtl'/'ltr'), and data-node-index/mech-edge PanelBeat spotlight hooks."""
     return _build_mechanism_diagram(
         title=title,
         accessible_description=accessible_description,
@@ -236,7 +239,7 @@ def verify_backtranslation_safety(
     backtranslated_en: PatientStoryboardJSON,
     locale: str,
 ) -> BackTranslationAudit:
-    """Run the deterministic Back-Translation Safety Gate (100% numeric parity + STOP/CONTINUE action polarity invariance)."""
+    """Run the deterministic Back-Translation Safety Gate (100% numeric parity across acts and PanelBeat spatial_label/spoken_line + STOP/CONTINUE action polarity invariance)."""
     return _verify_backtranslation_safety(source_en=source_en, backtranslated_en=backtranslated_en, locale=locale)
 
 
@@ -268,21 +271,27 @@ def generate_clinic_handout(
     )
 
 
-@mcp.tool(tags={"video", "remotion"})
+@mcp.tool(tags={"video", "storyboard", "remotion"})
 def export_remotion_video_spec(
     clinical_ir: ClinicalStoryIR,
     storyboard: PatientStoryboardJSON,
     output_dir: str,
     audio_manifest: dict[str, Any] | None = None,
     fps: int = 30,
+    motion_profile: Literal["gentle", "reduced"] = "gentle",
+    aspect_ratio: Literal["9:16", "16:9"] = "9:16",
+    render_mp4: bool = False,
 ) -> dict[str, Any]:
-    """Export a 9:16 WCAG-captioned Remotion vertical explainer video specification (`remotion-props.json`)."""
+    """Export a shared Storyboard-First `remotion-props.json` (12-16 script-paced PanelBeats, easy_read audio preference, gentle/reduced motion, 16:9 or 9:16) and optionally render the MP4 + WebVTT via `scripts/render_storyboard_video.mjs`."""
     return _export_remotion_video_spec(
         clinical_ir=clinical_ir,
         storyboard=storyboard,
         output_dir=output_dir,
         audio_manifest=audio_manifest,
         fps=fps,
+        motion_profile=motion_profile,
+        aspect_ratio=aspect_ratio,
+        render_mp4=render_mp4,
     )
 
 
@@ -297,7 +306,7 @@ def compile_medstory_bundle(
     video_files: dict[str, str] | None = None,
     video_vtt_files: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Compile a 100% Zero-CDN Offline PWA patient story + A4 QR Handout + Remotion video props."""
+    """Compile a 100% Zero-CDN Offline PWA featuring a unified Interactive Kinetic Storyboard (`#guided-visual-canvas`), collapsed secondary MP4 drawer (`#video-mp4-drawer`), lazy `RUNTIME_VIDEO_URLS` SW caching (<300 KB precache + 206 Range), CSP-safe `handout.js` + per-locale A4 QR handouts (`handout_{locale}.html`), and `remotion-props.json`."""
     return _compile_medstory_bundle(
         clinical_ir=clinical_ir,
         localized_bundles=localized_bundles,
@@ -312,7 +321,7 @@ def compile_medstory_bundle(
 
 @mcp.tool(tags={"verify", "wcag"})
 def verify_wcag_and_fidelity_gate(bundle_dir: str, clinical_ir: ClinicalStoryIR) -> dict[str, Any]:
-    """Run automated WCAG 2.2 AA audit, zero-CDN offline verification, PWA & QR checks, and numeric parity checks."""
+    """Run automated WCAG 2.2 AA audit, zero-CDN offline verification, Kinetic Storyboard & collapsed MP4 drawer hooks, lazy SW video cache, CSP-safe QR handout checks, and numeric parity checks."""
     return _verify_wcag_and_fidelity_gate(bundle_dir=bundle_dir, clinical_ir=clinical_ir)
 
 
@@ -350,19 +359,59 @@ def get_pictogram_resource() -> dict[str, Any]:
     return {k: {"category": v["category"], "label": v["label"]} for k, v in _get_pictogram_catalog().items()}
 
 
+@mcp.resource("medstory://schemas/panel-beat-spec")
+def get_panel_beat_spec_resource() -> dict[str, Any]:
+    """Authoritative Storyboard-First Dual-Output (`PanelBeat`) schema, script CPS caps, RTL rules, and generative-AI clinical media policy."""
+    return {
+        "visual_kinds": [
+            "mechanism_step",
+            "cohort_spotlight",
+            "icon_array_compare",
+            "harms_grade_meter",
+            "action_panel",
+        ],
+        "beats_per_act": "2-4 (12-16 total across 5 acts)",
+        "spatial_label_budget": {"latin_max_words": 5, "cjk_max_chars": 14},
+        "caption_pacing_caps": {
+            "zh_ja_max_cps": 9,
+            "zh_ja_max_chars_per_line": 16,
+            "latin_ar_max_cps": 20,
+            "latin_ar_max_chars_per_line": 42,
+            "min_beat_seconds": 2.5,
+        },
+        "motion_profiles": ["gentle", "reduced"],
+        "aspect_ratios": ["16:9", "9:16"],
+        "rtl_rules": [
+            "Mirror horizontal mechanism progression with direction='rtl'.",
+            "Wrap numbers and clinical units inside <bdi> so digits stay strictly LTR inside RTL sentences.",
+            "Highlight Arabic captions at clause level only so cursive ligatures remain unbroken.",
+        ],
+        "generative_media_policy": (
+            "Autonomous T2V and generative anatomy (invideo, kling-ai, minimax T2V, gemini-omni-flash-api) are banned in clinical explainers. "
+            "All numbers, icons, and mechanism panels must bind deterministically to ClinicalStoryIR and PanelBeat schemas."
+        ),
+        "renderer_cli": "node scripts/render_storyboard_video.mjs <spec_or_story_data_json> <output_dir> --profile=gentle --aspect=16:9",
+    }
+
+
 @mcp.prompt
 def medstory_from_url(url_or_id: str, locales: str = "en,zh-Hans,ms,ar") -> str:
-    """Prompt template for Gemini Mini / Antigravity Neon to build a complete v0.6 offline patient data story."""
+    """Prompt template for Gemini Mini / Antigravity Neon to build a complete v0.6 Storyboard-First offline patient data story."""
     return (
-        f"Build a verified MedStory v0.6 zero-CDN offline patient data story from: {url_or_id}\n"
+        f"Build a verified MedStory v0.6 Zero-CDN Storyboard-First offline patient data story from: {url_or_id}\n"
         f"Target locales: {locales}\n"
-        "Follow skills/medstory-orchestrator/SKILL.md: ingest_medical_source -> find_higher_level_evidence -> "
-        "compute_clinical_risk_and_units / convert_hr_or_to_absolute_risk -> project_time_horizons -> "
-        "build_mechanism_diagram -> resolve_ontology_glossary -> draft Plain + Easy Read JSON with valid "
-        "list_clinical_pictograms IDs + secondary_outcomes -> audit_readability_and_easy_read -> "
-        "localize + blind back-translate + verify_backtranslation_safety -> synthesize_synced_audio -> "
-        "compile_medstory_bundle(offline_mode=True) [emits PWA sw.js, A4 QR handout.html, remotion-props.json] -> "
-        "verify_wcag_and_fidelity_gate."
+        "Follow skills/medstory-orchestrator/SKILL.md and skills/medstory-motion-storyboard/SKILL.md:\n"
+        "1. ingest_medical_source (or ingest_local_pdf for paywalled PDFs) -> find_higher_level_evidence.\n"
+        "2. Populate cohort_demographics & funding_and_coi -> compute_clinical_risk_and_units / "
+        "convert_hr_or_to_absolute_risk -> project_time_horizons -> evaluate_continuous_outcome_mcid.\n"
+        "3. build_mechanism_diagram (3-5 steps, with localized role_badges & direction='rtl' for RTL locales) -> "
+        "resolve_ontology_glossary.\n"
+        "4. Draft 5 acts (plain_track + easy_read_track + list_clinical_pictograms IDs + 2-4 PanelBeats per act + "
+        "secondary_outcomes) -> audit_readability_and_easy_read(..., locale=...).\n"
+        "5. Populate localized_ir + blind back-translate + verify_backtranslation_safety (acts and PanelBeats).\n"
+        "6. synthesize_synced_audio -> export_remotion_video_spec(..., motion_profile='gentle', aspect_ratio='16:9', "
+        "render_mp4=True) [or node scripts/render_storyboard_video.mjs] -> compile_medstory_bundle(offline_mode=True, "
+        "audio_manifests=..., video_files=..., video_vtt_files=...) -> verify_wcag_and_fidelity_gate + npm run test:a11y."
     )
 
 

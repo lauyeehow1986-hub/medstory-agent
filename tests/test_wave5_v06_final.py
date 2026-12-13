@@ -693,4 +693,174 @@ def test_panel_beat_schema_audit_bridge_and_lazy_video_sw(tmp_path: Path):
     assert "./video/story_en.mp4" in runtime_block
 
 
+def test_mcp_surface_six_skills_storyboard_options_and_gate(tmp_path):
+    import asyncio
+    import json
+
+    from mcp_server.schemas.clinical_ir import ClinicalStoryIR, MechanismNode, RetractionInfo
+    from mcp_server.schemas.storyboard import (
+        BackTranslationAudit,
+        DualTrackAct,
+        LocalizedStoryboardBundle,
+        PanelBeat,
+        PatientActionItem,
+        PatientStoryboardJSON,
+    )
+    from mcp_server.server import get_panel_beat_spec_resource, mcp, medstory_from_url
+    from mcp_server.tools.clinical_math import compute_clinical_risk_and_units
+    from mcp_server.tools.compiler import compile_medstory_bundle
+    from mcp_server.tools.mechanism_diagram import build_mechanism_diagram
+    from mcp_server.tools.preflight import run_preflight_check
+    from mcp_server.tools.verify_gate import verify_wcag_and_fidelity_gate
+    from mcp_server.tools.video_bridge import export_remotion_video_spec
+
+    tools = asyncio.run(mcp.list_tools())
+    resources = asyncio.run(mcp.list_resources())
+    assert len(tools) == 20
+    assert len(resources) == 3
+    resource_uris = {str(r.uri) for r in resources}
+    assert "medstory://schemas/panel-beat-spec" in resource_uris
+
+    beat_spec = get_panel_beat_spec_resource()
+    assert beat_spec["caption_pacing_caps"]["zh_ja_max_cps"] == 9
+    assert "16:9" in beat_spec["aspect_ratios"]
+
+    prompt_text = medstory_from_url("https://pubmed.ncbi.nlm.nih.gov/31535829/")
+    assert "PanelBeat" in prompt_text
+    assert "medstory-motion-storyboard" in prompt_text
+
+    skills_root = Path(__file__).resolve().parent.parent / "skills"
+    expected_skills = (
+        "medstory-orchestrator",
+        "medstory-clinical-evidence",
+        "medstory-plain-easy-read",
+        "medstory-safe-localization",
+        "medstory-a11y-multimodal",
+        "medstory-motion-storyboard",
+    )
+    for skill_name in expected_skills:
+        skill_md = (skills_root / skill_name / "SKILL.md").read_text(encoding="utf-8")
+        assert f"name: {skill_name}" in skill_md
+
+    preflight = asyncio.run(run_preflight_check(check_live_network=False, run_eval=False))
+    assert preflight["manifests_and_assets"]["storyboard_renderer_present"] is True
+    assert preflight["manifests_and_assets"]["six_agent_skills_present"] is True
+
+    risk = compute_clinical_risk_and_units("Heart event", "1 year", 20, 100, 10, 100)
+    mech = build_mechanism_diagram(
+        "Mechanism",
+        "How it works",
+        [
+            MechanismNode(node_id="a", title="Step A", detail="First", stage_role="problem"),
+            MechanismNode(node_id="b", title="Step B", detail="Second", stage_role="intervention"),
+            MechanismNode(node_id="c", title="Step C", detail="Third", stage_role="patient_outcome"),
+        ],
+    )
+    ir = ClinicalStoryIR(
+        source_url="https://pubmed.ncbi.nlm.nih.gov/31535829/",
+        title="Trial Study",
+        evidence_completeness="full_text",
+        study_design="rct",
+        sample_size_total=200,
+        followup_window="1 year",
+        population_summary="200 adults.",
+        intervention_summary="Drug A",
+        comparator_summary="Placebo",
+        primary_outcome=risk,
+        mechanism_diagram=mech,
+        grade_certainty="low",
+        grade_plain_reason="Small trial.",
+        retraction=RetractionInfo(status="clean"),
+    )
+    acts = [
+        DualTrackAct(
+            act_key=k,  # type: ignore[arg-type]
+            heading_plain=f"Act {k}",
+            heading_easy_read=f"Act {k}",
+            plain_paragraphs=["200 people took part."],
+            easy_read_bullets=["200 people joined."],
+            visual_type=vt,  # type: ignore[arg-type]
+            visual_alt_short="Alt.",
+            visual_long_description="Long alt.",
+            usp_pictogram_id="general_instruction",
+            beats=[
+                PanelBeat(
+                    beat_id=f"{k}-b1",
+                    visual_kind="cohort_spotlight" if k == "people_like_me" else "mechanism_step",
+                    spatial_label="200 adults",
+                    spoken_line="200 adults joined this trial.",
+                    highlight_index=0,
+                )
+            ],
+        )
+        for k, vt in [
+            ("what_happens_in_body", "mechanism_diagram"),
+            ("people_like_me", "cohort_card"),
+            ("act_vs_wait_100_people", "icon_array_100"),
+            ("harms_and_certainty", "harms_grade_meter"),
+            ("today_actions_and_doctor_questions", "action_checklist"),
+        ]
+    ]
+    sb = PatientStoryboardJSON(
+        story_id="gate-test",
+        locale="en",
+        direction="ltr",
+        title_plain="Title",
+        title_easy_read="Title",
+        key_takeaways=["Takeaway 200.", "Takeaway 10."],
+        acts=acts,
+        patient_actions=[
+            PatientActionItem(
+                action_id="a1",
+                polarity="DISCUSS_WITH_DOCTOR",
+                plain_text="Talk with doctor.",
+                easy_read_text="Ask doctor.",
+                usp_pictogram_id="talk_to_doctor",
+            )
+        ],
+        doctor_questions=["Q1?", "Q2?", "Q3?"],
+        glossary={"Term": "Def"},
+    )
+    bridge = export_remotion_video_spec(
+        ir,
+        sb,
+        str(tmp_path),
+        motion_profile="reduced",
+        aspect_ratio="16:9",
+        render_mp4=False,
+    )
+    assert bridge["motion_profile"] == "reduced"
+    assert bridge["aspect_ratio"] == "16:9"
+    assert "--profile=reduced --aspect=16:9" in bridge["render_command"]
+    props = json.loads((tmp_path / "remotion-props.json").read_text(encoding="utf-8"))
+    assert props["width"] == 1920
+    assert props["height"] == 1080
+    assert props["motion_profile"] == "reduced"
+    assert props["aspect_ratio"] == "16:9"
+
+    b_en = LocalizedStoryboardBundle(
+        locale="en",
+        direction="ltr",
+        preferred_unit_system="si",
+        storyboard=sb,
+        audit=BackTranslationAudit(
+            locale="en", passed=True, human_review_required=False, numeric_parity_ok=True, polarity_invariance_ok=True
+        ),
+    )
+    compile_medstory_bundle(
+        ir,
+        [b_en],
+        str(tmp_path),
+        offline_mode=True,
+        video_files={"en": "video/story_en.mp4"},
+        video_vtt_files={"en": "video/story_en.vtt"},
+    )
+    gate = verify_wcag_and_fidelity_gate(str(tmp_path), ir)
+    assert gate["passed"] is True
+    assert gate["static_a11y_checks"]["has_kinetic_storyboard"] is True
+    assert gate["static_a11y_checks"]["has_secondary_video_drawer"] is True
+    assert gate["static_a11y_checks"]["has_lazy_sw_video_cache"] is True
+
+
+
 

@@ -2,6 +2,12 @@
 
 All notable changes to `medstory-agent` are documented in this file.
 
+## [0.6.1] — Storyboard-First Dual-Output (`PanelBeat`), MCP & 6-Skill Upgrade
+- **Unified Interactive Kinetic Storyboard (`PanelBeat`) + Collapsed MP4 Drawer:** Replaced generic vertical slideshow + stacked video duplication with a single learner-paced Kinetic Storyboard Stage (`12–16` `PanelBeat`s bound to `ClinicalStoryIR` mechanism SVGs, cohort spotlights, 100-person icon arrays, harms/GRADE meters, and action panels) plus a secondary collapsed `<details id="video-mp4-drawer">` (`16:9` / `9:16` MP4 + 12-cue WebVTT).
+- **Zero-New-Deps Shared-DOM Video Renderer (`scripts/render_storyboard_video.mjs`):** Captures `window.__medstorySeek(p)` across the live PWA canvas and compiles `loudnorm` / CRF 26 MP4s (`--profile=gentle|reduced`, `--aspect=16:9|9:16`), wired directly into `export_remotion_video_spec(..., motion_profile=..., aspect_ratio=..., render_mp4=...)`.
+- **Lean SW Precache (`sw.js`) & Multi-Locale CSP-Safe Handouts:** Keeps `PRECACHE_URLS` `<300 KB`, serves `.mp4` via on-demand `RUNTIME_VIDEO_URLS` with HTTP `206` Range slicing, and adds per-locale A4 QR `handout_{locale}.html` with external `handout.js`.
+- **Updated MCP Surface & All 6 Portable Skills:** Added `@mcp.resource("medstory://schemas/panel-beat-spec")`, added `medstory-motion-storyboard` skill, synced all 6 `skills/medstory-*` packages and `install.ps1`/`install.sh`, and extended `verify_wcag_and_fidelity_gate` & `medstory-preflight` for Storyboard-First checks.
+
 ## [0.6.0] — Final Pre-Stress-Test Release
 - **Paywalled / Abstract-Only Disclosure & Local PDF Ingest (`pypdf`):** Added `evidence_completeness` (`full_text`, `abstract_only`, `local_pdf`), amber CONSORT Harms abstract-only warning banner, and `ingest_local_pdf(pdf_path)` MCP tool.
 - **Funding & Conflict-of-Interest (COI) Disclosure:** Parsed PubMed XML `<GrantList>` and `<CoiStatement>` plus Crossref `funder` metadata into `FundingAndCOI`, rendered in a dedicated *"Who Paid for This Study?"* card.

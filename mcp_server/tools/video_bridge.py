@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from mcp_server.schemas.clinical_ir import ClinicalStoryIR
 from mcp_server.schemas.storyboard import PatientStoryboardJSON
@@ -90,11 +92,14 @@ def export_remotion_video_spec(
     output_dir: str,
     audio_manifest: dict[str, Any] | None = None,
     fps: int = 30,
+    motion_profile: Literal["gentle", "reduced"] = "gentle",
+    aspect_ratio: Literal["9:16", "16:9"] = "9:16",
+    render_mp4: bool = False,
 ) -> dict[str, Any]:
     """
-    Exports a typed `remotion-props.json` (1080x1920 9:16 vertical + shared 12-beat spec @ 30fps)
-    aligned to WebVTT cues with burnt-in high-contrast WCAG 2.2 AA captions, 100-person risk stats,
-    and reduced-motion-safe cut transitions for clinic waiting rooms or WhatsApp sharing.
+    Exports a typed `remotion-props.json` (9:16 vertical or 16:9 landscape + shared PanelBeat spec @ 30fps)
+    aligned to easy_read/plain WebVTT cues with script-scaled pacing, burnt-in WCAG 2.2 AA captions,
+    and optional deterministic MP4 rendering via `scripts/render_storyboard_video.mjs`.
     """
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -147,10 +152,17 @@ def export_remotion_video_spec(
             all_beats.append({**b, "act_index": idx, "act_key": act.act_key})
         cursor_frame += duration_frames
 
+    is_landscape = aspect_ratio == "16:9"
+    width = 1920 if is_landscape else 1080
+    height = 1080 if is_landscape else 1920
+    composition_id = "MedStoryLandscape" if is_landscape else "MedStoryVertical"
+
     spec = {
-        "composition_id": "MedStoryVertical",
-        "width": 1080,
-        "height": 1920,
+        "composition_id": composition_id,
+        "width": width,
+        "height": height,
+        "aspect_ratio": aspect_ratio,
+        "motion_profile": motion_profile,
         "fps": fps,
         "duration_in_frames": max(fps * 15, cursor_frame),
         "locale": storyboard.locale,
@@ -169,13 +181,44 @@ def export_remotion_video_spec(
 
     spec_path = out / "remotion-props.json"
     spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
-    return {
+
+    renderer_script = Path(__file__).resolve().parent.parent.parent / "scripts" / "render_storyboard_video.mjs"
+    render_command = (
+        f"node scripts/render_storyboard_video.mjs {spec_path.resolve()} {out.resolve()} "
+        f"--profile={motion_profile} --aspect={aspect_ratio}"
+    )
+
+    result: dict[str, Any] = {
         "spec_path": str(spec_path.resolve()),
         "duration_seconds": round(spec["duration_in_frames"] / fps, 1),
         "scene_count": len(scenes),
         "beat_count": len(all_beats),
-        "render_command": (
-            f"node scripts/render_storyboard_video.mjs {spec_path.resolve()} {out.resolve()} "
-            "--profile=gentle --aspect=9:16"
-        ),
+        "motion_profile": motion_profile,
+        "aspect_ratio": aspect_ratio,
+        "render_command": render_command,
     }
+
+    if render_mp4:
+        node_bin = shutil.which("node")
+        if not node_bin:
+            result["rendered_video"] = {"ok": False, "error": "node CLI not found on PATH"}
+        elif not renderer_script.exists():
+            result["rendered_video"] = {"ok": False, "error": f"Renderer script missing: {renderer_script}"}
+        else:
+            cmd_args = [
+                node_bin,
+                str(renderer_script),
+                str(spec_path.resolve()),
+                str(out.resolve()),
+                f"--profile={motion_profile}",
+                f"--aspect={aspect_ratio}",
+            ]
+            proc = subprocess.run(cmd_args, capture_output=True, text=True, timeout=300, check=False)
+            result["rendered_video"] = {
+                "ok": proc.returncode == 0,
+                "returncode": proc.returncode,
+                "stdout": proc.stdout[-1000:],
+                "stderr": proc.stderr[-1000:],
+            }
+
+    return result
