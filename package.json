@@ -1,0 +1,15 @@
+{
+  "name": "medstory-a11y-suite",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:a11y": "playwright test tests/playwright/a11y.spec.mjs",
+    "inspect:mcp": "npx -y @modelcontextprotocol/inspector uv run medstory-mcp",
+    "inspect:cli": "npx -y @modelcontextprotocol/inspector --cli uv run medstory-mcp -- --method tools/list"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0"
+  }
+}

@@ -1,0 +1,93 @@
+name: MedStory v0.4 CI, Clinical Safety Eval, WCAG 2.2 Gate & GitHub Pages Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test-and-a11y:
+    name: Python Tests, 10-Case Clinical Safety Eval & Playwright WCAG 2.2 AA Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Sync Python dependencies
+        run: uv sync --extra dev
+
+      - name: Run Ruff lint checks
+        run: uv run ruff check mcp_server tests evals examples
+
+      - name: Run Python unit & safety-gate tests
+        run: uv run pytest -v
+
+      - name: Run 10-Case Gemini Mini Clinical Safety Eval Harness
+        run: uv run python evals/run_eval_harness.py
+
+      - name: Build golden multilingual offline PWA + QR Handout + Remotion demo
+        run: uv run python examples/demo_build.py
+
+      - name: Set up Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+
+      - name: Install Playwright & axe-core dependencies
+        run: npm install
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Run WCAG 2.2 AA, Zero-CDN Offline, Handout & RTL axe-core Gate
+        env:
+          MEDSTORY_BUNDLE_DIR: ${{ github.workspace }}/dist/demo
+        run: npm run test:a11y
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-a11y-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Configure GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+
+      - name: Upload static patient story demo artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/demo
+
+  deploy-pages:
+    name: Deploy Verified Offline PWA Story Demo to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test-and-a11y
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy artifact to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

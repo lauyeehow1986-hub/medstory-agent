@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="{{ default_locale }}" dir="{{ default_direction }}" data-theme="cream" data-font="system" data-dyslexia-spacing="normal" data-reduced-motion="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if offline_mode %}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self';">
+  {% else %}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self';">
+  {% endif %}
+  <meta name="theme-color" content="#0b4f8c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>{{ clinical_ir.title }} — MedStory Patient Guide</title>
+
+  {% if not offline_mode %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  {% endif %}
+
+  <link rel="stylesheet" href="styles.css">
+
+  {% if not offline_mode %}
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  {% endif %}
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-story">Skip to patient story</a>
+
+  <header class="a11y-toolbar" role="region" aria-label="Reading comfort, language, and audio controls">
+    <div class="toolbar-group">
+      <label for="locale-select">
+        <span>Language</span>
+        <select id="locale-select" aria-label="Choose language">
+          {% for loc in locales %}
+          <option value="{{ loc }}" {% if loc == default_locale %}selected{% endif %}>{{ loc }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label for="unit-select">
+        <span>Lab Units</span>
+        <select id="unit-select" aria-label="Choose laboratory units">
+          <option value="si" selected>SI (mmol/L, µmol/L)</option>
+          <option value="us">Conventional (mg/dL, %)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button id="toggle-easy-read" type="button" aria-pressed="false">Easy Read Mode</button>
+      <button id="toggle-dyslexia" type="button" aria-pressed="false">Wide Dyslexia Spacing</button>
+      <button id="toggle-motion" type="button" aria-pressed="false">Reduce Motion</button>
+    </div>
+
+    <div class="toolbar-group">
+      <label for="font-select">
+        <span>Font</span>
+        <select id="font-select" aria-label="Choose typeface">
+          <option value="system">System Sans</option>
+          <option value="atkinson">Atkinson Hyperlegible</option>
+          <option value="lexend">Lexend / Readex Pro</option>
+        </select>
+      </label>
+
+      <label for="theme-select">
+        <span>Surface</span>
+        <select id="theme-select" aria-label="Choose background contrast theme">
+          <option value="cream" selected>Glare-Free Cream</option>
+          <option value="pastel-blue">Soft Blue Tint</option>
+          <option value="high-contrast">High-Contrast Dark</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button id="btn-read-aloud" type="button" aria-pressed="false">Listen &amp; Highlight</button>
+      <label for="rate-select">
+        <span>Speed</span>
+        <select id="rate-select" aria-label="Audio reading speed">
+          <option value="0.75">0.75x</option>
+          <option value="0.85">0.85x</option>
+          <option value="1.0" selected>1.0x</option>
+          <option value="1.15">1.15x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <section class="audio-dock" aria-label="Synchronized audio captions">
+    <audio id="medstory-audio" preload="metadata" crossorigin="anonymous">
+      <track id="medstory-vtt-track" kind="captions" srclang="{{ default_locale }}" label="Synchronized narration captions" default>
+    </audio>
+    <p id="live-caption-strip" class="live-caption-strip" aria-live="polite" aria-atomic="true" hidden></p>
+  </section>
+
+  <main id="main-story" class="story-shell" tabindex="-1">
+    {% if clinical_ir.retraction.status in ["retracted", "expression_of_concern"] %}
+    <div class="retraction-banner" role="alert">
+      INTEGRITY WARNING ({{ clinical_ir.retraction.status | upper }}): This study has a retraction or expression of concern notice. Do not use it to make health decisions.
+    </div>
+    {% endif %}
+
+    {% if clinical_ir.evidence_completeness == "abstract_only" %}
+    <div class="abstract-only-banner" role="note" aria-label="Abstract-only evidence notice">
+      ABSTRACT-ONLY SUMMARY NOTICE: The full study text was behind a publisher paywall, so full side-effect tables and subgroup details could not be read automatically. Ask your doctor or upload the full PDF for complete details.
+    </div>
+    {% endif %}
+
+    <section class="hero-card prose-measure" aria-labelledby="story-title">
+      <h1 id="story-title" data-cue-id="plain-title">{{ clinical_ir.title }}</h1>
+
+      <ul class="meta-strip" aria-label="Study overview">
+        <li><strong>Study type:</strong> {{ clinical_ir.study_design | replace("_", " ") }}</li>
+        <li><strong>People studied:</strong> {% if clinical_ir.sample_size_total == 0 %}0 human patients (preclinical laboratory study){% else %}{{ clinical_ir.sample_size_total }}{% endif %}</li>
+        <li><strong>Follow-up:</strong> {{ clinical_ir.followup_window }}</li>
+        <li><strong>Evidence certainty (GRADE):</strong> <span class="grade-badge">{{ clinical_ir.grade_certainty | replace("_", " ") }}</span></li>
+        <li><strong>Review status:</strong> <span class="review-badge">{{ clinical_ir.review_status | replace("_", " ") }}</span></li>
+      </ul>
+
+      {% if clinical_ir.news_hype_delta %}
+      <aside class="hype-callout" aria-label="Headline versus study reality check">
+        <strong>Headline vs. Study Reality Check:</strong> {{ clinical_ir.news_hype_delta }}
+      </aside>
+      {% endif %}
+
+      <div id="unit-badges" class="unit-badges" role="group" aria-label="Converted clinical laboratory values" hidden></div>
+      <div id="key-takeaways" class="takeaways-box"></div>
+    </section>
+
+    <!-- Wave 2: Deterministic Accessible Biological Mechanism Diagram -->
+    {% if clinical_ir.mechanism_diagram and clinical_ir.mechanism_diagram.inline_svg %}
+    <section class="mechanism-panel" aria-labelledby="mechanism-heading">
+      <h2 id="mechanism-heading">How This Works Inside Your Body</h2>
+      <div class="mechanism-svg-wrap">
+        {{ clinical_ir.mechanism_diagram.inline_svg | safe }}
+      </div>
+      <details class="a11y-table-disclosure">
+        <summary>Step-by-step text walkthrough of this body diagram</summary>
+        <p>{{ clinical_ir.mechanism_diagram.accessible_description }}</p>
+        <ol>
+          {% for node in clinical_ir.mechanism_diagram.nodes %}
+          <li><strong>{{ node.title }}:</strong> {{ node.detail }}</li>
+          {% endfor %}
+        </ol>
+      </details>
+    </section>
+    {% endif %}
+
+    <!-- Scrollama Two-Column Story + Sticky D3 100-Person Stage with Time-Horizon Scrubber -->
+    <section class="scrolly-layout" aria-label="Interactive five-part patient story">
+      <div id="acts-container" class="scrolly-narrative"></div>
+
+      <aside id="sticky-visual-stage" class="scrolly-graphic" aria-label="Interactive risk and evidence visualization">
+        <div class="graphic-card">
+          <div class="graphic-header">
+            <p id="stage-step-kicker" class="step-kicker">Part 1 of 5</p>
+            <h2 id="stage-title" class="stage-title">Visual Evidence Explorer</h2>
+          </div>
+
+          <div id="stage-context-panel" class="stage-context-panel"></div>
+
+          <!-- Wave 2: Time-Horizon Scrubber (Year 1 / Year 3 / Year 5) -->
+          <div id="horizon-bar" class="horizon-bar" role="group" aria-label="Choose time horizon" hidden></div>
+          <p id="horizon-extrapolation-note" class="extrapolation-note" aria-live="polite" hidden></p>
+
+          <div id="what-if-controls" class="what-if-box">
+            <label for="baseline-slider" class="slider-label">
+              <strong>What If My Baseline Risk Is Different?</strong>
+              <span><output id="baseline-output" for="baseline-slider">10</output> out of 100 without treatment</span>
+            </label>
+            <input id="baseline-slider" type="range" min="2" max="50" step="1" value="10" aria-describedby="slider-help">
+            <p id="slider-help" class="help-text">Drag or use Left/Right arrow keys to compare acting versus waiting.</p>
+          </div>
+
+          <div class="chart-action-row">
+            <button id="btn-sonify-risk" type="button" class="sonify-btn">Hear Risk Difference (Audio)</button>
+          </div>
+
+          <figure class="icon-array-figure">
+            <div id="d3-icon-array-wrap" class="icon-array-wrap">
+              <svg id="d3-icon-array" class="d3-icon-svg" role="application" tabindex="0" aria-label="100-person clinical risk comparison array. Use arrow keys to inspect individual people." aria-describedby="icon-array-summary"></svg>
+            </div>
+            <p id="icon-array-live-cell" class="live-cell-readout" aria-live="polite" aria-atomic="true">
+              Focus the chart and press arrow keys to inspect each of the 100 people.
+            </p>
+            <figcaption id="icon-array-summary" class="icon-legend"></figcaption>
+          </figure>
+
+          <details class="a11y-table-disclosure">
+            <summary>Text &amp; table view of this 100-person chart</summary>
+            <p id="stage-long-desc"></p>
+            <table class="data-table">
+              <caption class="sr-only">Absolute risk comparison out of 100 people</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Outcome Category</th>
+                  <th scope="col">Shape Marker</th>
+                  <th scope="col">Count (out of 100)</th>
+                </tr>
+              </thead>
+              <tbody id="icon-array-table-body"></tbody>
+            </table>
+          </details>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Wave 2: Side-by-Side Multi-Outcome Quality of Life & Trade-Offs Grid (IPDAS 5.0 / RIVA-C) -->
+    {% if clinical_ir.secondary_outcomes %}
+    <section class="act-card multi-outcome-section" aria-labelledby="multi-outcome-heading">
+      <h2 id="multi-outcome-heading">Weighing Benefits, Daily Life &amp; Side Effects Side by Side</h2>
+      <p class="prose-measure">Every row compares 100 people with standard care against 100 people adding this treatment over the same time window.</p>
+      <div id="multi-outcome-grid" class="multi-outcome-grid"></div>
+    </section>
+    {% endif %}
+
+    <!-- Wave 2: Bigger Picture Check — Cochrane & Systematic Review Consensus -->
+    {% if clinical_ir.higher_level_evidence %}
+    <section class="evidence-context-card prose-measure" aria-labelledby="bigger-picture-heading">
+      <h2 id="bigger-picture-heading">Bigger Picture Check: What Larger Reviews Say</h2>
+      <p>One study rarely tells the whole story. Here are independent systematic reviews pooling multiple clinical studies on this topic:</p>
+      <ul class="evidence-list">
+        {% for ev in clinical_ir.higher_level_evidence %}
+        <li>
+          <strong>{{ ev.source }}{% if ev.year %} ({{ ev.year }}){% endif %}:</strong>
+          <a href="{{ ev.url }}" rel="noopener noreferrer">{{ ev.title }}</a>
+          {% if ev.plain_context_note %} — {{ ev.plain_context_note }}{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <!-- v0.6: Structured "Were People Like Me Included?" Card -->
+    {% if clinical_ir.cohort_demographics %}
+    <section class="act-card" aria-labelledby="cohort-heading">
+      <h2 id="cohort-heading">Were People Like Me Included in This Study?</h2>
+      <div class="cohort-card-grid">
+        <div class="cohort-tile">
+          <strong>Age Group</strong>
+          <p style="margin-block-end:0;">{{ clinical_ir.cohort_demographics.age_summary }}</p>
+        </div>
+        <div class="cohort-tile">
+          <strong>Sex Breakdown</strong>
+          <p style="margin-block-end:0;">{{ clinical_ir.cohort_demographics.sex_breakdown }}</p>
+        </div>
+        <div class="cohort-tile">
+          <strong>Regions &amp; Ancestry</strong>
+          <p style="margin-block-end:0;">{{ clinical_ir.cohort_demographics.region_and_ancestry }}</p>
+          {% if clinical_ir.cohort_demographics.asian_representation_note %}
+          <p class="help-text">{{ clinical_ir.cohort_demographics.asian_representation_note }}</p>
+          {% endif %}
+        </div>
+      </div>
+      {% if clinical_ir.cohort_demographics.top_exclusions %}
+      <div style="margin-block-start:1rem;">
+        <strong>Who Was Left Out (Key Exclusions):</strong>
+        <ul>
+          {% for ex in clinical_ir.cohort_demographics.top_exclusions %}
+          <li>{{ ex }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <!-- v0.6: Continuous Outcome & Minimal Clinically Important Difference (MCID) Gauge -->
+    {% if clinical_ir.continuous_outcomes %}
+    <section class="act-card" aria-labelledby="mcid-heading">
+      <h2 id="mcid-heading">How Much Did Measurements Change — And Would You Feel It?</h2>
+      <p class="prose-measure">Each gauge compares average results before the study, with standard care, and with the new treatment against the Minimal Clinically Important Difference (MCID).</p>
+      <div id="continuous-mcid-mount"></div>
+    </section>
+    {% endif %}
+
+    <!-- v0.6: Who Paid for This Study? (Funding & Conflict of Interest Transparency) -->
+    {% if clinical_ir.funding_and_coi %}
+    <section class="funding-card prose-measure" aria-labelledby="funding-heading">
+      <h2 id="funding-heading">Who Paid for This Study? (Funding &amp; Conflicts of Interest)</h2>
+      <p>{{ clinical_ir.funding_and_coi.plain_funding_summary }}</p>
+      {% if clinical_ir.funding_and_coi.coi_statement %}
+      <details class="a11y-table-disclosure">
+        <summary>Read exact author conflict-of-interest disclosure</summary>
+        <p style="margin-block-start:0.5rem;">{{ clinical_ir.funding_and_coi.coi_statement }}</p>
+      </details>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="act-card prose-measure doctor-card" aria-labelledby="doctor-heading">
+      <h2 id="doctor-heading">Questions to Bring to Your Doctor</h2>
+      <ul id="doctor-questions" class="doctor-list"></ul>
+      <div class="chart-action-row"><button id="btn-print-checklist" type="button" class="print-btn">Print or Save Doctor Checklist</button><a class="print-btn" href="handout.html" style="text-decoration:none;display:inline-flex;align-items:center;">Open A4 Clinic Handout (with QR)</a></div>
+    </section>
+
+    <section class="act-card prose-measure" aria-labelledby="glossary-heading">
+      <h2 id="glossary-heading">Plain-Language Medical Glossary</h2>
+      <dl id="glossary-list" class="glossary-list"></dl>
+    </section>
+
+    <footer class="disclaimer-box clinic-footer-grid" role="contentinfo">
+      <div class="prose-measure">
+        <p>{{ clinical_ir.medical_disclaimer }}</p>
+        <p>Primary source: <a href="{{ clinical_ir.source_url }}" rel="noopener noreferrer">{{ clinical_ir.source_url }}</a></p>
+      </div>
+      {% if clinic_qr_svg %}
+      <div class="clinic-qr-card">
+        {{ clinic_qr_svg | safe }}
+        <p class="help-text" style="margin-block-start:0.35rem;">Scan to reopen on your phone (works offline)</p>
+      </div>
+      {% endif %}
+    </footer>
+  </main>
+
+  <script id="medstory-data" type="application/json">{{ payload_json | safe }}</script>
+</body>
+</html>

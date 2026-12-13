@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "medstory": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        ".",
+        "medstory-mcp"
+      ],
+      "env": {
+        "MEDSTORY_CONTACT_EMAIL": "research@example.org"
+      }
+    }
+  }
+}

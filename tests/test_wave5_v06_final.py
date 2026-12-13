@@ -1,0 +1,260 @@
+from pathlib import Path
+
+from mcp_server.tools.clinical_math import evaluate_continuous_outcome_mcid
+from mcp_server.tools.ingest import ingest_local_pdf, parse_pubmed_xml_record
+from mcp_server.tools.readability import audit_readability_and_easy_read
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_repo_hygiene_files_present():
+    for fname in ("LICENSE", ".gitignore", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md"):
+        p = REPO_ROOT / fname
+        assert p.exists() and p.stat().st_size > 100, f"Missing or empty {fname}"
+    assert "Apache License" in (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
+
+
+def test_local_pdf_ingest_with_pypdf(tmp_path: Path):
+    # Create a real minimal valid single-page PDF using pypdf's PdfWriter + minimal text stream
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=612, height=792)
+    font = DictionaryObject(
+        {
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        }
+    )
+    font_ref = writer._add_object(font)
+    page[NameObject("/Resources")] = DictionaryObject(
+        {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font_ref})}
+    )
+    stream = DecodedStreamObject()
+    stream.set_data(
+        b"BT /F1 12 Tf 72 720 Td (Randomized trial DOI 10.1056/NEJMoa1911303 NCT03036124 Funding: Supported by AstraZeneca.) Tj ET"
+    )
+    page[NameObject("/Contents")] = writer._add_object(stream)
+    pdf_file = tmp_path / "sample_trial.pdf"
+    with open(pdf_file, "wb") as fh:
+        writer.write(fh)
+
+    res = ingest_local_pdf(str(pdf_file))
+    assert res["evidence_completeness"] == "local_pdf"
+    assert res["doi"] == "10.1056/NEJMoa1911303"
+    assert res["nct_id"] == "NCT03036124"
+    assert res["industry_sponsored_hint"] is True
+
+
+def test_cjk_and_multilingual_readability_linter():
+    zh_bad = audit_readability_and_easy_read(
+        plain_blocks=["如果您晕倒了，请立即去教育部。"],
+        easy_read_blocks=["这是一个故意写得非常非常长而且完全没有停顿超过三十个汉字的简体中文易读模式测试句子，应当被拦截。"],
+        locale="zh-Hans",
+    )
+    assert zh_bad["passed"] is False
+    assert len(zh_bad["plain_violations"]) == 1
+    assert len(zh_bad["easy_read_violations"]) == 1
+
+    zh_good = audit_readability_and_easy_read(
+        plain_blocks=["如果您感到头晕，请立刻前往急诊室。"],
+        easy_read_blocks=["每天按时吃药。", "有头晕时告诉医生。"],
+        locale="zh-Hans",
+    )
+    assert zh_good["passed"] is True
+
+    es_bad = audit_readability_and_easy_read(
+        plain_blocks=["Llame al doctor si pasa afuera."],
+        easy_read_blocks=["Tome una pastilla al día."],
+        locale="es",
+    )
+    assert es_bad["passed"] is False
+
+
+def test_continuous_mcid_and_pubmed_funding_parser():
+    m = evaluate_continuous_outcome_mcid("Systolic Blood Pressure", "mmHg", 148.0, 144.0, 136.0, 5.0, "lower_is_better")
+    assert m.mean_difference == -8.0
+    assert m.exceeds_mcid is True
+
+    xml = """<PubmedArticleSet><PubmedArticle><MedlineCitation><Article>
+        <Journal><Title>Lancet</Title></Journal><ArticleTitle>BP Study</ArticleTitle>
+        <Abstract><AbstractText>Results.</AbstractText></Abstract>
+        <GrantList><Grant><Agency>MRC UK</Agency><GrantID>MR/001</GrantID></Grant></GrantList>
+        <PublicationTypeList><PublicationType>Clinical Trial</PublicationType></PublicationTypeList>
+        </Article><CoiStatement>No competing interests declared.</CoiStatement>
+        </MedlineCitation></PubmedArticle></PubmedArticleSet>"""
+    rec = parse_pubmed_xml_record(xml, "555555")
+    assert rec["grants"] == ["MRC UK (MR/001)"]
+    assert "No competing interests" in rec["coi_statement"]
+
+
+def test_dotenv_loader_populates_unset_keys(tmp_path: Path, monkeypatch):
+    from mcp_server.tools.http_client import load_dotenv_if_present
+
+    dotenv_file = tmp_path / ".env"
+    dotenv_file.write_text('MEDSTORY_TEST_DOTENV_KEY="hello@example.org"\n# comment\n', encoding="utf-8")
+    monkeypatch.delenv("MEDSTORY_TEST_DOTENV_KEY", raising=False)
+    load_dotenv_if_present(dotenv_file)
+    assert "hello@example.org" == __import__("os").environ.get("MEDSTORY_TEST_DOTENV_KEY")
+
+
+def test_news_id_extraction_ignores_stray_html_pmcid():
+    from mcp_server.tools.ingest import _extract_primary_ids_from_news
+
+    excerpt = "Journal Reference: DOI: 10.1001/jamanetworkopen.2026.38303."
+    raw_html = '<aside>Related ad PMC6342479</aside><p>DOI: 10.1001/jamanetworkopen.2026.38303</p>'
+    pmid, pmcid, doi = _extract_primary_ids_from_news(excerpt, raw_html)
+    assert pmid is None
+    assert pmcid is None
+    assert doi == "10.1001/jamanetworkopen.2026.38303"
+
+
+def test_pubmed_xml_ignores_reference_list_article_ids():
+    xml = """<PubmedArticleSet><PubmedArticle>
+        <MedlineCitation><Article>
+            <Journal><Title>Cardiovasc Diabetol</Title></Journal>
+            <ArticleTitle>Primary RCT</ArticleTitle>
+            <Abstract><AbstractText>Results.</AbstractText></Abstract>
+            <PublicationTypeList><PublicationType>Randomized Controlled Trial</PublicationType></PublicationTypeList>
+        </Article></MedlineCitation>
+        <PubmedData>
+            <ArticleIdList>
+                <ArticleId IdType="pubmed">43004293</ArticleId>
+                <ArticleId IdType="pmc">PMC13746418</ArticleId>
+                <ArticleId IdType="doi">10.1186/s12933-026-03297-8</ArticleId>
+            </ArticleIdList>
+            <ReferenceList><Reference><ArticleIdList>
+                <ArticleId IdType="pmc">PMC8481734</ArticleId>
+                <ArticleId IdType="doi">10.1177/14791641211011016</ArticleId>
+            </ArticleIdList></Reference></ReferenceList>
+        </PubmedData>
+    </PubmedArticle></PubmedArticleSet>"""
+    rec = parse_pubmed_xml_record(xml, "43004293")
+    assert rec["pmcid"] == "PMC13746418"
+    assert rec["doi"] == "10.1186/s12933-026-03297-8"
+
+
+def test_local_pdf_ingest_multiline_funding_heading(tmp_path: Path):
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=612, height=792)
+    font = DictionaryObject(
+        {
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        }
+    )
+    font_ref = writer._add_object(font)
+    page[NameObject("/Resources")] = DictionaryObject(
+        {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font_ref})}
+    )
+    stream = DecodedStreamObject()
+    stream.set_data(
+        b"BT /F1 12 Tf 72 720 Td (Funding) Tj 0 -18 Td (Supported by Novo Nordisk grant NN-2025.) Tj ET"
+    )
+    page[NameObject("/Contents")] = writer._add_object(stream)
+    pdf_file = tmp_path / "multiline_funding.pdf"
+    with open(pdf_file, "wb") as fh:
+        writer.write(fh)
+
+    res = ingest_local_pdf(str(pdf_file))
+    assert "Novo Nordisk" in res["funding_and_coi_hint"]
+    assert res["industry_sponsored_hint"] is True
+
+
+def test_templates_enforce_unit_badges_role_and_url_wrapping():
+    templates_dir = REPO_ROOT / "mcp_server" / "templates"
+    index_j2 = (templates_dir / "index.html.j2").read_text(encoding="utf-8")
+    styles_css = (templates_dir / "styles.css").read_text(encoding="utf-8")
+    handout_j2 = (templates_dir / "handout.html.j2").read_text(encoding="utf-8")
+
+    assert 'id="unit-badges" class="unit-badges" role="group"' in index_j2
+    assert "overflow-wrap: anywhere;" in styles_css
+    assert 'class="abstract-only-banner"' in handout_j2
+
+
+def test_preclinical_zero_human_patients_rendering(tmp_path: Path):
+    from mcp_server.schemas.clinical_ir import ClinicalStoryIR, RetractionInfo
+    from mcp_server.schemas.storyboard import (
+        BackTranslationAudit,
+        DualTrackAct,
+        LocalizedStoryboardBundle,
+        PatientActionItem,
+        PatientStoryboardJSON,
+    )
+    from mcp_server.tools.clinical_math import compute_clinical_risk_and_units
+    from mcp_server.tools.compiler import compile_medstory_bundle
+
+    risk = compute_clinical_risk_and_units("human clinical benefit (not yet tested)", "Preclinical", 50, 100, 50, 100)
+    ir = ClinicalStoryIR(
+        source_url="https://pubmed.ncbi.nlm.nih.gov/43165685/",
+        pmid="43165685",
+        title="Preclinical Lab Study",
+        study_design="preclinical_animal_or_cell",
+        evidence_completeness="abstract_only",
+        sample_size_total=0,
+        followup_window="Preclinical lab study",
+        population_summary="Mouse and tissue culture models (0 human patients).",
+        intervention_summary="Hormone blockade in lab models",
+        comparator_summary="Control tissue",
+        primary_outcome=risk,
+        grade_certainty="very_low",
+        grade_plain_reason="Preclinical animal and cell study with no human trials yet.",
+        retraction=RetractionInfo(status="clean"),
+    )
+    acts = [
+        DualTrackAct(
+            act_key=k,  # type: ignore[arg-type]
+            heading_plain="Step",
+            heading_easy_read="Step",
+            plain_paragraphs=["Lab study only."],
+            easy_read_bullets=["Lab study only."],
+            visual_type=vt,  # type: ignore[arg-type]
+            visual_alt_short="Lab summary.",
+            visual_long_description="No humans enrolled yet.",
+            usp_pictogram_id="general_instruction",
+        )
+        for k, vt in [
+            ("what_happens_in_body", "mechanism_diagram"),
+            ("people_like_me", "cohort_card"),
+            ("act_vs_wait_100_people", "icon_array_100"),
+            ("harms_and_certainty", "harms_grade_meter"),
+            ("today_actions_and_doctor_questions", "action_checklist"),
+        ]
+    ]
+    sb = PatientStoryboardJSON(
+        story_id="preclinical-zero-test",
+        locale="en",
+        title_plain="Lab Study",
+        title_easy_read="Lab Study",
+        key_takeaways=["Lab study only.", "Human trials are still needed."],
+        acts=acts,
+        patient_actions=[
+            PatientActionItem(
+                action_id="ask-doc",
+                polarity="DISCUSS_WITH_DOCTOR",
+                plain_text="Talk with your doctor before changing treatment.",
+                easy_read_text="Talk with your doctor first.",
+                usp_pictogram_id="talk_to_doctor",
+            )
+        ],
+        doctor_questions=["Is this tested in humans?", "Should I change pills?", "What are proven options?"],
+        glossary={"Ferroptosis": "Iron-linked cell death."},
+    )
+    bundle = LocalizedStoryboardBundle(
+        locale="en",
+        direction="ltr",
+        preferred_unit_system="si",
+        storyboard=sb,
+        audit=BackTranslationAudit(
+            locale="en", passed=True, human_review_required=False, numeric_parity_ok=True, polarity_invariance_ok=True
+        ),
+    )
+    compile_medstory_bundle(ir, [bundle], str(tmp_path), offline_mode=True)
+    assert "0 human patients (preclinical laboratory study)" in (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "0 human patients — preclinical lab study" in (tmp_path / "handout.html").read_text(encoding="utf-8")

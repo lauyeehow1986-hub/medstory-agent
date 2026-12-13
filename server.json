@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.your-org/medstory-mcp",
+  "title": "MedStory Patient Data Storytelling",
+  "description": "Turn PubMed, PDFs, or health news into WCAG 2.2, dyslexia-friendly, multilingual patient stories.",
+  "version": "0.6.0",
+  "repository": {
+    "url": "https://github.com/your-org/medstory-agent",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "medstory-agent",
+      "version": "0.6.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MEDSTORY_CONTACT_EMAIL",
+          "description": "Developer contact email sent to NCBI E-utilities and Crossref polite pool.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "NCBI_API_KEY",
+          "description": "Optional free NCBI API key raising PubMed E-utilities rate limit from 3 to 10 req/s.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "OPENALEX_API_KEY",
+          "description": "Optional free OpenAlex API key ($1/day free budget required since Feb 2026).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

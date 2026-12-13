@@ -1,0 +1,101 @@
+name: Release to PyPI (Trusted Publisher) & Official MCP Registry
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    name: Build Wheel/Sdist & Verify Templates + Safety Eval
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Sync dependencies & run tests + 10-case clinical safety eval
+        run: |
+          uv sync --extra dev
+          uv run pytest -v
+          uv run python evals/run_eval_harness.py
+          uv run medstory-preflight
+
+      - name: Build wheel and sdist via uv build
+        run: uv build
+
+      - name: Verify non-Python templates and bundled skills exist inside built wheel
+        run: |
+          python3 - <<'EOF'
+          import glob, zipfile
+          wheels = glob.glob("dist/*.whl")
+          assert wheels, "No wheel built!"
+          with zipfile.ZipFile(wheels[0]) as zf:
+              names = set(zf.namelist())
+          required = [
+              "mcp_server/templates/index.html.j2",
+              "mcp_server/templates/handout.html.j2",
+              "mcp_server/templates/styles.css",
+              "mcp_server/templates/app.js",
+              "mcp_server/bundled_skills/medstory-orchestrator/SKILL.md",
+          ]
+          missing = [r for r in required if r not in names]
+          assert not missing, f"Missing required files inside wheel: {missing}"
+          print("Wheel verified cleanly:", wheels[0], f"({len(names)} entries)")
+          EOF
+
+      - name: Upload built distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+  pypi-publish:
+    name: Publish medstory-agent to PyPI via OIDC Trusted Publisher
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/medstory-agent
+    permissions:
+      id-token: write # Mandatory for PyPI OIDC Trusted Publishing & PEP 740 attestations
+    steps:
+      - name: Download built distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - name: Publish distributions to PyPI (no static API token required)
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  validate-mcp-registry:
+    name: Validate Official MCP Registry server.json
+    needs: pypi-publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate server.json metadata & README mcp-name ownership marker
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+          srv = json.loads(Path("server.json").read_text(encoding="utf-8"))
+          assert len(srv["description"]) <= 100, "MCP Registry requires description <= 100 chars"
+          readme = Path("README.md").read_text(encoding="utf-8")
+          marker = f"mcp-name: {srv['name']}"
+          assert marker in readme, f"README.md missing PyPI ownership marker: {marker}"
+          print("MCP Registry server.json & README ownership marker verified:", srv["name"])
+          EOF
+          echo "Next step: run 'mcp-publisher validate && mcp-publisher login github && mcp-publisher publish'"

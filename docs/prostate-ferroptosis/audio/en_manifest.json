@@ -1,0 +1,189 @@
+{
+  "locale": "en",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/en_plain.vtt",
+      "audio_file": null,
+      "cue_count": 11,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 4.444,
+          "text": "How Hormone Care Triggers Iron-Linked Cell Death in Lab Tests"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 4.744,
+          "end": 7.411,
+          "text": "1. What Happens in Prostate Cells"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 7.711,
+          "end": 18.378,
+          "text": "Male hormones help normal and cancer prostate cells live. Blocking them turns down NKX3.1 and a partner signal. That weakens cell shields like GPX4."
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 18.678,
+          "end": 22.234,
+          "text": "2. Were People Like Me in This Study?"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 22.534,
+          "end": 33.645,
+          "text": "This study had 0 human patients. A lab team tested mice and prostate tissue in a dish. Patient ages and backgrounds are not known yet."
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 33.945,
+          "end": 37.945,
+          "text": "3. Out of 100 People: No Human Numbers Yet"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 38.245,
+          "end": 49.356,
+          "text": "Since 0 patients joined a trial, the 100-person chart stays even at 50 vs 50. Doctors need human trials to test if new drugs work."
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 49.656,
+          "end": 52.323,
+          "text": "4. Study Limits, Paywall, and Certainty"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 52.623,
+          "end": 64.179,
+          "text": "Proof for humans is very low because this is an early lab test. The full text sits behind a paywall. We read only the short summary."
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 64.479,
+          "end": 67.59,
+          "text": "5. Safe Steps You Can Take Today"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 67.89,
+          "end": 77.668,
+          "text": "Standard hormone care already helps many men with prostate cancer. Ask your doctor before you take iron pills or change your diet."
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/en_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 17,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 2.222,
+          "text": "Hormone Care and Prostate Cells"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 2.522,
+          "end": 5.633,
+          "text": "1. How Blocking Hormones Works in Cells"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 5.933,
+          "end": 8.6,
+          "text": "Male hormones keep prostate cells alive."
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 8.9,
+          "end": 11.567,
+          "text": "Blocking hormones weakens cell fat shields."
+        },
+        {
+          "cue_id": "easy_read-act0-p2",
+          "start": 11.867,
+          "end": 14.978,
+          "text": "Iron-linked cell death then removes those cells."
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 15.278,
+          "end": 18.389,
+          "text": "2. Who Was in This Lab Study"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 18.689,
+          "end": 22.245,
+          "text": "Scientists tested 0 human patients in this study."
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 22.545,
+          "end": 25.212,
+          "text": "They studied mice and tissue dishes."
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 25.512,
+          "end": 29.068,
+          "text": "3. Why There Are No Patient Numbers Yet"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 29.368,
+          "end": 32.479,
+          "text": "The 100-person chart shows 50 vs 50."
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 32.779,
+          "end": 35.89,
+          "text": "We have 0 human trial results yet."
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 36.19,
+          "end": 39.301,
+          "text": "4. Limits and Certainty of This Study"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 39.601,
+          "end": 42.712,
+          "text": "Human proof is very low right now."
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 43.012,
+          "end": 46.123,
+          "text": "The full paper sits behind a paywall."
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 46.423,
+          "end": 49.09,
+          "text": "5. Safe Steps With Your Doctor"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 49.39,
+          "end": 52.057,
+          "text": "Keep your regular hormone care plan."
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 52.357,
+          "end": 55.913,
+          "text": "Ask your doctor before changing food or pills."
+        }
+      ]
+    }
+  }
+}

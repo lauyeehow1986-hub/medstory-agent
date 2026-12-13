@@ -1,0 +1,9 @@
+{
+  "name": "How Hormone Care Triggers Iron-Linked Cell Death in Lab Tests — MedStory",
+  "short_name": "MedStory",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#0b4f8c",
+  "description": "Accessible offline medical publication patient story."
+}

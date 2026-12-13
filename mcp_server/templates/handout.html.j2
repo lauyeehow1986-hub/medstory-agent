@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="{{ storyboard.locale }}" dir="{{ direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>{{ storyboard.title_plain }} — A4 Clinic Patient Handout</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1rem;
+      background: #fbf8f1;
+      color: #181c20;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .sheet {
+      max-inline-size: 190mm;
+      margin-inline: auto;
+      background: #ffffff;
+      border: 1.5px solid #b8afa0;
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: start;
+      border-block-end: 2px solid #0b4f8c;
+      padding-block-end: 12px;
+      margin-block-end: 12px;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 16pt; color: #0b4f8c; line-height: 1.25; }
+    h2 { margin: 12px 0 6px 0; font-size: 12pt; color: #181c20; }
+    .meta { font-size: 9pt; color: #404852; margin: 0; }
+    .qr-box {
+      text-align: center;
+      padding: 6px;
+      border: 1.5px solid #b8afa0;
+      border-radius: 6px;
+      background: #ffffff;
+      max-inline-size: 148px;
+    }
+    .qr-caption { font-size: 7.5pt; margin: 4px 0 0 0; color: #181c20; font-weight: 700; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .box {
+      background: #f6f2ea;
+      border-inline-start: 4px solid #0b4f8c;
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-block-end: 10px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 6px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #b8afa0;
+      background: #ffffff;
+      font-size: 8.8pt;
+      font-weight: 700;
+    }
+    ul { margin: 4px 0; padding-inline-start: 18px; }
+    li { margin-block-end: 4px; }
+    .checklist li { list-style-type: "☐ "; }
+    .footer {
+      border-block-start: 1px solid #b8afa0;
+      margin-block-start: 12px;
+      padding-block-start: 8px;
+      font-size: 8.5pt;
+      color: #404852;
+    }
+    .print-bar {
+      max-inline-size: 190mm;
+      margin: 0 auto 10px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .print-bar a, .print-bar button {
+      padding: 6px 12px;
+      border: 2px solid #0b4f8c;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0b4f8c;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .print-bar { display: none; }
+      .sheet { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="print-bar" aria-label="Handout actions">
+    <a href="index.html">← Back to Interactive Story</a>
+    <button type="button" onclick="window.print()">Print A4 Patient Handout</button>
+  </nav>
+
+  <main class="sheet">
+    <header class="header-grid">
+      <div>
+        <h1>{{ storyboard.title_plain }}</h1>
+        <p class="meta">
+          <strong>Study:</strong> {{ clinical_ir.study_design | replace("_", " ") }} ({% if clinical_ir.sample_size_total == 0 %}0 human patients — preclinical lab study{% else %}{{ clinical_ir.sample_size_total }} people{% endif %}, {{ clinical_ir.followup_window }}) |
+          <strong>Certainty (GRADE):</strong> {{ clinical_ir.grade_certainty | replace("_", " ") }} |
+          <strong>Status:</strong> {{ clinical_ir.review_status | replace("_", " ") }}
+        </p>
+        <div class="pill-row">
+          {% for m in clinical_ir.primary_outcome.measurements_converted %}
+          <span class="pill">{{ m.label }}: {{ m.display_si_first }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="qr-box">
+        {{ qr_svg | safe }}
+        <p class="qr-caption">Scan for Audio, Easy Read &amp; Languages</p>
+      </div>
+    </header>
+
+    <section class="box" aria-labelledby="takeaways-h">
+      <h2 id="takeaways-h">Key Takeaways</h2>
+      <ul>
+        {% for item in storyboard.key_takeaways %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <div class="two-col">
+      <section aria-labelledby="risk-h">
+        <h2 id="risk-h">Out of 100 People ({{ clinical_ir.followup_window }})</h2>
+        {{ static_icon_array_svg | safe }}
+        <p style="font-size: 9pt; margin-block-start: 6px;">
+          {{ clinical_ir.primary_outcome.icon_array_100.plain_delta_sentence }}
+        </p>
+        {% if clinical_ir.key_harms %}
+        <h2>Possible Side Effects to Watch For</h2>
+        <ul>
+          {% for h in clinical_ir.key_harms %}
+          <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </section>
+
+      <section aria-labelledby="questions-h">
+        <h2 id="questions-h">Questions to Ask Your Doctor</h2>
+        <ul class="checklist">
+          {% for q in storyboard.doctor_questions %}
+          <li>{{ q }}</li>
+          {% endfor %}
+        </ul>
+
+        <h2>Action Steps</h2>
+        <ul>
+          {% for a in storyboard.patient_actions %}
+          <li>{{ a.plain_text }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    {% if clinical_ir.evidence_completeness == "abstract_only" %}
+    <p class="abstract-only-banner" role="note" style="background:#fef3c7;border-inline-start:4px solid #b45309;padding:6px 10px;font-size:8.8pt;font-weight:700;">
+      Note: Summary compiled from abstract only (full text behind publisher paywall).
+    </p>
+    {% endif %}
+    {% if clinical_ir.funding_and_coi %}
+    <p style="font-size:8.8pt;margin:6px 0;"><strong>Study Funding:</strong> {{ clinical_ir.funding_and_coi.plain_funding_summary }}</p>
+    {% endif %}
+
+    <footer class="footer">
+      <p style="margin:0 0 4px 0;">{{ clinical_ir.medical_disclaimer }}</p>
+      <p style="margin:0;">Interactive story: {{ public_url }} | Study source: {{ clinical_ir.source_url }}</p>
+    </footer>
+  </main>
+</body>
+</html>

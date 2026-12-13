@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "medstory": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", ".", "medstory-mcp"]
+    }
+  }
+}

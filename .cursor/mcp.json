@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "medstory": {
+      "command": "uv",
+      "args": ["run", "--directory", ".", "medstory-mcp"],
+      "env": {
+        "MEDSTORY_CONTACT_EMAIL": "${env:MEDSTORY_CONTACT_EMAIL}",
+        "NCBI_API_KEY": "${env:NCBI_API_KEY}",
+        "OPENALEX_API_KEY": "${env:OPENALEX_API_KEY}"
+      }
+    }
+  }
+}

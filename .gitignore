@@ -1,0 +1,25 @@
+# Python & uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Node & Playwright
+node_modules/
+playwright-report/
+test-results/
+packages/remotion-video/out/
+
+# Secrets & local diagnostics
+.env
+.env.local
+real_world_ingest_preview.json
+evals/report.json
+evals/report.md
+*.wav
+*.mp3

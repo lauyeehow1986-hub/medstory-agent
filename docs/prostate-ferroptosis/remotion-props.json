@@ -1,0 +1,79 @@
+{
+  "composition_id": "MedStoryVertical",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_in_frames": 2302,
+  "locale": "en",
+  "direction": "ltr",
+  "title": "Hormone Care and Prostate Cells",
+  "grade_certainty": "very_low",
+  "review_status": "ai_draft",
+  "icon_array_100": {
+    "denominator": 100,
+    "control_events_per_denom": 50,
+    "treatment_events_per_denom": 50,
+    "events_prevented_per_denom": 0,
+    "no_event_either_way": 50,
+    "adverse_events_per_denom": 0,
+    "natural_frequency_control": "50 out of 100 people",
+    "natural_frequency_treatment": "50 out of 100 people",
+    "plain_delta_sentence": "Over Preclinical lab stage (no human clinical trials yet), rates were virtually identical (50 in 100 vs 50 in 100)."
+  },
+  "disclaimer": "This story explains one medical study in plain language. It is not personal medical advice. Always talk with your doctor or pharmacist before starting, stopping, or changing any medicine.",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43165685/",
+  "audio_file": null,
+  "vtt_file": "audio/en_plain.vtt",
+  "scenes": [
+    {
+      "scene_index": 0,
+      "act_key": "what_happens_in_body",
+      "heading": "1. How Blocking Hormones Works in Cells",
+      "caption": "Male hormones keep prostate cells alive.",
+      "start_frame": 0,
+      "duration_frames": 439,
+      "visual_type": "mechanism_diagram",
+      "highlight_stat": ""
+    },
+    {
+      "scene_index": 1,
+      "act_key": "people_like_me",
+      "heading": "2. Who Was in This Lab Study",
+      "caption": "Scientists tested 0 human patients in this study.",
+      "start_frame": 439,
+      "duration_frames": 479,
+      "visual_type": "cohort_card",
+      "highlight_stat": ""
+    },
+    {
+      "scene_index": 2,
+      "act_key": "act_vs_wait_100_people",
+      "heading": "3. Why There Are No Patient Numbers Yet",
+      "caption": "The 100-person chart shows 50 vs 50.",
+      "start_frame": 918,
+      "duration_frames": 492,
+      "visual_type": "icon_array_100",
+      "highlight_stat": "50 vs 50 in 100"
+    },
+    {
+      "scene_index": 3,
+      "act_key": "harms_and_certainty",
+      "heading": "4. Limits and Certainty of This Study",
+      "caption": "Human proof is very low right now.",
+      "start_frame": 1410,
+      "duration_frames": 466,
+      "visual_type": "harms_grade_meter",
+      "highlight_stat": ""
+    },
+    {
+      "scene_index": 4,
+      "act_key": "today_actions_and_doctor_questions",
+      "heading": "5. Safe Steps With Your Doctor",
+      "caption": "Keep your regular hormone care plan.",
+      "start_frame": 1876,
+      "duration_frames": 426,
+      "visual_type": "action_checklist",
+      "highlight_stat": ""
+    }
+  ]
+}
