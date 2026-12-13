@@ -218,6 +218,7 @@ em, i {
 }
 
 a {
+  color: var(--ms-accent);
   overflow-wrap: anywhere;
 }
 
@@ -786,6 +787,9 @@ h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
   text-align: center;
   max-inline-size: 12rem;
 }
+.clinic-qr-card .help-text {
+  color: #181c20;
+}
 
 
 /* ==========================================================================
@@ -847,7 +851,7 @@ h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
   background: var(--ms-prevented);
-  color: #ffffff;
+  color: var(--ms-accent-fg);
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -857,7 +861,7 @@ h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
   background: var(--ms-adverse);
-  color: #ffffff;
+  color: var(--ms-accent-fg);
   font-size: 0.85rem;
   font-weight: 700;
 }

@@ -406,3 +406,37 @@ def test_six_locale_handout_and_template_nmt_audit_hooks():
     assert 'id="safety-audit-disclosure"' in index_j2
     assert 'translate="no"' in index_j2
     assert "position: static;" in styles_css
+
+
+def test_mechanism_diagram_cjk_wrapping_rtl_and_badge_dedup():
+    from mcp_server.schemas.clinical_ir import MechanismNode
+    from mcp_server.tools.mechanism_diagram import build_mechanism_diagram
+
+    zh_spec = build_mechanism_diagram(
+        title="阻断雄激素如何削弱前列腺细胞保护盾",
+        accessible_description="实验室机制四步图。",
+        nodes=[
+            MechanismNode(node_id="n1", title="激素信号受阻", detail="阻断雄激素会清除前列腺细胞的雄激素信号。", stage_role="problem"),
+            MechanismNode(node_id="n2", title="双保护信号下降", detail="细胞内 NKX3.1 与邻近多效蛋白信号同步下降。", stage_role="intervention"),
+            MechanismNode(node_id="n3", title="仅属实验室发现", detail="仅见于小鼠与培养组织，仍需人体临床试验。", stage_role="patient_outcome"),
+        ],
+        role_badges={"problem": "1. 起始变化", "intervention": "信号传导", "patient_outcome": "研究局限"},
+    )
+    assert "1. 起始变化" in zh_spec.inline_svg
+    assert "1. 1." not in zh_spec.inline_svg
+    assert 'fill="var(--ms-accent-fg)"' in zh_spec.inline_svg
+    assert 'direction="ltr"' in zh_spec.inline_svg
+
+    ar_spec = build_mechanism_diagram(
+        title="آلية العمل المخبرية",
+        accessible_description="أربع خطوات مخبرية.",
+        nodes=[
+            MechanismNode(node_id="a1", title="حجب الهرمون", detail="يوقف حجب الهرمونات إشارة الأندروجين في الخلايا.", stage_role="problem"),
+            MechanismNode(node_id="a2", title="انخفاض الحاميين", detail="تنخفض إشارة NKX3.1 الداخلية مع بليوتروفين.", stage_role="intervention"),
+            MechanismNode(node_id="a3", title="اكتشاف مخبري", detail="أُثبت في الفئران فقط ولا تزال التجارب البشرية مطلوبة.", stage_role="patient_outcome"),
+        ],
+        role_badges={"problem": "البداية", "intervention": "التأثير", "patient_outcome": "النتيجة"},
+        direction="rtl",
+    )
+    assert 'direction="rtl"' in ar_spec.inline_svg
+    assert 'text-anchor="start"' in ar_spec.inline_svg

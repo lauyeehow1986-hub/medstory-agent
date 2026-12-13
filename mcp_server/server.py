@@ -178,6 +178,7 @@ def build_mechanism_diagram(
     accessible_description: str,
     nodes: list[MechanismNode],
     role_badges: dict[str, str] | None = None,
+    direction: str | None = None,
 ) -> MechanismDiagramSpec:
     """Compile 3-5 everyday biological steps into accessible Mermaid (accTitle/accDescr) + WCAG 2.2 AA inline SVG."""
     return _build_mechanism_diagram(
@@ -185,6 +186,7 @@ def build_mechanism_diagram(
         accessible_description=accessible_description,
         nodes=nodes,
         role_badges=role_badges,
+        direction=direction,
     )
 
 

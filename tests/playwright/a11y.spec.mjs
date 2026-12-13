@@ -139,6 +139,9 @@ test.describe("MedStory v0.6 Zero-CDN Offline, Clinic Handout, WCAG 2.2 AA & Dys
     await expect(page.locator("#meta-strip")).toHaveAttribute("aria-label", "研究概览");
     await expect(page.locator("#guided-video-stage")).toHaveAttribute("aria-label", /讲解播放器/);
     await expect(page.locator("#safety-audit-summary")).toContainText("安全");
+    const auditText = await page.locator("#safety-audit-list").textContent();
+    expect(auditText).not.toContain("abstract_only");
+    expect(auditText).not.toContain("clean");
 
     const guidedBulletsText = await page.locator("#guided-slide-text").textContent();
     const guidedCueText = await page.locator("#guided-caption-box").textContent();
@@ -175,6 +178,44 @@ test.describe("MedStory v0.6 Zero-CDN Offline, Clinic Handout, WCAG 2.2 AA & Dys
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
       expect(handoutScan.violations).toEqual([]);
+    }
+  });
+
+  test("All contrast themes pass WCAG 2.2 AA & SVG diagram text stays inside node boxes across all locales", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(indexUrl);
+
+    const locales = Object.keys(storyData.bundles || { en: true });
+    for (const loc of locales) {
+      await page.selectOption("#locale-select", loc);
+
+      const svgOutOfBounds = await page.evaluate(() => {
+        const svg = document.querySelector("#mechanism-svg-wrap svg");
+        if (!svg) return [];
+        const issues = [];
+        svg.querySelectorAll("g.mech-node").forEach((g) => {
+          const box = g.querySelector("rect").getBBox();
+          g.querySelectorAll("text").forEach((t) => {
+            const tb = t.getBBox();
+            if (tb.x < box.x - 1 || tb.x + tb.width > box.x + box.width + 1) {
+              issues.push({ txt: t.textContent, x: tb.x, r: tb.x + tb.width, boxX: box.x, boxR: box.x + box.width });
+            }
+          });
+        });
+        return issues;
+      });
+      expect(svgOutOfBounds).toEqual([]);
+
+      if (loc === "en" || loc === "zh-Hans") {
+        for (const theme of ["pastel-blue", "high-contrast"]) {
+          await page.selectOption("#theme-select", theme);
+          const scan = await new AxeBuilder({ page })
+            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+            .analyze();
+          expect(scan.violations).toEqual([]);
+        }
+        await page.selectOption("#theme-select", "cream");
+      }
     }
   });
 });

@@ -248,6 +248,8 @@
       audit_polarity: "STOP / CONTINUE action polarity lock",
       audit_passed: "Verified OK",
       audit_flagged: "Review recommended",
+      retraction_status_labels: { clean: "Clean (no retraction found)", corrected: "Corrected", expression_of_concern: "Expression of concern", retracted: "Retracted", unknown: "Not verified" },
+      completeness_labels: { full_text: "Full study text read", abstract_only: "Abstract only (paywall)", local_pdf: "Full text via local PDF", unknown: "Summary metadata only" },
       abstract_only_banner: "ABSTRACT-ONLY SUMMARY NOTICE: The full study text was behind a publisher paywall, so full side-effect tables and subgroup details could not be read automatically. Ask your doctor or upload the full PDF for complete details.",
       retraction_tpl: "INTEGRITY WARNING ({status}): This study has a retraction or expression of concern notice. Do not use it to make health decisions.",
       study_type_label: "Study type:",
@@ -369,6 +371,8 @@
       audit_polarity: "停药/继续治疗安全极性锁定",
       audit_passed: "核查通过",
       audit_flagged: "建议复核",
+      retraction_status_labels: { clean: "无撤稿或关注声明", corrected: "已勘误", expression_of_concern: "存在表达关注", retracted: "已撤稿", unknown: "未核查" },
+      completeness_labels: { full_text: "已读取完整全文", abstract_only: "仅摘要（全文受付费墙限制）", local_pdf: "本地 PDF 全文", unknown: "仅基本摘要信息" },
       abstract_only_banner: "仅基于摘要整理提示：本研究全文受出版商付费墙限制，未能自动读取完整的副作用表格及亚组数据。请联系您的医生或上传完整 PDF 获取全部细节。",
       retraction_tpl: "研究诚信警示（{status}）：本研究存在撤稿或关注声明，请勿据此做出医疗决定。",
       study_type_label: "研究类型：",
@@ -490,6 +494,8 @@
       audit_polarity: "Kunci polariti arahan BERHENTI / TERUSKAN",
       audit_passed: "Disahkan Lulus",
       audit_flagged: "Semakan disyorkan",
+      retraction_status_labels: { clean: "Bersih (tiada notis penarikan balik)", corrected: "Dibetulkan", expression_of_concern: "Penyataan kebimbangan", retracted: "Ditarik balik", unknown: "Belum disahkan" },
+      completeness_labels: { full_text: "Teks penuh dibaca", abstract_only: "Abstrak sahaja (sekatan bayaran)", local_pdf: "Teks penuh daripada PDF tempatan", unknown: "Metadata ringkas sahaja" },
       abstract_only_banner: "NOTIS RINGKASAN ABSTRAK SAHAJA: Teks penuh kajian berada di sebalik sekatan bayaran penerbit, jadi jadual kesan sampingan dan subkumpulan lengkap tidak dapat dibaca secara automatik. Tanya doktor anda atau muat naik PDF penuh.",
       retraction_tpl: "AMARAN INTEGRITI ({status}): Kajian ini mempunyai notis penarikan balik atau kebimbangan. Jangan gunakannya untuk membuat keputusan kesihatan.",
       study_type_label: "Jenis kajian:",
@@ -611,6 +617,8 @@
       audit_polarity: "قفل اتجاه تعليمات الإيقاف والاستمرار",
       audit_passed: "تم التحقق بنجاح",
       audit_flagged: "يُوصى بالمراجعة",
+      retraction_status_labels: { clean: "سليم (لا يوجد سحب)", corrected: "مُصحّح", expression_of_concern: "إشعار قلق علمي", retracted: "مسحوب", unknown: "غير مؤكّد" },
+      completeness_labels: { full_text: "النص الكامل مقروء", abstract_only: "ملخص فقط (رسوم ناشر)", local_pdf: "النص الكامل عبر ملف PDF محلي", unknown: "بيانات وصفية فقط" },
       abstract_only_banner: "تنبيه ملخص فقط: النص الكامل للدراسة محجوب برسوم الناشر، لذلك تعذّرت قراءة جداول الآثار الجانبية والمجموعات الفرعية تلقائيًا. اسأل طبيبك أو ارفع ملف PDF الكامل.",
       retraction_tpl: "تحذير نزاهة ({status}): هذه الدراسة تحمل إشعار سحب أو قلقًا علميًا. لا تستخدمها لاتخاذ قرارات صحية.",
       study_type_label: "نوع الدراسة:",
@@ -732,6 +740,8 @@
       audit_polarity: "நிறுத்து/தொடர் செயல் பாதுகாப்பு பூட்டு",
       audit_passed: "சரிபார்க்கப்பட்டது",
       audit_flagged: "மதிப்பாய்வு பரிந்துரைக்கப்படுகிறது",
+      retraction_status_labels: { clean: "சுத்தமானது (திரும்பப் பெறப்படவில்லை)", corrected: "திருத்தப்பட்டது", expression_of_concern: "கவலை அறிவிப்பு", retracted: "திரும்பப் பெறப்பட்டது", unknown: "சரிபார்க்கப்படவில்லை" },
+      completeness_labels: { full_text: "முழு உரை படிக்கப்பட்டது", abstract_only: "சுருக்கம் மட்டும் (கட்டணச் சுவர்)", local_pdf: "உள்ளூர் PDF முழு உரை", unknown: "சுருக்க விவரம் மட்டும்" },
       abstract_only_banner: "சுருக்க அறிவிப்பு: முழு ஆய்வுக் கட்டுரை கட்டணச் சுவருக்குப் பின் உள்ளது; முழு விவரங்களுக்கு உங்கள் மருத்துவரை அணுகவும்.",
       retraction_tpl: "நம்பகத்தன்மை எச்சரிக்கை ({status}): இந்த ஆய்வில் திரும்பப் பெறுதல் அறிவிப்பு உள்ளது. மருத்துவ முடிவுகளுக்குப் பயன்படுத்தாதீர்கள்.",
       study_type_label: "ஆய்வு வகை:",
@@ -853,6 +863,8 @@
       audit_polarity: "Bloqueo de polaridad DETENER / CONTINUAR",
       audit_passed: "Verificado",
       audit_flagged: "Revisión recomendada",
+      retraction_status_labels: { clean: "Sin retractaciones", corrected: "Corregido", expression_of_concern: "Expresión de preocupación", retracted: "Retractado", unknown: "No verificado" },
+      completeness_labels: { full_text: "Texto completo leído", abstract_only: "Solo resumen (muro de pago)", local_pdf: "Texto completo vía PDF local", unknown: "Solo metadatos básicos" },
       abstract_only_banner: "AVISO DE RESUMEN ÚNICAMENTE: El texto completo está tras un muro de pago editorial. Pregunte a su médico o suba el PDF completo para ver todos los detalles.",
       retraction_tpl: "ADVERTENCIA DE INTEGRIDAD ({status}): Este estudio tiene un aviso de retractación o preocupación. No lo use para decisiones médicas.",
       study_type_label: "Tipo de estudio:",
@@ -1794,9 +1806,12 @@
     if (els.safetyAuditList) {
       const bAudit = (currentBundle() && currentBundle().audit) || {};
       const retStatus = (cir.retraction && cir.retraction.status) || "unknown";
+      const retLabel = (t.retraction_status_labels && t.retraction_status_labels[retStatus]) || retStatus;
+      const compCode = cir.evidence_completeness || "unknown";
+      const compLabel = (t.completeness_labels && t.completeness_labels[compCode]) || compCode;
       const rows = [
-        `${t.audit_retraction || "Retraction Watch"}: ${retStatus}`,
-        `${t.audit_completeness || "Evidence completeness"}: ${cir.evidence_completeness || "unknown"}`,
+        `${t.audit_retraction || "Retraction Watch"}: ${retLabel}`,
+        `${t.audit_completeness || "Evidence completeness"}: ${compLabel}`,
         `${t.audit_numeric || "Numeric parity"}: ${bAudit.numeric_parity_ok ? (t.audit_passed || "OK") : (t.audit_flagged || "Review")}`,
         `${t.audit_polarity || "Action polarity"}: ${bAudit.polarity_invariance_ok ? (t.audit_passed || "OK") : (t.audit_flagged || "Review")}`,
       ];
