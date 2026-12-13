@@ -131,23 +131,19 @@
       <div id="key-takeaways" class="takeaways-box prose-measure"></div>
     </section>
 
-    <!-- Dyslexia-Friendly Dual-Coding Video Explainer + Zero-CDN Guided Storyboard Player -->
+    <!-- Storyboard-First Dual-Output: Learner-Paced Kinetic Storyboard + Secondary Share/Kiosk MP4 Drawer -->
     <section id="video-explainer-section" class="video-explainer-card" aria-labelledby="video-explainer-heading">
-      <h2 id="video-explainer-heading">Watch the Step-by-Step Video Guide</h2>
-      <p id="video-explainer-intro" class="prose-measure">Short, calm slides with icons, large text, and captions make each key idea easier to follow.</p>
-      <div id="video-mp4-wrap" class="video-mp4-wrap" hidden>
-        <video id="medstory-explainer-video" class="video-frame" controls preload="metadata" playsinline aria-labelledby="video-explainer-heading">
-          <track id="medstory-video-vtt" kind="captions" srclang="{{ default_locale }}" label="Captions" default>
-        </video>
-      </div>
-      <div id="guided-video-stage" class="guided-video-stage" aria-label="Interactive step-by-step visual player">
-        <div id="guided-slide-kicker" class="guided-slide-kicker">Part 1 of 5</div>
-        <div id="guided-slide-card" class="guided-slide-main">
-          <div id="guided-pictogram" class="pictogram-svg-slot" aria-hidden="true"></div>
-          <div class="guided-slide-copy">
-            <h3 id="guided-slide-title" class="guided-slide-title"></h3>
-            <div id="guided-slide-text" class="prose-measure"></div>
-          </div>
+      <h2 id="video-explainer-heading">Step-by-Step Visual Storyboard</h2>
+      <p id="video-explainer-intro" class="prose-measure">Walk through each concept at your own pace with animated diagrams, large labels, and optional audio captions.</p>
+      <div id="guided-video-stage" class="guided-video-stage" aria-label="Interactive step-by-step visual storyboard">
+        <div class="guided-stage-top">
+          <div id="guided-slide-kicker" class="guided-slide-kicker">Beat 1 of 12</div>
+          <div id="guided-beat-rail" class="guided-beat-rail" role="group" aria-label="Jump to storyboard beat"></div>
+        </div>
+        <div id="guided-visual-canvas" class="guided-visual-canvas" role="img" aria-label="Storyboard visual frame"></div>
+        <div class="guided-copy-block">
+          <h3 id="guided-slide-title" class="guided-slide-title"></h3>
+          <div id="guided-slide-text" class="prose-measure"></div>
         </div>
         <p id="guided-caption-box" class="guided-caption-box" aria-live="polite"></p>
         <div class="guided-progress-track" aria-hidden="true">
@@ -155,10 +151,24 @@
         </div>
         <div class="guided-controls">
           <button id="btn-guided-prev" type="button">Previous</button>
-          <button id="btn-guided-play" type="button" aria-pressed="false">Play Guided Summary</button>
+          <button id="btn-guided-play" type="button" aria-pressed="false">Play Guided Storyboard</button>
           <button id="btn-guided-next" type="button">Next</button>
+          <button id="btn-guided-captions" type="button" aria-pressed="true">Captions: On</button>
         </div>
       </div>
+      <details id="video-mp4-drawer" class="a11y-table-disclosure video-mp4-drawer" hidden>
+        <summary id="video-mp4-drawer-summary">Watch, Download, or Share Video (WhatsApp &amp; Clinic Display)</summary>
+        <div id="video-mp4-wrap" class="video-mp4-wrap">
+          <video id="medstory-explainer-video" class="video-frame" controls preload="none" playsinline aria-labelledby="video-explainer-heading">
+            <track id="medstory-video-vtt" kind="captions" srclang="{{ default_locale }}" label="Captions" default>
+          </video>
+          <div class="video-share-actions">
+            <a id="btn-download-video" class="print-btn" href="#" download style="text-decoration:none;display:inline-flex;align-items:center;">Download MP4 for WhatsApp / Clinic</a>
+            <button id="btn-save-offline-video" type="button" class="print-btn">Save Video for Offline Use</button>
+            <span id="video-offline-status" class="help-text" aria-live="polite"></span>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Wave 2: Deterministic Accessible Biological Mechanism Diagram -->

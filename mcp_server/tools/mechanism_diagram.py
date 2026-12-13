@@ -156,7 +156,7 @@ def build_mechanism_diagram(
         raw_badge = (role_badges or {}).get(n.stage_role, default_badge)
         badge = _LEADING_NUM_RE.sub("", raw_badge).strip() or default_badge
         parts.append(
-            f'<g class="mech-node">'
+            f'<g class="mech-node" data-node-index="{idx}" data-node-id="{html.escape(n.node_id)}">'
             f'<rect x="{x}" y="{y}" width="{box_w}" height="{box_h}" rx="12" '
             f'fill="var(--ms-surface)" stroke="{accent}" stroke-width="3.5"/>'
             f'<rect x="{x}" y="{y}" width="{box_w}" height="28" rx="10" fill="{accent}"/>'
@@ -182,7 +182,7 @@ def build_mechanism_diagram(
                 ax2 = x + box_w + gap - 6
             ay = y + box_h // 2
             parts.append(
-                f'<line x1="{ax1}" y1="{ay}" x2="{ax2}" y2="{ay}" '
+                f'<line class="mech-edge" data-edge-index="{idx}" x1="{ax1}" y1="{ay}" x2="{ax2}" y2="{ay}" '
                 f'stroke="var(--ms-stroke-strong)" stroke-width="3" marker-end="url(#ms-arrow)"/>'
             )
 

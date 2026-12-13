@@ -32,6 +32,7 @@
     guidedSlideIndex: 0,
     guidedPlaying: false,
     guidedTimer: null,
+    guidedCaptionsVisible: true,
   };
 
   const els = {
@@ -87,12 +88,18 @@
     takeaways: document.getElementById("key-takeaways"),
     videoHeading: document.getElementById("video-explainer-heading"),
     videoIntro: document.getElementById("video-explainer-intro"),
+    videoDrawer: document.getElementById("video-mp4-drawer"),
+    videoDrawerSummary: document.getElementById("video-mp4-drawer-summary"),
     videoMp4Wrap: document.getElementById("video-mp4-wrap"),
     videoEl: document.getElementById("medstory-explainer-video"),
     videoVttEl: document.getElementById("medstory-video-vtt"),
+    downloadVideoBtn: document.getElementById("btn-download-video"),
+    saveOfflineVideoBtn: document.getElementById("btn-save-offline-video"),
+    videoOfflineStatus: document.getElementById("video-offline-status"),
     guidedStage: document.getElementById("guided-video-stage"),
     guidedKicker: document.getElementById("guided-slide-kicker"),
-    guidedPictogram: document.getElementById("guided-pictogram"),
+    guidedBeatRail: document.getElementById("guided-beat-rail"),
+    guidedVisualCanvas: document.getElementById("guided-visual-canvas"),
     guidedTitle: document.getElementById("guided-slide-title"),
     guidedText: document.getElementById("guided-slide-text"),
     guidedCaption: document.getElementById("guided-caption-box"),
@@ -100,6 +107,7 @@
     guidedPrevBtn: document.getElementById("btn-guided-prev"),
     guidedPlayBtn: document.getElementById("btn-guided-play"),
     guidedNextBtn: document.getElementById("btn-guided-next"),
+    guidedCaptionsBtn: document.getElementById("btn-guided-captions"),
     mechanismHeading: document.getElementById("mechanism-heading"),
     mechanismSvgWrap: document.getElementById("mechanism-svg-wrap"),
     mechanismWalkthroughSummary: document.getElementById("mechanism-walkthrough-summary"),
@@ -263,13 +271,28 @@
       grade_labels: { high: "High", moderate: "Moderate", low: "Low", very_low: "Very Low" },
       status_labels: { ai_draft: "Ai Draft", clinician_reviewed: "Clinician Reviewed" },
       key_takeaways_heading: "Key Takeaways",
-      video_heading: "Watch the Step-by-Step Video Guide",
-      video_intro: "Short, calm slides with icons, large text, and captions make each key idea easier to follow.",
+      video_heading: "Step-by-Step Visual Storyboard",
+      video_intro: "Walk through each concept at your own pace with animated diagrams, large labels, and optional audio captions.",
       video_captions_label: "Captions",
       guided_prev: "Previous",
-      guided_play: "Play Guided Summary",
-      guided_pause: "Pause Guided Summary",
+      guided_play: "Play Guided Storyboard",
+      guided_pause: "Pause Guided Storyboard",
       guided_next: "Next",
+      guided_captions_on: "Captions: On",
+      guided_captions_off: "Captions: Off",
+      beat_of_tpl: "Beat {n} of {total}",
+      aria_beat_rail: "Jump to storyboard beat",
+      aria_visual_canvas: "Storyboard visual frame",
+      video_drawer_summary: "Watch, Download, or Share Video (WhatsApp & Clinic Display)",
+      video_download_btn: "Download MP4 for WhatsApp / Clinic",
+      video_save_offline_btn: "Save Video for Offline Use",
+      video_saved_offline_msg: "Video cached for offline viewing.",
+      canvas_lab_models: "Lab Mice & Tissue Models",
+      canvas_human_patients: "Human Patients Tested",
+      canvas_grade_label: "Evidence Certainty (GRADE)",
+      canvas_paywall_lock: "Abstract Only (Publisher Paywall)",
+      canvas_full_text: "Full Study Text Verified",
+      canvas_out_of_100: "Out of 100 People",
       mechanism_heading: "How This Works Inside Your Body",
       mechanism_walkthrough_summary: "Step-by-step text walkthrough of this body diagram",
       part_of_tpl: "Part {n} of {total}",
@@ -386,13 +409,28 @@
       grade_labels: { high: "高", moderate: "中等", low: "低", very_low: "极低" },
       status_labels: { ai_draft: "AI 初稿", clinician_reviewed: "临床医生已审核" },
       key_takeaways_heading: "核心要点",
-      video_heading: "观看分步护眼视频讲解",
-      video_intro: "结合清晰图标、大号字体与同步字幕的分步幻灯讲解，更适合视觉阅读困难人士。",
+      video_heading: "分步视觉故事板（含视频讲解）",
+      video_intro: "按自己的节奏浏览每一步动态机制图、清晰要点与可开关字幕，更适合护眼与慢读体验。",
       video_captions_label: "字幕",
       guided_prev: "上一步",
-      guided_play: "播放分步语音讲解",
-      guided_pause: "暂停分步讲解",
+      guided_play: "播放故事板语音",
+      guided_pause: "暂停故事板讲解",
       guided_next: "下一步",
+      guided_captions_on: "字幕：开",
+      guided_captions_off: "字幕：关",
+      beat_of_tpl: "第 {n} / {total} 拍",
+      aria_beat_rail: "跳转至指定故事板节拍",
+      aria_visual_canvas: "故事板核心视觉画面",
+      video_drawer_summary: "观看、下载或分享讲解视频（微信 / 门诊屏幕版）",
+      video_download_btn: "下载 MP4（微信/诊室分享）",
+      video_save_offline_btn: "缓存本语言视频以便离线观看",
+      video_saved_offline_msg: "已缓存至本地，可离线播放。",
+      canvas_lab_models: "实验室小鼠与培养组织",
+      canvas_human_patients: "人类受试患者",
+      canvas_grade_label: "证据确定性（GRADE）",
+      canvas_paywall_lock: "仅摘要可见（期刊付费墙）",
+      canvas_full_text: "已核对全文数据",
+      canvas_out_of_100: "每 100 人对比",
       mechanism_heading: "它在体内的作用机制",
       mechanism_walkthrough_summary: "查看体内机制图的分步文字说明",
       part_of_tpl: "第 {n} / {total} 部分",
@@ -509,13 +547,28 @@
       grade_labels: { high: "Tinggi", moderate: "Sederhana", low: "Rendah", very_low: "Sangat Rendah" },
       status_labels: { ai_draft: "Draf AI", clinician_reviewed: "Disemak Pakar Klinikal" },
       key_takeaways_heading: "Perkara Utama",
-      video_heading: "Tonton Panduan Video Langkah demi Langkah",
-      video_intro: "Slaid tenang dengan ikon jelas, teks besar dan sari kata membantu pembaca disleksia mengikuti setiap isi penting.",
+      video_heading: "Papan Cerita Visual Langkah demi Langkah",
+      video_intro: "Ikuti setiap konsep mengikut rentak sendiri dengan gambar rajah beranimasi, label ringkas dan sari kata pilihan.",
       video_captions_label: "Sari kata",
       guided_prev: "Sebelumnya",
-      guided_play: "Mainkan Ringkasan Berpandu",
-      guided_pause: "Jeda Ringkasan Berpandu",
+      guided_play: "Mainkan Papan Cerita",
+      guided_pause: "Jeda Papan Cerita",
       guided_next: "Seterusnya",
+      guided_captions_on: "Sari kata: Hidup",
+      guided_captions_off: "Sari kata: Mati",
+      beat_of_tpl: "Langkah {n} / {total}",
+      aria_beat_rail: "Lompat ke langkah papan cerita",
+      aria_visual_canvas: "Paparan visual papan cerita",
+      video_drawer_summary: "Tonton, Muat Turun, atau Kongsi Video (WhatsApp & Skrin Klinik)",
+      video_download_btn: "Muat Turun MP4 (WhatsApp / Klinik)",
+      video_save_offline_btn: "Simpan Video untuk Luar Talian",
+      video_saved_offline_msg: "Video disimpan untuk tontonan luar talian.",
+      canvas_lab_models: "Tikus Makmal & Kultur Tisu",
+      canvas_human_patients: "Pesakit Manusia Diuji",
+      canvas_grade_label: "Kepastian Bukti (GRADE)",
+      canvas_paywall_lock: "Abstrak Sahaja (Sekatan Bayaran)",
+      canvas_full_text: "Teks Penuh Disahkan",
+      canvas_out_of_100: "Daripada 100 Orang",
       mechanism_heading: "Bagaimana Ini Bertindak dalam Badan Anda",
       mechanism_walkthrough_summary: "Penerangan teks langkah demi langkah bagi rajah badan ini",
       part_of_tpl: "Bahagian {n} daripada {total}",
@@ -632,13 +685,28 @@
       grade_labels: { high: "مرتفع", moderate: "متوسط", low: "منخفض", very_low: "منخفض جدًا" },
       status_labels: { ai_draft: "مسودة ذكاء اصطناعي", clinician_reviewed: "مراجعة سريرية" },
       key_takeaways_heading: "النقاط الرئيسية",
-      video_heading: "شاهد الدليل المرئي خطوة بخطوة",
-      video_intro: "شرائح هادئة بأيقونات واضحة ونص كبير وترجمة متزامنة تسهل الفهم لقرّاء عسر القراءة.",
+      video_heading: "لوحة القصة التفاعلية خطوة بخطوة",
+      video_intro: "تصفح كل خطوة بالسرعة المناسبة لك مع رسوم متحركة واضحة وعناوين موجزة وترجمة نصية اختيارية.",
       video_captions_label: "الترجمة النصية",
       guided_prev: "السابق",
-      guided_play: "تشغيل الملخص الموجّه",
-      guided_pause: "إيقاف الملخص الموجّه",
+      guided_play: "تشغيل لوحة القصة",
+      guided_pause: "إيقاف لوحة القصة",
       guided_next: "التالي",
+      guided_captions_on: "الترجمة: مفعلة",
+      guided_captions_off: "الترجمة: مخفية",
+      beat_of_tpl: "اللقطة {n} من {total}",
+      aria_beat_rail: "الانتقال إلى لقطة محددة",
+      aria_visual_canvas: "الإطار المرئي للوحة القصة",
+      video_drawer_summary: "مشاهدة أو تنزيل أو مشاركة الفيديو (واتساب وشاشة العيادة)",
+      video_download_btn: "تنزيل MP4 للواتساب والعيادة",
+      video_save_offline_btn: "حفظ الفيديو للعرض دون إنترنت",
+      video_saved_offline_msg: "تم حفظ الفيديو للعرض دون إنترنت.",
+      canvas_lab_models: "فئران وأنسجة المختبر",
+      canvas_human_patients: "مرضى بشر مشاركون",
+      canvas_grade_label: "درجة اليقين (GRADE)",
+      canvas_paywall_lock: "ملخص فقط (رسوم الناشر)",
+      canvas_full_text: "تمت مراجعة النص الكامل",
+      canvas_out_of_100: "من بين 100 شخص",
       mechanism_heading: "كيف يعمل هذا داخل جسمك",
       mechanism_walkthrough_summary: "شرح نصي خطوة بخطوة لمخطط الجسم",
       part_of_tpl: "الجزء {n} من {total}",
@@ -755,13 +823,28 @@
       grade_labels: { high: "உயர்", moderate: "நடுத்தர", low: "குறைவு", very_low: "மிகக் குறைவு" },
       status_labels: { ai_draft: "AI வரைவு", clinician_reviewed: "மருத்துவர் மதிப்பாய்வு" },
       key_takeaways_heading: "முக்கிய குறிப்புகள்",
-      video_heading: "படிப்படியான வீடியோ வழிகாட்டியைப் பார்க்கவும்",
-      video_intro: "தெளிவான படங்கள், பெரிய எழுத்துகள் மற்றும் துணைத்தலைப்புகளுடன் கூடிய அமைதியான விளக்கங்கள்.",
+      video_heading: "படிப்படியான காட்சி கதைப்பலகை",
+      video_intro: "தெளிவான படங்கள், எளிய லேபிள்கள் மற்றும் விருப்பத் துணைத்தலைப்புகளுடன் உங்கள் வேகத்தில் கற்கவும்.",
       video_captions_label: "துணைத்தலைப்புகள்",
       guided_prev: "முந்தையது",
-      guided_play: "வழிகாட்டி சுருக்கத்தை இயக்கு",
+      guided_play: "கதைப்பலகையை இயக்கு",
       guided_pause: "இடைநிறுத்து",
       guided_next: "அடுத்தது",
+      guided_captions_on: "துணைத்தலைப்பு: இயக்கம்",
+      guided_captions_off: "துணைத்தலைப்பு: நிறுத்தம்",
+      beat_of_tpl: "காட்சி {n} / {total}",
+      aria_beat_rail: "கதைப்பலகை காட்சிக்குச் செல்லவும்",
+      aria_visual_canvas: "கதைப்பலகை காட்சி சட்டகம்",
+      video_drawer_summary: "வீடியோவைப் பார்க்கவும் / பகிரவும் (WhatsApp & மருத்துவமனை திரை)",
+      video_download_btn: "MP4 பதிவிறக்கவும்",
+      video_save_offline_btn: "ஆஃப்லைனுக்காகச் சேமிக்கவும்",
+      video_saved_offline_msg: "வீடியோ ஆஃப்லைனுக்காகச் சேமிக்கப்பட்டது.",
+      canvas_lab_models: "ஆய்வக எலிகள் & திசு மாதிரிகள்",
+      canvas_human_patients: "மனித நோயாளர்கள்",
+      canvas_grade_label: "சான்று உறுதி (GRADE)",
+      canvas_paywall_lock: "சுருக்கம் மட்டும் (கட்டணச் சுவர்)",
+      canvas_full_text: "முழு உரை சரிபார்க்கப்பட்டது",
+      canvas_out_of_100: "100 நபர்களில்",
       mechanism_heading: "இது உங்கள் உடலில் எவ்வாறு செயல்படுகிறது",
       mechanism_walkthrough_summary: "இந்த உடல் வரைபடத்தின் படிப்படியான உரை விளக்கம்",
       part_of_tpl: "பகுதி {n} / {total}",
@@ -878,13 +961,28 @@
       grade_labels: { high: "Alta", moderate: "Moderada", low: "Baja", very_low: "Muy Baja" },
       status_labels: { ai_draft: "Borrador de IA", clinician_reviewed: "Revisado por Clínico" },
       key_takeaways_heading: "Puntos Clave",
-      video_heading: "Ver la Guía en Video Paso a Paso",
-      video_intro: "Diapositivas tranquilas con iconos claros, texto grande y subtítulos diseñados para lectura con dislexia.",
+      video_heading: "Guion Gráfico Interactivo Paso a Paso",
+      video_intro: "Avance a su propio ritmo con diagramas animados, etiquetas claras y subtítulos opcionales.",
       video_captions_label: "Subtítulos",
       guided_prev: "Anterior",
-      guided_play: "Reproducir Resumen Guiado",
-      guided_pause: "Pausar Resumen Guiado",
+      guided_play: "Reproducir Guion Gráfico",
+      guided_pause: "Pausar Guion Gráfico",
       guided_next: "Siguiente",
+      guided_captions_on: "Subtítulos: Activos",
+      guided_captions_off: "Subtítulos: Ocultos",
+      beat_of_tpl: "Escena {n} de {total}",
+      aria_beat_rail: "Saltar a una escena",
+      aria_visual_canvas: "Marco visual del guion gráfico",
+      video_drawer_summary: "Ver, Descargar o Compartir Video (WhatsApp y Sala de Espera)",
+      video_download_btn: "Descargar MP4 (WhatsApp / Clínica)",
+      video_save_offline_btn: "Guardar Video Sin Conexión",
+      video_saved_offline_msg: "Video guardado para ver sin conexión.",
+      canvas_lab_models: "Ratones y Tejidos de Laboratorio",
+      canvas_human_patients: "Pacientes Humanos",
+      canvas_grade_label: "Certeza de la Evidencia (GRADE)",
+      canvas_paywall_lock: "Solo Resumen (Muro de Pago)",
+      canvas_full_text: "Texto Completo Verificado",
+      canvas_out_of_100: "De Cada 100 Personas",
       mechanism_heading: "Cómo Funciona Dentro de Su Cuerpo",
       mechanism_walkthrough_summary: "Explicación en texto paso a paso de este diagrama",
       part_of_tpl: "Parte {n} de {total}",
@@ -1491,11 +1589,264 @@
     }
   }
 
-  function renderVideoSection() {
+  function buildStoryboardBeats() {
     const t = uiT();
+    const lir = localizedIr();
+    const cir = payload.clinical_ir;
     const sb = currentBundle().storyboard;
     const acts = sb.acts || [];
-    if (!acts.length) return;
+    const mech = (lir.mechanism_diagram && lir.mechanism_diagram.nodes && lir.mechanism_diagram) || cir.mechanism_diagram;
+    const mechNodes = (mech && mech.nodes) || [];
+    const actions = sb.patient_actions || [];
+    const kindMap = {
+      mechanism_diagram: "mechanism_step",
+      cohort_card: "cohort_spotlight",
+      icon_array_100: "icon_array_compare",
+      harms_grade_meter: "harms_grade_meter",
+      action_checklist: "action_panel",
+    };
+
+    const beats = [];
+    acts.forEach((act, actIdx) => {
+      const explicit = Array.isArray(act.beats) ? act.beats : [];
+      if (explicit.length > 0) {
+        explicit.forEach((b) => {
+          beats.push({
+            actIdx,
+            actKey: act.act_key,
+            actTitle: act.heading_easy_read,
+            visualKind: b.visual_kind || kindMap[act.visual_type] || "action_panel",
+            spatialLabel: b.spatial_label,
+            spokenLine: b.spoken_line,
+            highlightIndex: Number.isFinite(b.highlight_index) ? b.highlight_index : 0,
+            uspPictogramId: b.usp_pictogram_id || act.usp_pictogram_id,
+          });
+        });
+        return;
+      }
+
+      const vKind = kindMap[act.visual_type] || "action_panel";
+      const bullets = act.easy_read_bullets && act.easy_read_bullets.length ? act.easy_read_bullets : act.plain_paragraphs;
+      if (vKind === "mechanism_step" && mechNodes.length > 0) {
+        mechNodes.forEach((node, nIdx) => {
+          const spoken = bullets[nIdx] || `${node.title}: ${node.detail}`;
+          beats.push({
+            actIdx,
+            actKey: act.act_key,
+            actTitle: act.heading_easy_read,
+            visualKind: "mechanism_step",
+            spatialLabel: node.title,
+            spokenLine: spoken,
+            highlightIndex: nIdx,
+            uspPictogramId: act.usp_pictogram_id,
+          });
+        });
+      } else if (vKind === "action_panel" && actions.length > 0) {
+        actions.forEach((aItem, aIdx) => {
+          beats.push({
+            actIdx,
+            actKey: act.act_key,
+            actTitle: act.heading_easy_read,
+            visualKind: "action_panel",
+            spatialLabel: aItem.polarity.replace(/_/g, " "),
+            spokenLine: aItem.easy_read_text || aItem.plain_text,
+            highlightIndex: aIdx,
+            uspPictogramId: aItem.usp_pictogram_id || act.usp_pictogram_id,
+            polarity: aItem.polarity,
+          });
+        });
+      } else {
+        bullets.forEach((line, bIdx) => {
+          beats.push({
+            actIdx,
+            actKey: act.act_key,
+            actTitle: act.heading_easy_read,
+            visualKind: vKind,
+            spatialLabel: act.heading_easy_read,
+            spokenLine: line,
+            highlightIndex: bIdx,
+            uspPictogramId: act.usp_pictogram_id,
+          });
+        });
+      }
+    });
+    if (!beats.length) {
+      beats.push({
+        actIdx: 0,
+        actKey: "overview",
+        actTitle: sb.title_easy_read || t.video_heading,
+        visualKind: "cohort_spotlight",
+        spatialLabel: sb.title_easy_read,
+        spokenLine: (sb.key_takeaways || [])[0] || sb.title_plain,
+        highlightIndex: 0,
+        uspPictogramId: "general_instruction",
+      });
+    }
+    return beats;
+  }
+
+  function trimCanvasLabel(text, maxUnits) {
+    let used = 0;
+    let out = "";
+    for (const ch of String(text || "").trim()) {
+      const code = ch.codePointAt(0) || 0;
+      const u = code >= 0x2e80 && !(code >= 0xfb50 && code <= 0xfeff) ? 2 : 1;
+      if (used + u > maxUnits) {
+        out += "…";
+        break;
+      }
+      out += ch;
+      used += u;
+    }
+    return out;
+  }
+
+  function renderBeatVisualCanvas(beat) {
+    const t = uiT();
+    const lir = localizedIr();
+    const cir = payload.clinical_ir;
+    const isRtl = document.documentElement.dir === "rtl";
+    const svgDir = isRtl ? "rtl" : "ltr";
+
+    if (beat.visualKind === "mechanism_step") {
+      const mech = (lir.mechanism_diagram && lir.mechanism_diagram.nodes && lir.mechanism_diagram) || cir.mechanism_diagram;
+      const nodes = (mech && mech.nodes) || [];
+      if (nodes.length > 0) {
+        const count = Math.min(4, nodes.length);
+        const boxW = 144;
+        const gap = 20;
+        const padX = 14;
+        const totalW = padX * 2 + count * boxW + (count - 1) * gap;
+        const activeIdx = Math.max(0, Math.min(count - 1, beat.highlightIndex));
+        let inner = `<defs><marker id="sb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ms-accent)"/></marker></defs>`;
+        for (let i = 0; i < count; i++) {
+          const n = nodes[i];
+          const x = isRtl ? totalW - padX - (i + 1) * boxW - i * gap : padX + i * (boxW + gap);
+          const textX = isRtl ? x + boxW - 10 : x + 10;
+          const isAct = i === activeIdx;
+          const op = isAct ? "1" : i < activeIdx ? "0.62" : "0.4";
+          const stroke = isAct ? "var(--ms-accent)" : "var(--ms-border)";
+          const sw = isAct ? "3.5" : "1.5";
+          const hdrFill = isAct ? "var(--ms-accent)" : "var(--ms-surface-alt)";
+          const hdrTxt = isAct ? "var(--ms-accent-fg)" : "var(--ms-fg)";
+          inner += `<g opacity="${op}">` +
+            `<rect x="${x}" y="12" width="${boxW}" height="96" rx="10" fill="var(--ms-surface)" stroke="${stroke}" stroke-width="${sw}"/>` +
+            `<rect x="${x}" y="12" width="${boxW}" height="24" rx="8" fill="${hdrFill}"/>` +
+            `<text x="${textX}" y="28" text-anchor="start" fill="${hdrTxt}" font-size="12" font-weight="700">${i + 1}. ${escapeHtml(trimCanvasLabel(n.title, 14))}</text>` +
+            `<text x="${textX}" y="58" text-anchor="start" fill="var(--ms-fg)" font-size="11.5" font-weight="600">${escapeHtml(trimCanvasLabel(isAct ? beat.spatialLabel : n.detail, 18))}</text>` +
+            `</g>`;
+          if (i < count - 1) {
+            const ax1 = isRtl ? x - 3 : x + boxW + 3;
+            const ax2 = isRtl ? x - gap + 5 : x + boxW + gap - 5;
+            const eStroke = i < activeIdx ? "var(--ms-accent)" : "var(--ms-border)";
+            inner += `<line x1="${ax1}" y1="60" x2="${ax2}" y2="60" stroke="${eStroke}" stroke-width="2.5" marker-end="url(#sb-arrow)"/>`;
+          }
+        }
+        return `<svg viewBox="0 0 ${totalW} 120" direction="${svgDir}" aria-hidden="true">${inner}</svg>`;
+      }
+    }
+
+    if (beat.visualKind === "cohort_spotlight") {
+      const n = cir.sample_size_total;
+      const isZero = n === 0;
+      const leftColor = isZero ? "#fef3c7" : "var(--ms-surface-alt)";
+      const leftText = isZero ? "#451a03" : "var(--ms-fg)";
+      const leftBorder = isZero ? "#b45309" : "var(--ms-accent)";
+      const box1X = isRtl ? 330 : 14;
+      const box2X = isRtl ? 14 : 330;
+      const tx1 = box1X + 148;
+      const tx2 = box2X + 148;
+      const studyVal = (lir.study_design_label || t.study_design_labels[cir.study_design] || cir.study_design);
+      const rightLabel = isZero ? t.canvas_lab_models : trimCanvasLabel(studyVal, 26);
+      return `<svg viewBox="0 0 640 132" direction="${svgDir}" aria-hidden="true">` +
+        `<rect x="${box1X}" y="10" width="296" height="112" rx="12" fill="${leftColor}" stroke="${leftBorder}" stroke-width="2.5"/>` +
+        `<text x="${tx1}" y="60" text-anchor="middle" fill="${leftText}" font-size="38" font-weight="800">${n}</text>` +
+        `<text x="${tx1}" y="92" text-anchor="middle" fill="${leftText}" font-size="14" font-weight="700">${escapeHtml(trimCanvasLabel(t.canvas_human_patients, 26))}</text>` +
+        `<rect x="${box2X}" y="10" width="296" height="112" rx="12" fill="var(--ms-surface-alt)" stroke="var(--ms-accent)" stroke-width="2.5"/>` +
+        `<text x="${tx2}" y="54" text-anchor="middle" fill="var(--ms-accent)" font-size="15" font-weight="700">${escapeHtml(trimCanvasLabel(beat.spatialLabel, 28))}</text>` +
+        `<text x="${tx2}" y="86" text-anchor="middle" fill="var(--ms-fg)" font-size="13.5" font-weight="600">${escapeHtml(trimCanvasLabel(rightLabel, 28))}</text>` +
+        `</svg>`;
+    }
+
+    if (beat.visualKind === "icon_array_compare") {
+      const po = cir.primary_outcome;
+      const arr = po.icon_array_100;
+      const tx = arr.treatment_events_per_denom;
+      const ctrl = arr.control_events_per_denom;
+      const prevented = Math.max(0, ctrl - tx);
+      const adv = arr.adverse_events_per_denom || 0;
+      const gridX = isRtl ? 410 : 18;
+      const cardX = isRtl ? 18 : 220;
+      let dots = "";
+      for (let i = 0; i < 100; i++) {
+        const r = Math.floor(i / 10);
+        const c = i % 10;
+        const visC = isRtl ? 9 - c : c;
+        const cx = gridX + visC * 16 + 8;
+        const cy = 10 + r * 14 + 7;
+        let fill = "var(--ms-no-event)";
+        if (i < tx) fill = "var(--ms-still-occurs)";
+        else if (i < tx + prevented) fill = "var(--ms-prevented)";
+        else if (i < tx + prevented + adv) fill = "var(--ms-adverse)";
+        dots += `<circle cx="${cx}" cy="${cy}" r="5" fill="${fill}" stroke="var(--ms-stroke-strong)" stroke-width="0.8"/>`;
+      }
+      const cCenter = cardX + 190;
+      return `<svg viewBox="0 0 640 160" direction="${svgDir}" aria-hidden="true">` +
+        dots +
+        `<rect x="${cardX}" y="14" width="380" height="132" rx="12" fill="var(--ms-surface-alt)" stroke="var(--ms-border)" stroke-width="2"/>` +
+        `<text x="${cCenter}" y="52" text-anchor="middle" fill="var(--ms-fg)" font-size="15" font-weight="700">${escapeHtml(trimCanvasLabel(t.canvas_out_of_100, 26))}</text>` +
+        `<text x="${cCenter}" y="94" text-anchor="middle" fill="var(--ms-accent)" font-size="30" font-weight="800">${tx} vs ${ctrl}</text>` +
+        `<text x="${cCenter}" y="124" text-anchor="middle" fill="var(--ms-fg)" font-size="13.5" font-weight="600">${escapeHtml(trimCanvasLabel(beat.spatialLabel, 34))}</text>` +
+        `</svg>`;
+    }
+
+    if (beat.visualKind === "harms_grade_meter") {
+      const levels = ["very_low", "low", "moderate", "high"];
+      const activeLv = levels.indexOf(cir.grade_certainty);
+      const isPaywall = cir.evidence_completeness === "abstract_only";
+      let bars = "";
+      for (let i = 0; i < 4; i++) {
+        const bx = isRtl ? 468 - i * 148 : 24 + i * 148;
+        const lvKey = levels[i];
+        const lvTxt = (lir.grade_label && i === activeLv ? lir.grade_label : (t.grade_labels && t.grade_labels[lvKey]) || lvKey);
+        const on = i === activeLv;
+        bars += `<rect x="${bx}" y="38" width="136" height="40" rx="8" fill="${on ? "var(--ms-accent)" : "var(--ms-surface-alt)"}" stroke="${on ? "var(--ms-accent)" : "var(--ms-border)"}" stroke-width="2"/>` +
+          `<text x="${bx + 68}" y="63" text-anchor="middle" fill="${on ? "var(--ms-accent-fg)" : "var(--ms-fg)"}" font-size="13" font-weight="700">${escapeHtml(trimCanvasLabel(lvTxt, 14))}</text>`;
+      }
+      const badgeFill = isPaywall ? "#fef3c7" : "var(--ms-prevented)";
+      const badgeTxt = isPaywall ? "#451a03" : "var(--ms-accent-fg)";
+      const badgeBorder = isPaywall ? "#b45309" : "var(--ms-prevented)";
+      const badgeLabel = isPaywall ? t.canvas_paywall_lock : t.canvas_full_text;
+      return `<svg viewBox="0 0 640 144" direction="${svgDir}" aria-hidden="true">` +
+        `<text x="320" y="24" text-anchor="middle" fill="var(--ms-fg)" font-size="14" font-weight="700">${escapeHtml(trimCanvasLabel(t.canvas_grade_label, 38))}</text>` +
+        bars +
+        `<rect x="64" y="92" width="512" height="38" rx="19" fill="${badgeFill}" stroke="${badgeBorder}" stroke-width="2"/>` +
+        `<text x="320" y="116" text-anchor="middle" fill="${badgeTxt}" font-size="13.5" font-weight="700">${escapeHtml(trimCanvasLabel(badgeLabel, 44))}</text>` +
+        `</svg>`;
+    }
+
+    const picSvg = getPictogramSvg(beat.uspPictogramId);
+    const pol = beat.polarity || "";
+    const stripe =
+      pol === "STOP_OR_AVOID"
+        ? "var(--ms-still-occurs)"
+        : pol === "CONTINUE_OR_START"
+          ? "var(--ms-prevented)"
+          : pol === "SEEK_URGENT_CARE"
+            ? "var(--ms-adverse)"
+            : "var(--ms-accent)";
+    return `<div class="guided-action-frame" style="border-inline-start: 6px solid ${stripe}; padding-inline-start: 0.9rem; display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;">` +
+      `<div class="pictogram-svg-slot" aria-hidden="true">${picSvg}</div>` +
+      `<div style="flex: 1 1 14rem; min-inline-size: 0;">` +
+      `<strong style="color: var(--ms-accent); display: block; margin-block-end: 0.25rem;">${escapeHtml(beat.spatialLabel)}</strong>` +
+      `<p style="margin: 0; font-weight: 600;">${escapeHtml(beat.spokenLine)}</p>` +
+      `</div></div>`;
+  }
+
+  function renderVideoSection() {
+    const t = uiT();
+    const beats = buildStoryboardBeats();
+    if (!beats.length) return;
 
     if (els.videoHeading) els.videoHeading.textContent = t.video_heading;
     if (els.videoIntro) els.videoIntro.textContent = t.video_intro;
@@ -1505,12 +1856,21 @@
       els.guidedPlayBtn.textContent = state.guidedPlaying ? t.guided_pause : t.guided_play;
       els.guidedPlayBtn.setAttribute("aria-pressed", String(state.guidedPlaying));
     }
+    if (els.guidedCaptionsBtn) {
+      els.guidedCaptionsBtn.textContent = state.guidedCaptionsVisible ? t.guided_captions_on : t.guided_captions_off;
+      els.guidedCaptionsBtn.setAttribute("aria-pressed", String(state.guidedCaptionsVisible));
+    }
+    if (els.videoDrawerSummary) els.videoDrawerSummary.textContent = t.video_drawer_summary;
+    if (els.downloadVideoBtn) els.downloadVideoBtn.textContent = t.video_download_btn;
+    if (els.saveOfflineVideoBtn) els.saveOfflineVideoBtn.textContent = t.video_save_offline_btn;
 
     const videoRel = (payload.video_files || {})[state.locale];
     const vttMap = payload.video_vtt_files || {};
-    if (els.videoMp4Wrap && els.videoEl) {
+    if (els.videoDrawer && els.videoEl) {
       if (videoRel) {
-        els.videoMp4Wrap.hidden = false;
+        els.videoDrawer.hidden = false;
+        if (els.videoMp4Wrap) els.videoMp4Wrap.hidden = false;
+        if (els.downloadVideoBtn) els.downloadVideoBtn.setAttribute("href", videoRel);
         const desiredVtt = vttMap[state.locale] || (() => {
           const manifests = payload.audio_manifests || {};
           const locM = manifests[state.locale];
@@ -1531,55 +1891,80 @@
           els.videoEl.load();
         }
       } else {
-        els.videoMp4Wrap.hidden = true;
+        els.videoDrawer.hidden = true;
         els.videoEl.removeAttribute("src");
       }
     }
 
-    const idx = Math.max(0, Math.min(acts.length - 1, state.guidedSlideIndex));
+    const idx = Math.max(0, Math.min(beats.length - 1, state.guidedSlideIndex));
     state.guidedSlideIndex = idx;
-    const act = acts[idx];
-    const bullets = (act.easy_read_bullets || []).slice(0, 2);
-    const captionCue = act.visual_alt_short || bullets.join(" ");
+    const beat = beats[idx];
 
     if (els.guidedKicker) {
-      els.guidedKicker.textContent = fmt(t.part_of_tpl, { n: idx + 1, total: acts.length });
+      els.guidedKicker.textContent = fmt(t.beat_of_tpl, { n: idx + 1, total: beats.length });
     }
-    if (els.guidedPictogram) {
-      els.guidedPictogram.innerHTML = getPictogramSvg(act.usp_pictogram_id);
+    if (els.guidedBeatRail) {
+      els.guidedBeatRail.setAttribute("aria-label", t.aria_beat_rail);
+      els.guidedBeatRail.innerHTML = beats
+        .map(
+          (b, bIdx) =>
+            `<button type="button" class="guided-beat-dot" data-beat-idx="${bIdx}" aria-current="${
+              bIdx === idx ? "step" : "false"
+            }" aria-label="${escapeHtml(fmt(t.beat_of_tpl, { n: bIdx + 1, total: beats.length }) + ": " + b.spatialLabel)}">${
+              bIdx + 1
+            }</button>`
+        )
+        .join("");
+      els.guidedBeatRail.querySelectorAll(".guided-beat-dot").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.guidedSlideIndex = Number(btn.getAttribute("data-beat-idx")) || 0;
+          if (state.guidedPlaying) {
+            if (state.guidedTimer) clearTimeout(state.guidedTimer);
+            stepGuidedPlayLoop();
+          } else {
+            renderVideoSection();
+          }
+        });
+      });
+    }
+    if (els.guidedVisualCanvas) {
+      els.guidedVisualCanvas.setAttribute("aria-label", `${t.aria_visual_canvas}: ${beat.spatialLabel}`);
+      els.guidedVisualCanvas.innerHTML = renderBeatVisualCanvas(beat);
     }
     if (els.guidedTitle) {
-      els.guidedTitle.textContent = act.heading_easy_read;
+      els.guidedTitle.textContent = beat.actTitle;
     }
     if (els.guidedText) {
-      els.guidedText.innerHTML =
-        `<ul class="guided-bullets-list">` +
-        bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("") +
-        `</ul>`;
+      els.guidedText.innerHTML = `<p style="margin-block-end:0.35rem;font-weight:700;">${escapeHtml(beat.spatialLabel)}</p>`;
     }
     if (els.guidedCaption) {
-      els.guidedCaption.textContent = captionCue;
+      els.guidedCaption.hidden = !state.guidedCaptionsVisible;
+      els.guidedCaption.textContent = beat.spokenLine;
     }
     if (els.guidedProgressFill) {
-      els.guidedProgressFill.style.inlineSize = `${Math.round(((idx + 1) / acts.length) * 100)}%`;
+      els.guidedProgressFill.style.inlineSize = `${Math.round(((idx + 1) / beats.length) * 100)}%`;
     }
   }
 
   function stepGuidedPlayLoop() {
     if (!state.guidedPlaying) return;
-    const acts = currentBundle().storyboard.acts || [];
-    if (!acts.length) {
+    const beats = buildStoryboardBeats();
+    if (!beats.length) {
       stopGuidedPlayer();
       return;
     }
     renderVideoSection();
-    const act = acts[state.guidedSlideIndex];
-    const spoken = `${act.heading_easy_read}. ${(act.easy_read_bullets || []).slice(0, 2).join(" ")}`;
+    const beat = beats[state.guidedSlideIndex];
+    const spoken = beat.spokenLine || beat.spatialLabel;
     const rate = Number(els.rateSelect && els.rateSelect.value) || 1.0;
+    const isCjk = /^(zh|ja)/i.test(state.locale || "");
+    const fallbackMs = Math.round(
+      Math.max(2600, (spoken.length / (isCjk ? 8.5 : 16.0)) * 1000) / rate
+    );
 
     const advanceNext = () => {
       if (!state.guidedPlaying) return;
-      if (state.guidedSlideIndex >= acts.length - 1) {
+      if (state.guidedSlideIndex >= beats.length - 1) {
         stopGuidedPlayer();
         return;
       }
@@ -1595,19 +1980,19 @@
         utter.rate = rate;
         utter.onend = () => {
           if (state.guidedPlaying) {
-            state.guidedTimer = setTimeout(advanceNext, 700);
+            state.guidedTimer = setTimeout(advanceNext, 550);
           }
         };
         utter.onerror = () => {
           if (state.guidedPlaying) {
-            state.guidedTimer = setTimeout(advanceNext, Math.round(5500 / rate));
+            state.guidedTimer = setTimeout(advanceNext, fallbackMs);
           }
         };
         window.speechSynthesis.speak(utter);
         return;
       } catch (_) {}
     }
-    state.guidedTimer = setTimeout(advanceNext, Math.round(5500 / rate));
+    state.guidedTimer = setTimeout(advanceNext, fallbackMs);
   }
 
   function applyUiChromeLocalization() {
@@ -1956,8 +2341,8 @@
 
   if (els.guidedPrevBtn) {
     els.guidedPrevBtn.addEventListener("click", () => {
-      const acts = currentBundle().storyboard.acts || [];
-      if (!acts.length) return;
+      const beats = buildStoryboardBeats();
+      if (!beats.length) return;
       state.guidedSlideIndex = Math.max(0, state.guidedSlideIndex - 1);
       if (state.guidedPlaying) {
         if (state.guidedTimer) clearTimeout(state.guidedTimer);
@@ -1970,14 +2355,41 @@
 
   if (els.guidedNextBtn) {
     els.guidedNextBtn.addEventListener("click", () => {
-      const acts = currentBundle().storyboard.acts || [];
-      if (!acts.length) return;
-      state.guidedSlideIndex = Math.min(acts.length - 1, state.guidedSlideIndex + 1);
+      const beats = buildStoryboardBeats();
+      if (!beats.length) return;
+      state.guidedSlideIndex = Math.min(beats.length - 1, state.guidedSlideIndex + 1);
       if (state.guidedPlaying) {
         if (state.guidedTimer) clearTimeout(state.guidedTimer);
         stepGuidedPlayLoop();
       } else {
         renderVideoSection();
+      }
+    });
+  }
+
+  if (els.guidedCaptionsBtn) {
+    els.guidedCaptionsBtn.addEventListener("click", () => {
+      state.guidedCaptionsVisible = !state.guidedCaptionsVisible;
+      renderVideoSection();
+    });
+  }
+
+  if (els.saveOfflineVideoBtn) {
+    els.saveOfflineVideoBtn.addEventListener("click", async () => {
+      const videoRel = (payload.video_files || {})[state.locale];
+      if (!videoRel) return;
+      try {
+        const resp = await fetch(videoRel);
+        if (resp && resp.ok && "caches" in window) {
+          const keys = await window.caches.keys();
+          if (keys.length > 0) {
+            const cache = await window.caches.open(keys[0]);
+            await cache.put(new URL(videoRel, window.location.href).toString(), resp.clone());
+          }
+          if (els.videoOfflineStatus) els.videoOfflineStatus.textContent = uiT().video_saved_offline_msg;
+        }
+      } catch (_err) {
+        /* ignore offline cache errors in file:// mode */
       }
     });
   }

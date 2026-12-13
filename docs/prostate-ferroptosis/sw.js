@@ -1,4 +1,4 @@
-const CACHE_NAME = "medstory-prostate-ferroptosis-43165685-v08";
+const CACHE_NAME = "medstory-prostate-ferroptosis-43165685-v09";
 const PRECACHE_URLS = [
   "./index.html",
   "./styles.css",
@@ -10,10 +10,6 @@ const PRECACHE_URLS = [
   "./handout_zh-Hans.html",
   "./handout_ms.html",
   "./handout_ar.html",
-  "./video/story_en.mp4",
-  "./video/story_zh-Hans.mp4",
-  "./video/story_ms.mp4",
-  "./video/story_ar.mp4",
   "./video/story_en.vtt",
   "./video/story_zh-Hans.vtt",
   "./video/story_ms.vtt",
@@ -27,6 +23,24 @@ const PRECACHE_URLS = [
   "./audio/ar_plain.vtt",
   "./audio/ar_easy_read.vtt"
 ];
+const RUNTIME_VIDEO_URLS = [
+  "./video/story_en.mp4",
+  "./video/story_zh-Hans.mp4",
+  "./video/story_ms.mp4",
+  "./video/story_ar.mp4"
+];
+
+function isRuntimeVideoUrl(reqUrl) {
+  try {
+    const u = new URL(reqUrl);
+    return RUNTIME_VIDEO_URLS.some((rel) => {
+      const clean = rel.replace(/^\.\//, "");
+      return u.pathname.endsWith("/" + clean) || u.pathname.endsWith(clean);
+    });
+  } catch (_e) {
+    return false;
+  }
+}
 
 async function buildRangeResponse(cached, rangeHeader) {
   const buf = await cached.arrayBuffer();
@@ -77,9 +91,16 @@ self.addEventListener("fetch", (event) => {
   const rangeHeader = event.request.headers.get("range");
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-      if (!cached) return fetch(event.request);
-      if (rangeHeader) return buildRangeResponse(cached, rangeHeader);
-      return cached;
+      if (cached) {
+        return rangeHeader ? buildRangeResponse(cached, rangeHeader) : cached;
+      }
+      return fetch(event.request).then((resp) => {
+        if (resp && resp.status === 200 && !rangeHeader && isRuntimeVideoUrl(event.request.url)) {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
+        return resp;
+      });
     })
   );
 });

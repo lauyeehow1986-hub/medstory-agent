@@ -13,6 +13,22 @@ ActKey = Literal[
 ]
 
 ActionPolarity = Literal["STOP_OR_AVOID", "CONTINUE_OR_START", "SEEK_URGENT_CARE", "DISCUSS_WITH_DOCTOR"]
+BeatVisualKind = Literal[
+    "mechanism_step",
+    "cohort_spotlight",
+    "icon_array_compare",
+    "harms_grade_meter",
+    "action_panel",
+]
+
+
+class PanelBeat(BaseModel):
+    beat_id: str
+    visual_kind: BeatVisualKind
+    spatial_label: str = Field(..., description="Short on-canvas label (<=5 words / <=14 CJK chars) anchored to visual")
+    spoken_line: str = Field(..., description="Calm spoken clause synced to this visual state (EN/AR <=20 CPS, ZH <=9 CPS)")
+    highlight_index: int = Field(default=0, ge=0)
+    usp_pictogram_id: str | None = None
 
 
 class TeachBackCard(BaseModel):
@@ -43,6 +59,7 @@ class DualTrackAct(BaseModel):
     visual_alt_short: str
     visual_long_description: str
     usp_pictogram_id: str | None = None
+    beats: list[PanelBeat] = Field(default_factory=list)
     teach_back: TeachBackCard | None = None
 
 

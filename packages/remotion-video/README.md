@@ -1,6 +1,8 @@
-# MedStory Remotion 9:16 Vertical Video Bridge
+# MedStory Remotion Studio Export (Optional / Superseded Default)
 
-Renders a 60-second, WCAG-captioned 1080×1920 explainer video directly from the `remotion-props.json` exported by `export_remotion_video_spec`.
+> **Note:** Default production MP4 generation uses the zero-new-dependency shared DOM/SVG renderer (`node scripts/render_storyboard_video.mjs`), which animates the exact same WCAG-audited PWA SVG/D3 visuals without React duplication. Keep `packages/remotion-video` only if you specifically need Remotion Studio timeline scrubbing from `remotion-props.json`.
+
+Renders a 1080×1920 explainer video directly from `remotion-props.json` exported by `export_remotion_video_spec`.
 
 ```bash
 cd packages/remotion-video

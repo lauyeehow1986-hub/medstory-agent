@@ -53,6 +53,9 @@ def _extract_numeric_multiset(storyboard: PatientStoryboardJSON) -> list[str]:
     for act in storyboard.acts:
         chunks.extend(act.plain_paragraphs)
         chunks.extend(act.easy_read_bullets)
+        for beat in act.beats:
+            chunks.append(beat.spatial_label)
+            chunks.append(beat.spoken_line)
     for item in storyboard.patient_actions:
         chunks.append(item.plain_text)
         chunks.append(item.easy_read_text)

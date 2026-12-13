@@ -612,6 +612,8 @@ h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
   .chart-action-row,
   .teach-back-box,
   .guided-controls,
+  .guided-beat-rail,
+  .video-mp4-drawer,
   .video-mp4-wrap,
   .print-btn {
     display: none !important;
@@ -914,29 +916,93 @@ h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
   margin-block-start: 1rem;
 }
 
+.guided-stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-end: 0.75rem;
+}
+
 .guided-slide-kicker {
-  margin-block-end: 0.5rem;
-  font-size: 0.9rem;
+  margin-block-end: 0;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--ms-accent);
   letter-spacing: 0.04em;
 }
 
-.guided-slide-main {
+.guided-beat-rail {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
+  gap: 0.35rem;
+  max-inline-size: 100%;
 }
 
-.guided-slide-copy {
-  flex: 1 1 16rem;
+.guided-beat-dot {
+  min-block-size: 2rem;
+  min-inline-size: 2rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ms-accent);
+  background: var(--ms-surface);
+  color: var(--ms-fg);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guided-beat-dot[aria-current="step"] {
+  background: var(--ms-accent);
+  color: var(--ms-accent-fg);
+}
+
+@keyframes msBeatFade {
+  from { opacity: 0.25; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.guided-visual-canvas {
+  background: var(--ms-surface);
+  border: 1.5px solid var(--ms-border);
+  border-radius: 0.65rem;
+  padding: 0.85rem;
+  margin-block-end: 0.85rem;
+  max-inline-size: 100%;
+  overflow: hidden;
+  animation: msBeatFade 260ms ease-out;
+}
+
+.guided-visual-canvas svg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-inline: auto;
+}
+
+.guided-copy-block {
   min-inline-size: 0;
 }
 
 .guided-slide-title {
-  margin-block-end: 0.45rem;
+  margin-block-end: 0.35rem;
   font-size: clamp(1.15rem, 2vw, 1.45rem);
+}
+
+.video-mp4-drawer {
+  margin-block-start: 1rem;
+  background: var(--ms-surface-alt);
+}
+
+.video-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-start: 0.75rem;
 }
 
 .guided-caption-box {

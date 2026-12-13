@@ -16,11 +16,28 @@ from mcp_server.tools.video_bridge import export_remotion_video_spec
 TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates"
 
 
-def _build_service_worker(cache_name: str, files_to_cache: list[str]) -> str:
+def _build_service_worker(
+    cache_name: str,
+    files_to_cache: list[str],
+    runtime_video_urls: list[str] | None = None,
+) -> str:
     entries = json.dumps(files_to_cache, indent=2)
+    video_entries = json.dumps(runtime_video_urls or [], indent=2)
     return (
         f'const CACHE_NAME = "{cache_name}";\n'
-        f"const PRECACHE_URLS = {entries};\n\n"
+        f"const PRECACHE_URLS = {entries};\n"
+        f"const RUNTIME_VIDEO_URLS = {video_entries};\n\n"
+        "function isRuntimeVideoUrl(reqUrl) {\n"
+        "  try {\n"
+        "    const u = new URL(reqUrl);\n"
+        "    return RUNTIME_VIDEO_URLS.some((rel) => {\n"
+        '      const clean = rel.replace(/^\\.\\//, "");\n'
+        '      return u.pathname.endsWith("/" + clean) || u.pathname.endsWith(clean);\n'
+        "    });\n"
+        "  } catch (_e) {\n"
+        "    return false;\n"
+        "  }\n"
+        "}\n\n"
         "async function buildRangeResponse(cached, rangeHeader) {\n"
         "  const buf = await cached.arrayBuffer();\n"
         "  const total = buf.byteLength;\n"
@@ -67,9 +84,16 @@ def _build_service_worker(cache_name: str, files_to_cache: list[str]) -> str:
         '  const rangeHeader = event.request.headers.get("range");\n'
         "  event.respondWith(\n"
         "    caches.match(event.request, { ignoreSearch: true }).then((cached) => {\n"
-        "      if (!cached) return fetch(event.request);\n"
-        "      if (rangeHeader) return buildRangeResponse(cached, rangeHeader);\n"
-        "      return cached;\n"
+        "      if (cached) {\n"
+        "        return rangeHeader ? buildRangeResponse(cached, rangeHeader) : cached;\n"
+        "      }\n"
+        "      return fetch(event.request).then((resp) => {\n"
+        "        if (resp && resp.status === 200 && !rangeHeader && isRuntimeVideoUrl(event.request.url)) {\n"
+        "          const clone = resp.clone();\n"
+        "          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});\n"
+        "        }\n"
+        "        return resp;\n"
+        "      });\n"
         "    })\n"
         "  );\n"
         "});\n"
@@ -183,11 +207,20 @@ def compile_medstory_bundle(
     (out / "manifest.webmanifest").write_text(json.dumps(pwa_manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     cache_files = ["./index.html", "./styles.css", "./app.js", "./story-data.json", "./handout.html", "./handout.js", "./manifest.webmanifest"]
+    runtime_videos: list[str] = []
     for extra_name in extra_handout_names:
         cache_files.append(f"./{extra_name}")
-    for v_rel in [*((video_files or {}).values()), *((video_vtt_files or {}).values())]:
+    for v_rel in (video_files or {}).values():
         if v_rel and not v_rel.startswith(("http://", "https://")):
             norm = v_rel if v_rel.startswith("./") else f"./{v_rel.lstrip('/')}"
+            if norm.lower().endswith((".mp4", ".webm")):
+                if norm not in runtime_videos:
+                    runtime_videos.append(norm)
+            elif norm not in cache_files:
+                cache_files.append(norm)
+    for vtt_rel in (video_vtt_files or {}).values():
+        if vtt_rel and not vtt_rel.startswith(("http://", "https://")):
+            norm = vtt_rel if vtt_rel.startswith("./") else f"./{vtt_rel.lstrip('/')}"
             if norm not in cache_files:
                 cache_files.append(norm)
     for loc_m in (audio_manifests or {}).values():
@@ -196,7 +229,11 @@ def compile_medstory_bundle(
                 cache_files.append(f"./{tinfo['vtt_file']}")
             if tinfo.get("audio_file"):
                 cache_files.append(f"./{tinfo['audio_file']}")
-    sw_code = _build_service_worker(f"medstory-{default_bundle.storyboard.story_id}-v08", cache_files)
+    sw_code = _build_service_worker(
+        f"medstory-{default_bundle.storyboard.story_id}-v09",
+        cache_files,
+        runtime_video_urls=runtime_videos,
+    )
     (out / "sw.js").write_text(sw_code, encoding="utf-8")
 
     return {

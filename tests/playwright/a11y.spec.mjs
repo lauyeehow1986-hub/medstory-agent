@@ -159,23 +159,33 @@ test.describe("MedStory v0.6 Zero-CDN Offline, Clinic Handout, WCAG 2.2 AA & Dys
     expect(heroBox.width).toBeGreaterThanOrEqual(320);
 
     await expect(page.locator("#lbl-study-type")).toContainText("研究类型");
-    await expect(page.locator("#video-explainer-heading")).toContainText("视频讲解");
+    await expect(page.locator("#video-explainer-heading")).toContainText("故事板");
     await expect(page.locator("#mechanism-heading")).toContainText("作用机制");
     await expect(page.locator("#doctor-heading")).toContainText("医生");
     await expect(page.locator("#handout-link")).toHaveAttribute("href", "handout_zh-Hans.html");
     await expect(page.locator("#locale-select")).toHaveAttribute("aria-label", "选择语言");
     await expect(page.locator("#meta-strip")).toHaveAttribute("aria-label", "研究概览");
-    await expect(page.locator("#guided-video-stage")).toHaveAttribute("aria-label", /讲解播放器/);
+    await expect(page.locator("#guided-video-stage")).toHaveAttribute("aria-label", /讲解播放器|故事板/);
     await expect(page.locator("#safety-audit-summary")).toContainText("安全");
     const auditText = await page.locator("#safety-audit-list").textContent();
     expect(auditText).not.toContain("abstract_only");
     expect(auditText).not.toContain("clean");
 
-    const guidedBulletsText = await page.locator("#guided-slide-text").textContent();
+    await expect(page.locator("#guided-visual-canvas svg").first()).toBeVisible();
+    const beatDotCount = await page.locator("#guided-beat-rail .guided-beat-dot").count();
+    expect(beatDotCount).toBeGreaterThanOrEqual(5);
+
+    const guidedLabelText = await page.locator("#guided-slide-text").textContent();
     const guidedCueText = await page.locator("#guided-caption-box").textContent();
-    expect(guidedBulletsText.trim()).not.toBe(guidedCueText.trim());
+    expect(guidedLabelText.trim()).not.toBe(guidedCueText.trim());
+
+    await page.click("#btn-guided-captions");
+    await expect(page.locator("#guided-caption-box")).toBeHidden();
+    await page.click("#btn-guided-captions");
+    await expect(page.locator("#guided-caption-box")).toBeVisible();
 
     if ((storyData.video_files || {})["zh-Hans"]) {
+      await page.click("#video-mp4-drawer-summary");
       await expect(page.locator("#medstory-explainer-video")).toHaveAttribute("src", storyData.video_files["zh-Hans"]);
       const vttSrc = await page.locator("#medstory-video-vtt").getAttribute("src");
       expect(vttSrc).toBeTruthy();

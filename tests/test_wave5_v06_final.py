@@ -559,3 +559,138 @@ def test_static_icon_array_rtl_mirroring():
     assert '<rect x="211" y="13"' in rtl_svg
 
 
+def test_panel_beat_schema_audit_bridge_and_lazy_video_sw(tmp_path: Path):
+    import json
+
+    from mcp_server.schemas.clinical_ir import ClinicalStoryIR, MechanismNode, RetractionInfo
+    from mcp_server.schemas.storyboard import (
+        BackTranslationAudit,
+        DualTrackAct,
+        LocalizedStoryboardBundle,
+        PanelBeat,
+        PatientActionItem,
+        PatientStoryboardJSON,
+    )
+    from mcp_server.tools.clinical_math import compute_clinical_risk_and_units
+    from mcp_server.tools.compiler import compile_medstory_bundle
+    from mcp_server.tools.mechanism_diagram import build_mechanism_diagram
+    from mcp_server.tools.safe_localize import verify_backtranslation_safety
+    from mcp_server.tools.video_bridge import export_remotion_video_spec
+
+    mech = build_mechanism_diagram(
+        title="Mechanism",
+        accessible_description="Three steps.",
+        nodes=[
+            MechanismNode(node_id="n1", title="Step 1", detail="Signal drops.", stage_role="problem"),
+            MechanismNode(node_id="n2", title="Step 2", detail="Shield weakens.", stage_role="intervention"),
+            MechanismNode(node_id="n3", title="Step 3", detail="Lab only.", stage_role="patient_outcome"),
+        ],
+    )
+    assert 'data-node-index="0"' in mech.inline_svg
+    assert 'class="mech-edge"' in mech.inline_svg
+
+    risk = compute_clinical_risk_and_units("outcome", "1 year", 20, 100, 10, 100)
+    ir = ClinicalStoryIR(
+        source_url="https://pubmed.ncbi.nlm.nih.gov/43165685/",
+        pmid="43165685",
+        title="PanelBeat Audit Study",
+        study_design="rct",
+        evidence_completeness="abstract_only",
+        sample_size_total=200,
+        followup_window="1 year",
+        population_summary="200 adults.",
+        intervention_summary="Drug A",
+        comparator_summary="Placebo",
+        primary_outcome=risk,
+        mechanism_diagram=mech,
+        grade_certainty="low",
+        grade_plain_reason="Small trial.",
+        retraction=RetractionInfo(status="clean"),
+    )
+
+    def _sb(beat_num: str) -> PatientStoryboardJSON:
+        acts = [
+            DualTrackAct(
+                act_key=k,  # type: ignore[arg-type]
+                heading_plain=f"Act {k}",
+                heading_easy_read=f"Act {k}",
+                plain_paragraphs=["200 people took part."],
+                easy_read_bullets=["200 people joined."],
+                visual_type=vt,  # type: ignore[arg-type]
+                visual_alt_short="Alt.",
+                visual_long_description="Long alt.",
+                usp_pictogram_id="general_instruction",
+                beats=[
+                    PanelBeat(
+                        beat_id=f"{k}-b1",
+                        visual_kind="cohort_spotlight" if k == "people_like_me" else "mechanism_step",
+                        spatial_label=f"{beat_num} label",
+                        spoken_line=f"{beat_num} patients joined.",
+                        highlight_index=0,
+                    )
+                ],
+            )
+            for k, vt in [
+                ("what_happens_in_body", "mechanism_diagram"),
+                ("people_like_me", "cohort_card"),
+                ("act_vs_wait_100_people", "icon_array_100"),
+                ("harms_and_certainty", "harms_grade_meter"),
+                ("today_actions_and_doctor_questions", "action_checklist"),
+            ]
+        ]
+        return PatientStoryboardJSON(
+            story_id="panel-beat-test",
+            locale="en",
+            direction="ltr",
+            title_plain="Title",
+            title_easy_read="Title",
+            key_takeaways=["Takeaway 200.", "Takeaway 10."],
+            acts=acts,
+            patient_actions=[
+                PatientActionItem(
+                    action_id="a1",
+                    polarity="DISCUSS_WITH_DOCTOR",
+                    plain_text="Talk with doctor.",
+                    easy_read_text="Ask doctor.",
+                    usp_pictogram_id="talk_to_doctor",
+                )
+            ],
+            doctor_questions=["Q1?", "Q2?", "Q3?"],
+            glossary={"Term": "Def"},
+        )
+
+    bad_audit = verify_backtranslation_safety(_sb("200"), _sb("999"), "zh-Hans")
+    assert bad_audit.passed is False
+    assert bad_audit.numeric_parity_ok is False
+
+    bridge_info = export_remotion_video_spec(ir, _sb("200"), str(tmp_path))
+    assert bridge_info["beat_count"] >= 5
+    props = json.loads((tmp_path / "remotion-props.json").read_text(encoding="utf-8"))
+    assert len(props["beats"]) >= 5
+
+    b_en = LocalizedStoryboardBundle(
+        locale="en",
+        direction="ltr",
+        preferred_unit_system="si",
+        storyboard=_sb("200"),
+        audit=BackTranslationAudit(
+            locale="en", passed=True, human_review_required=False, numeric_parity_ok=True, polarity_invariance_ok=True
+        ),
+    )
+    compile_medstory_bundle(
+        ir,
+        [b_en],
+        str(tmp_path),
+        offline_mode=True,
+        video_files={"en": "video/story_en.mp4"},
+        video_vtt_files={"en": "video/story_en.vtt"},
+    )
+    sw_text = (tmp_path / "sw.js").read_text(encoding="utf-8")
+    precache_block = sw_text.split("const RUNTIME_VIDEO_URLS")[0]
+    runtime_block = sw_text.split("const RUNTIME_VIDEO_URLS")[1].split("function isRuntimeVideoUrl")[0]
+    assert "./video/story_en.mp4" not in precache_block
+    assert "./video/story_en.vtt" in precache_block
+    assert "./video/story_en.mp4" in runtime_block
+
+
+

@@ -3,7 +3,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "duration_in_frames": 2302,
+  "duration_in_frames": 1516,
   "locale": "en",
   "direction": "ltr",
   "title": "Hormone Care and Prostate Cells",
@@ -23,7 +23,7 @@
   "disclaimer": "This story explains one medical study in plain language. It is not personal medical advice. Always talk with your doctor or pharmacist before starting, stopping, or changing any medicine.",
   "source_url": "https://pubmed.ncbi.nlm.nih.gov/43165685/",
   "audio_file": null,
-  "vtt_file": "audio/en_plain.vtt",
+  "vtt_file": "audio/en_easy_read.vtt",
   "scenes": [
     {
       "scene_index": 0,
@@ -31,7 +31,7 @@
       "heading": "1. How Blocking Hormones Works in Cells",
       "caption": "Male hormones keep prostate cells alive.",
       "start_frame": 0,
-      "duration_frames": 439,
+      "duration_frames": 491,
       "visual_type": "mechanism_diagram",
       "highlight_stat": ""
     },
@@ -40,8 +40,8 @@
       "act_key": "people_like_me",
       "heading": "2. Who Was in This Lab Study",
       "caption": "Scientists tested 0 human patients in this study.",
-      "start_frame": 439,
-      "duration_frames": 479,
+      "start_frame": 491,
+      "duration_frames": 236,
       "visual_type": "cohort_card",
       "highlight_stat": ""
     },
@@ -50,8 +50,8 @@
       "act_key": "act_vs_wait_100_people",
       "heading": "3. Why There Are No Patient Numbers Yet",
       "caption": "The 100-person chart shows 50 vs 50.",
-      "start_frame": 918,
-      "duration_frames": 492,
+      "start_frame": 727,
+      "duration_frames": 238,
       "visual_type": "icon_array_100",
       "highlight_stat": "50 vs 50 in 100"
     },
@@ -60,8 +60,8 @@
       "act_key": "harms_and_certainty",
       "heading": "4. Limits and Certainty of This Study",
       "caption": "Human proof is very low right now.",
-      "start_frame": 1410,
-      "duration_frames": 466,
+      "start_frame": 965,
+      "duration_frames": 262,
       "visual_type": "harms_grade_meter",
       "highlight_stat": ""
     },
@@ -70,10 +70,144 @@
       "act_key": "today_actions_and_doctor_questions",
       "heading": "5. Safe Steps With Your Doctor",
       "caption": "Keep your regular hormone care plan.",
-      "start_frame": 1876,
-      "duration_frames": 426,
+      "start_frame": 1227,
+      "duration_frames": 289,
       "visual_type": "action_checklist",
       "highlight_stat": ""
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "m1",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Male hormones stop",
+      "spoken_line": "Blocking male hormones turns off prostate cell survival signals.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 4.0,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m2",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "NKX3.1 & partner drop",
+      "spoken_line": "Two protector signals inside the cell and next door both fall.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.88,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m3",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "GPX4 shield weakens",
+      "spoken_line": "Protective cell fats and GPX4 shields drop so iron can damage them.",
+      "highlight_index": 2,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 4.19,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m4",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Lab discovery only",
+      "spoken_line": "Cells die in lab tests, yet this approach stays unproven in patients.",
+      "highlight_index": 3,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 4.31,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "c1",
+      "visual_kind": "cohort_spotlight",
+      "spatial_label": "0 human patients",
+      "spoken_line": "Scientists enrolled 0 human patients in this preclinical study.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.94,
+      "act_index": 1,
+      "act_key": "people_like_me"
+    },
+    {
+      "beat_id": "c2",
+      "visual_kind": "cohort_spotlight",
+      "spatial_label": "Mice and lab tissue",
+      "spoken_line": "They tested laboratory mice and human tissue samples in dishes.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.94,
+      "act_index": 1,
+      "act_key": "people_like_me"
+    },
+    {
+      "beat_id": "r1",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "50 vs 50 baseline",
+      "spoken_line": "Our 100-person chart stays even at 50 vs 50 right now.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "side_effect_caution",
+      "duration_seconds": 3.38,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "r2",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "0 human trials",
+      "spoken_line": "With 0 human trials finished, doctors cannot confirm patient benefit yet.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "side_effect_caution",
+      "duration_seconds": 4.56,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "h1",
+      "visual_kind": "harms_grade_meter",
+      "spatial_label": "Very low certainty",
+      "spoken_line": "Certainty for real patients is very low at this early lab stage.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "side_effect_caution",
+      "duration_seconds": 4.0,
+      "act_index": 3,
+      "act_key": "harms_and_certainty"
+    },
+    {
+      "beat_id": "h2",
+      "visual_kind": "harms_grade_meter",
+      "spatial_label": "Full text paywalled",
+      "spoken_line": "Only the public summary is open because the full text sits behind a paywall.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "side_effect_caution",
+      "duration_seconds": 4.75,
+      "act_index": 3,
+      "act_key": "harms_and_certainty"
+    },
+    {
+      "beat_id": "a1",
+      "visual_kind": "action_panel",
+      "spatial_label": "Keep hormone medicine",
+      "spoken_line": "Keep taking your prescribed hormone therapy unless your doctor tells you to stop.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 5.06,
+      "act_index": 4,
+      "act_key": "today_actions_and_doctor_questions"
+    },
+    {
+      "beat_id": "a2",
+      "visual_kind": "action_panel",
+      "spatial_label": "Ask before iron pills",
+      "spoken_line": "Do not take iron pills or start extreme diets without asking your doctor.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "do_not_stop_abruptly",
+      "duration_seconds": 4.56,
+      "act_index": 4,
+      "act_key": "today_actions_and_doctor_questions"
     }
   ]
 }
