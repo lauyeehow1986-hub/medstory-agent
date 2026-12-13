@@ -374,6 +374,7 @@ def test_localized_mechanism_role_badges_multilocale_handout_and_video_precache(
         str(tmp_path),
         offline_mode=True,
         video_files={"en": "video/story_en.mp4", "zh-Hans": "video/story_zh-Hans.mp4"},
+        video_vtt_files={"en": "video/story_en.vtt", "zh-Hans": "video/story_zh-Hans.vtt"},
     )
     assert "handout_zh-Hans.html" in compiled["files_written"]
     zh_handout = (tmp_path / "handout_zh-Hans.html").read_text(encoding="utf-8")
@@ -385,6 +386,23 @@ def test_localized_mechanism_role_badges_multilocale_handout_and_video_precache(
     data = json.loads((tmp_path / "story-data.json").read_text(encoding="utf-8"))
     assert data["handout_files"]["zh-Hans"] == "handout_zh-Hans.html"
     assert data["video_files"]["zh-Hans"] == "video/story_zh-Hans.mp4"
+    assert data["video_vtt_files"]["zh-Hans"] == "video/story_zh-Hans.vtt"
     sw = (tmp_path / "sw.js").read_text(encoding="utf-8")
     assert "./handout_zh-Hans.html" in sw
     assert "./video/story_zh-Hans.mp4" in sw
+    assert "./video/story_zh-Hans.vtt" in sw
+
+
+def test_six_locale_handout_and_template_nmt_audit_hooks():
+    from mcp_server.tools.clinic_handout import HANDOUT_UI_I18N
+
+    for loc in ("en", "zh-Hans", "ms", "ar", "ta", "es"):
+        assert loc in HANDOUT_UI_I18N
+        assert HANDOUT_UI_I18N[loc]["takeaways_heading"]
+
+    templates_dir = REPO_ROOT / "mcp_server" / "templates"
+    index_j2 = (templates_dir / "index.html.j2").read_text(encoding="utf-8")
+    styles_css = (templates_dir / "styles.css").read_text(encoding="utf-8")
+    assert 'id="safety-audit-disclosure"' in index_j2
+    assert 'translate="no"' in index_j2
+    assert "position: static;" in styles_css

@@ -123,6 +123,9 @@ test.describe("MedStory v0.6 Zero-CDN Offline, Clinic Handout, WCAG 2.2 AA & Dys
     );
     expect(overflow).toBe(false);
 
+    const toolbarPos = await page.locator("#a11y-toolbar").evaluate((el) => getComputedStyle(el).position);
+    expect(toolbarPos).toBe("static");
+
     const heroBox = await page.locator(".hero-card").boundingBox();
     expect(heroBox).not.toBeNull();
     expect(heroBox.width).toBeGreaterThanOrEqual(320);
@@ -132,9 +135,24 @@ test.describe("MedStory v0.6 Zero-CDN Offline, Clinic Handout, WCAG 2.2 AA & Dys
     await expect(page.locator("#mechanism-heading")).toContainText("作用机制");
     await expect(page.locator("#doctor-heading")).toContainText("医生");
     await expect(page.locator("#handout-link")).toHaveAttribute("href", "handout_zh-Hans.html");
+    await expect(page.locator("#locale-select")).toHaveAttribute("aria-label", "选择语言");
+    await expect(page.locator("#meta-strip")).toHaveAttribute("aria-label", "研究概览");
+    await expect(page.locator("#guided-video-stage")).toHaveAttribute("aria-label", /讲解播放器/);
+    await expect(page.locator("#safety-audit-summary")).toContainText("安全");
+
+    const guidedBulletsText = await page.locator("#guided-slide-text").textContent();
+    const guidedCueText = await page.locator("#guided-caption-box").textContent();
+    expect(guidedBulletsText.trim()).not.toBe(guidedCueText.trim());
+
+    if ((storyData.video_files || {})["zh-Hans"]) {
+      await expect(page.locator("#medstory-explainer-video")).toHaveAttribute("src", storyData.video_files["zh-Hans"]);
+      const vttSrc = await page.locator("#medstory-video-vtt").getAttribute("src");
+      expect(vttSrc).toBeTruthy();
+    }
 
     if (storyData.clinical_ir.evidence_completeness === "abstract_only") {
       await expect(page.locator("#abstract-only-banner")).toContainText("摘要");
+      await expect(page.locator("#abstract-only-banner")).toHaveAttribute("aria-label", /摘要/);
     }
 
     await page.click("#btn-guided-next");

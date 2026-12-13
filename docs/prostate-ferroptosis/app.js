@@ -62,12 +62,14 @@
     sonifyBtn: document.getElementById("btn-sonify-risk"),
     printBtn: document.getElementById("btn-print-checklist"),
     handoutLink: document.getElementById("handout-link"),
+    audioDock: document.getElementById("audio-dock"),
     audio: document.getElementById("medstory-audio"),
     vttTrackEl: document.getElementById("medstory-vtt-track"),
     captionStrip: document.getElementById("live-caption-strip"),
     retractionBanner: document.getElementById("retraction-banner"),
     abstractBanner: document.getElementById("abstract-only-banner"),
     title: document.getElementById("story-title"),
+    metaStrip: document.getElementById("meta-strip"),
     lblStudyType: document.getElementById("lbl-study-type"),
     valStudyType: document.getElementById("val-study-type"),
     lblPeopleStudied: document.getElementById("lbl-people-studied"),
@@ -78,6 +80,7 @@
     valGrade: document.getElementById("val-grade"),
     lblReviewStatus: document.getElementById("lbl-review-status"),
     valReviewStatus: document.getElementById("val-review-status"),
+    hypeCallout: document.getElementById("hype-callout"),
     lblHypeCheck: document.getElementById("lbl-hype-check"),
     valHypeCheck: document.getElementById("val-hype-check"),
     unitBadges: document.getElementById("unit-badges"),
@@ -87,6 +90,7 @@
     videoMp4Wrap: document.getElementById("video-mp4-wrap"),
     videoEl: document.getElementById("medstory-explainer-video"),
     videoVttEl: document.getElementById("medstory-video-vtt"),
+    guidedStage: document.getElementById("guided-video-stage"),
     guidedKicker: document.getElementById("guided-slide-kicker"),
     guidedPictogram: document.getElementById("guided-pictogram"),
     guidedTitle: document.getElementById("guided-slide-title"),
@@ -101,6 +105,8 @@
     mechanismWalkthroughSummary: document.getElementById("mechanism-walkthrough-summary"),
     mechanismAccessibleDesc: document.getElementById("mechanism-accessible-desc"),
     mechanismNodeList: document.getElementById("mechanism-node-list"),
+    storySection: document.getElementById("story-section"),
+    stickyVisualStage: document.getElementById("sticky-visual-stage"),
     acts: document.getElementById("acts-container"),
     horizonBar: document.getElementById("horizon-bar"),
     horizonNote: document.getElementById("horizon-extrapolation-note"),
@@ -139,6 +145,8 @@
     valDisclaimer: document.getElementById("val-disclaimer"),
     lblPrimarySource: document.getElementById("lbl-primary-source"),
     qrScanCaption: document.getElementById("qr-scan-caption"),
+    safetyAuditSummary: document.getElementById("safety-audit-summary"),
+    safetyAuditList: document.getElementById("safety-audit-list"),
     stageKicker: document.getElementById("stage-step-kicker"),
     stageTitle: document.getElementById("stage-title"),
     stageContext: document.getElementById("stage-context-panel"),
@@ -218,7 +226,28 @@
       theme_hc: "High-Contrast Dark",
       listen_btn: "Listen & Highlight",
       speed_label: "Speed",
-      locale_names: { en: "English (en)", "zh-Hans": "简体中文 (zh-Hans)", ms: "Bahasa Melayu (ms)", ar: "العربية (ar)" },
+      locale_names: { en: "English (en)", "zh-Hans": "简体中文 (zh-Hans)", ms: "Bahasa Melayu (ms)", ar: "العربية (ar)", ta: "தமிழ் (ta)", es: "Español (es)" },
+      aria_locale: "Choose language",
+      aria_units: "Choose laboratory units",
+      aria_font: "Choose typeface",
+      aria_theme: "Choose background contrast theme",
+      aria_speed: "Audio reading speed",
+      aria_audio_dock: "Synchronized audio captions",
+      aria_abstract_banner: "Abstract-only evidence notice",
+      aria_meta_strip: "Study overview",
+      aria_hype_callout: "Headline versus study reality check",
+      aria_unit_badges: "Converted clinical laboratory values",
+      aria_guided_stage: "Interactive step-by-step visual player",
+      aria_story_section: "Interactive five-part patient story",
+      aria_visual_stage: "Interactive risk and evidence visualization",
+      aria_horizon_bar: "Choose time horizon",
+      audit_summary: "Safety & Translation Verification Audit",
+      audit_retraction: "Retraction Watch / Crossref status",
+      audit_completeness: "Evidence completeness",
+      audit_numeric: "Back-translation numeric parity",
+      audit_polarity: "STOP / CONTINUE action polarity lock",
+      audit_passed: "Verified OK",
+      audit_flagged: "Review recommended",
       abstract_only_banner: "ABSTRACT-ONLY SUMMARY NOTICE: The full study text was behind a publisher paywall, so full side-effect tables and subgroup details could not be read automatically. Ask your doctor or upload the full PDF for complete details.",
       retraction_tpl: "INTEGRITY WARNING ({status}): This study has a retraction or expression of concern notice. Do not use it to make health decisions.",
       study_type_label: "Study type:",
@@ -318,7 +347,28 @@
       theme_hc: "高对比度深色",
       listen_btn: "同步朗读并高亮",
       speed_label: "语速",
-      locale_names: { en: "English (en)", "zh-Hans": "简体中文 (zh-Hans)", ms: "Bahasa Melayu (ms)", ar: "العربية (ar)" },
+      locale_names: { en: "English (en)", "zh-Hans": "简体中文 (zh-Hans)", ms: "Bahasa Melayu (ms)", ar: "العربية (ar)", ta: "தமிழ் (ta)", es: "Español (es)" },
+      aria_locale: "选择语言",
+      aria_units: "选择检验单位制",
+      aria_font: "选择护眼字体",
+      aria_theme: "选择背景对比度主题",
+      aria_speed: "语音朗读倍速",
+      aria_audio_dock: "同步语音与字幕区",
+      aria_abstract_banner: "仅摘要整理证据提示",
+      aria_meta_strip: "研究概览",
+      aria_hype_callout: "新闻标题与研究事实核查",
+      aria_unit_badges: "已换算临床检验指标",
+      aria_guided_stage: "交互式分步图文讲解播放器",
+      aria_story_section: "五部分交互式患者指南",
+      aria_visual_stage: "交互式风险与证据可视化面板",
+      aria_horizon_bar: "选择时间跨度",
+      audit_summary: "安全与翻译核查透明记录",
+      audit_retraction: "撤稿与研究诚信核查",
+      audit_completeness: "文献全文完整度",
+      audit_numeric: "盲法回译数字一致性",
+      audit_polarity: "停药/继续治疗安全极性锁定",
+      audit_passed: "核查通过",
+      audit_flagged: "建议复核",
       abstract_only_banner: "仅基于摘要整理提示：本研究全文受出版商付费墙限制，未能自动读取完整的副作用表格及亚组数据。请联系您的医生或上传完整 PDF 获取全部细节。",
       retraction_tpl: "研究诚信警示（{status}）：本研究存在撤稿或关注声明，请勿据此做出医疗决定。",
       study_type_label: "研究类型：",
@@ -418,7 +468,28 @@
       theme_hc: "Kontras Tinggi Gelap",
       listen_btn: "Dengar & Sorot",
       speed_label: "Kelajuan",
-      locale_names: { en: "English (en)", "zh-Hans": "简体中文 (zh-Hans)", ms: "Bahasa Melayu (ms)", ar: "العربية (ar)" },
+      locale_names: { en: "English (en)", "zh-Hans": "简体中文 (zh-Hans)", ms: "Bahasa Melayu (ms)", ar: "العربية (ar)", ta: "தமிழ் (ta)", es: "Español (es)" },
+      aria_locale: "Pilih bahasa",
+      aria_units: "Pilih unit makmal",
+      aria_font: "Pilih jenis fon",
+      aria_theme: "Pilih tema kontras latar",
+      aria_speed: "Kelajuan bacaan audio",
+      aria_audio_dock: "Sari kata audio segerak",
+      aria_abstract_banner: "Notis bukti ringkasan abstrak sahaja",
+      aria_meta_strip: "Gambaran keseluruhan kajian",
+      aria_hype_callout: "Semakan tajuk berita berbanding realiti kajian",
+      aria_unit_badges: "Nilai makmal klinikal yang ditukar",
+      aria_guided_stage: "Pemain visual berpandu langkah demi langkah",
+      aria_story_section: "Panduan pesakit interaktif lima bahagian",
+      aria_visual_stage: "Visualisasi risiko dan bukti interaktif",
+      aria_horizon_bar: "Pilih tempoh masa",
+      audit_summary: "Audit Pengesahan Keselamatan & Terjemahan",
+      audit_retraction: "Status Retraction Watch / Crossref",
+      audit_completeness: "Kelengkapan sumber bukti",
+      audit_numeric: "Kesetaraan nombor terjemahan balik",
+      audit_polarity: "Kunci polariti arahan BERHENTI / TERUSKAN",
+      audit_passed: "Disahkan Lulus",
+      audit_flagged: "Semakan disyorkan",
       abstract_only_banner: "NOTIS RINGKASAN ABSTRAK SAHAJA: Teks penuh kajian berada di sebalik sekatan bayaran penerbit, jadi jadual kesan sampingan dan subkumpulan lengkap tidak dapat dibaca secara automatik. Tanya doktor anda atau muat naik PDF penuh.",
       retraction_tpl: "AMARAN INTEGRITI ({status}): Kajian ini mempunyai notis penarikan balik atau kebimbangan. Jangan gunakannya untuk membuat keputusan kesihatan.",
       study_type_label: "Jenis kajian:",
@@ -518,7 +589,28 @@
       theme_hc: "تباين عالٍ داكن",
       listen_btn: "استمع وحدد النص",
       speed_label: "السرعة",
-      locale_names: { en: "English (en)", "zh-Hans": "简体中文 (zh-Hans)", ms: "Bahasa Melayu (ms)", ar: "العربية (ar)" },
+      locale_names: { en: "English (en)", "zh-Hans": "简体中文 (zh-Hans)", ms: "Bahasa Melayu (ms)", ar: "العربية (ar)", ta: "தமிழ் (ta)", es: "Español (es)" },
+      aria_locale: "اختر اللغة",
+      aria_units: "اختر وحدات المختبر",
+      aria_font: "اختر نوع الخط",
+      aria_theme: "اختر سمة تباين الخلفية",
+      aria_speed: "سرعة القراءة الصوتية",
+      aria_audio_dock: "شريط الصوت والترجمة المتزامنة",
+      aria_abstract_banner: "تنبيه الأدلة المعتمدة على الملخص فقط",
+      aria_meta_strip: "نظرة عامة على الدراسة",
+      aria_hype_callout: "فحص عنوان الأخبار مقابل واقع الدراسة",
+      aria_unit_badges: "القيم المخبرية المحولة",
+      aria_guided_stage: "مشغّل الشرائح المرئي التفاعلي خطوة بخطوة",
+      aria_story_section: "دليل المريض التفاعلي من خمسة أجزاء",
+      aria_visual_stage: "لوحة عرض المخاطر والأدلة التفاعلية",
+      aria_horizon_bar: "اختر الأفق الزمني",
+      audit_summary: "سجل تدقيق السلامة وموثوقية الترجمة",
+      audit_retraction: "فحص السحب والنزاهة العلمية",
+      audit_completeness: "اكتمال نص الدراسة",
+      audit_numeric: "تطابق الأرقام في الترجمة العكسية",
+      audit_polarity: "قفل اتجاه تعليمات الإيقاف والاستمرار",
+      audit_passed: "تم التحقق بنجاح",
+      audit_flagged: "يُوصى بالمراجعة",
       abstract_only_banner: "تنبيه ملخص فقط: النص الكامل للدراسة محجوب برسوم الناشر، لذلك تعذّرت قراءة جداول الآثار الجانبية والمجموعات الفرعية تلقائيًا. اسأل طبيبك أو ارفع ملف PDF الكامل.",
       retraction_tpl: "تحذير نزاهة ({status}): هذه الدراسة تحمل إشعار سحب أو قلقًا علميًا. لا تستخدمها لاتخاذ قرارات صحية.",
       study_type_label: "نوع الدراسة:",
@@ -596,6 +688,248 @@
       teach_back_ok: "إجابة صحيحة! ",
       teach_back_retry: "محاولة جيدة — لنتحقق معًا: ",
       audio_unsupported: "السرد الصوتي غير مدعوم في هذا المتصفح.",
+    },
+    ta: {
+      title_suffix: "MedStory நோயாளர் வழிகாட்டி",
+      skip_link: "நோயாளர் கதைக்குச் செல்லவும்",
+      toolbar_aria: "வாசிப்பு வசதி, மொழி மற்றும் ஒலி கட்டுப்பாடுகள்",
+      locale_label: "மொழி",
+      units_label: "ஆய்வக அலகுகள்",
+      unit_si: "SI (mmol/L, µmol/L)",
+      unit_us: "வழக்கமான (mg/dL, %)",
+      easy_read: "எளிய வாசிப்பு முறை",
+      dyslexia_spacing: "அகலமான டிஸ்லெக்ஸியா இடைவெளி",
+      reduce_motion: "அசைவைக் குறைக்கவும்",
+      font_label: "எழுத்துரு",
+      font_system: "கணினி சான்ஸ்",
+      font_atkinson: "Atkinson தெளிவு எழுத்துரு",
+      font_lexend: "Lexend / Readex Pro",
+      theme_label: "பின்னணி",
+      theme_cream: "கூச்சமற்ற கிரீம்",
+      theme_blue: "மென் நீலம்",
+      theme_hc: "அதிக மாறுபாடு கருப்பு",
+      listen_btn: "கேட்டு சிறப்பிக்கவும்",
+      speed_label: "வேகம்",
+      locale_names: { en: "English (en)", "zh-Hans": "简体中文 (zh-Hans)", ms: "Bahasa Melayu (ms)", ar: "العربية (ar)", ta: "தமிழ் (ta)", es: "Español (es)" },
+      aria_locale: "மொழியைத் தேர்ந்தெடுக்கவும்",
+      aria_units: "ஆய்வக அலகுகளைத் தேர்ந்தெடுக்கவும்",
+      aria_font: "எழுத்துருவைத் தேர்ந்தெடுக்கவும்",
+      aria_theme: "பின்னணி தீமைத் தேர்ந்தெடுக்கவும்",
+      aria_speed: "வாசிப்பு வேகம்",
+      aria_audio_dock: "ஒத்திசைக்கப்பட்ட ஒலி தலைப்புகள்",
+      aria_abstract_banner: "சுருக்கத்தின் அடிப்படையிலான சான்று அறிவிப்பு",
+      aria_meta_strip: "ஆய்வு கண்ணோட்டம்",
+      aria_hype_callout: "செய்தித் தலைப்பு மற்றும் ஆய்வு உண்மைச் சரிபார்ப்பு",
+      aria_unit_badges: "மாற்றப்பட்ட ஆய்வக மதிப்புகள்",
+      aria_guided_stage: "படிப்படியான காட்சி வழிகாட்டி இயக்கி",
+      aria_story_section: "ஐந்து பகுதி ஊடாடும் நோயாளர் வழிகாட்டி",
+      aria_visual_stage: "ஊடாடும் ஆபத்து மற்றும் சான்று காட்சிப்படுத்தல்",
+      aria_horizon_bar: "கால அளவைத் தேர்ந்தெடுக்கவும்",
+      audit_summary: "பாதுகாப்பு மற்றும் மொழிபெயர்ப்பு சரிபார்ப்பு தணிக்கை",
+      audit_retraction: "ஆய்வு திரும்பப் பெறுதல் சரிபார்ப்பு",
+      audit_completeness: "சான்று முழுமை",
+      audit_numeric: "பின்-மொழிபெயர்ப்பு எண் சமநிலை",
+      audit_polarity: "நிறுத்து/தொடர் செயல் பாதுகாப்பு பூட்டு",
+      audit_passed: "சரிபார்க்கப்பட்டது",
+      audit_flagged: "மதிப்பாய்வு பரிந்துரைக்கப்படுகிறது",
+      abstract_only_banner: "சுருக்க அறிவிப்பு: முழு ஆய்வுக் கட்டுரை கட்டணச் சுவருக்குப் பின் உள்ளது; முழு விவரங்களுக்கு உங்கள் மருத்துவரை அணுகவும்.",
+      retraction_tpl: "நம்பகத்தன்மை எச்சரிக்கை ({status}): இந்த ஆய்வில் திரும்பப் பெறுதல் அறிவிப்பு உள்ளது. மருத்துவ முடிவுகளுக்குப் பயன்படுத்தாதீர்கள்.",
+      study_type_label: "ஆய்வு வகை:",
+      people_studied_label: "பங்கேற்பாளர்கள்:",
+      preclinical_people: "0 மனித நோயாளர்கள் (ஆய்வக முன்மாதிரி ஆய்வு)",
+      followup_label: "பின்தொடர்தல்:",
+      grade_label: "சான்று உறுதி (GRADE):",
+      review_status_label: "மதிப்பாய்வு நிலை:",
+      hype_check_label: "தலைப்பு vs ஆய்வு உண்மைச் சரிபார்ப்பு:",
+      study_design_labels: { rct: "சீரற்ற மருத்துவ ஆய்வு", cohort: "தொகுப்பு ஆய்வு", case_control: "நோயாளி-கட்டுப்பாட்டு ஆய்வு", systematic_review: "முறையான மீளாய்வு", meta_analysis: "மெட்டா-பகுப்பாய்வு", preclinical_animal_or_cell: "முன்-மருத்துவ விலங்கு அல்லது செல் ஆய்வு", other: "மருத்துவ ஆய்வு" },
+      grade_labels: { high: "உயர்", moderate: "நடுத்தர", low: "குறைவு", very_low: "மிகக் குறைவு" },
+      status_labels: { ai_draft: "AI வரைவு", clinician_reviewed: "மருத்துவர் மதிப்பாய்வு" },
+      key_takeaways_heading: "முக்கிய குறிப்புகள்",
+      video_heading: "படிப்படியான வீடியோ வழிகாட்டியைப் பார்க்கவும்",
+      video_intro: "தெளிவான படங்கள், பெரிய எழுத்துகள் மற்றும் துணைத்தலைப்புகளுடன் கூடிய அமைதியான விளக்கங்கள்.",
+      video_captions_label: "துணைத்தலைப்புகள்",
+      guided_prev: "முந்தையது",
+      guided_play: "வழிகாட்டி சுருக்கத்தை இயக்கு",
+      guided_pause: "இடைநிறுத்து",
+      guided_next: "அடுத்தது",
+      mechanism_heading: "இது உங்கள் உடலில் எவ்வாறு செயல்படுகிறது",
+      mechanism_walkthrough_summary: "இந்த உடல் வரைபடத்தின் படிப்படியான உரை விளக்கம்",
+      part_of_tpl: "பகுதி {n} / {total}",
+      time_horizon_label: "கால அளவு:",
+      study_horizon_tpl: "ஆய்வு ({followup})",
+      horizon_extrapolated_tpl: "{label} கணிப்பு {followup} க்குப் பிறகும் நிலையான விகிதம் தொடரும் எனக் கருதுகிறது.",
+      horizon_observed_tpl: "{label} மதிப்பீடு ஆய்வின் {followup} காலத்திற்குள் உள்ளது.",
+      baseline_risk_label: "என் அடிப்படை ஆபத்து வேறுபட்டால் என்ன ஆகும்?",
+      baseline_risk_suffix: "சிகிச்சையின்றி 100 பேரில்",
+      slider_help: "ஒப்பிட ஸ்லைடரை நகர்த்தவும் அல்லது இடது/வலது விசைகளைப் பயன்படுத்தவும்.",
+      sonify_btn: "ஆபத்து வேறுபாட்டை ஒலியில் கேட்கவும்",
+      sonify_played_tpl: "ஒலி ஒப்பீடு: காத்திருப்பு ({wait}/100), சிகிச்சை ({act}/100, {prevented} தடுக்கப்பட்டது).",
+      icon_array_aria: "100 நபர்களின் மருத்துவ ஆபத்து ஒப்பீட்டு வரைபடம்.",
+      live_cell_tpl: "100 இல் {n}-வது நபர் (வரிசை {r}, நெடுவரிசை {c}): {label} ({shape}).",
+      legend_item_tpl: "<strong>{shape}:</strong> {label} (100 இல் {count})",
+      table_summary: "100 நபர் விளக்கப்படத்தின் உரை மற்றும் அட்டவணை பார்வை",
+      table_caption: "100 பேரில் முழுமையான ஆபத்து ஒப்பீடு",
+      th_category: "விளைவு வகை",
+      th_shape: "வடிவம்",
+      th_count: "எண்ணிக்கை (100 இல்)",
+      categories: {
+        still_occurs: { label: "நிகழ்வு இன்னும் ஏற்படுகிறது", shapeName: "சதுரம்" },
+        prevented: { label: "நடவடிக்கையால் தடுக்கப்பட்டது", shapeName: "வைரம்" },
+        adverse: { label: "கூடுதல் பக்க விளைவு", shapeName: "முக்கோணம்" },
+        no_event: { label: "இரு தரப்பிலும் நிகழ்வில்லை", shapeName: "வட்டம்" },
+      },
+      multi_outcome_heading: "நன்மைகள், அன்றாட வாழ்க்கை மற்றும் பக்க விளைவுகள் ஒப்பீடு",
+      multi_outcome_intro: "ஒவ்வொரு வரிசையும் 100 வழக்கமான பராமரிப்பு மற்றும் 100 புதிய சிகிச்சை நபர்களை ஒப்பிடுகிறது.",
+      standard_care_bar: "வழக்கமானது",
+      with_treatment_bar: "சிகிச்சையுடன்",
+      bigger_picture_heading: "பெரிய படச் சரிபார்ப்பு: பெரிய ஆய்வுகள் சொல்வது",
+      bigger_picture_intro: "ஒரு ஆய்வு முழு உண்மையையும் கூறாது; தொடர்புடைய முறையான மீளாய்வுகள் கீழே:",
+      cohort_heading: "என்னைப் போன்றவர்கள் இந்த ஆய்வில் இருந்தார்களா?",
+      cohort_age_label: "வயதுக் குழு",
+      cohort_sex_label: "பாலினப் பிரிவு",
+      cohort_region_label: "பகுதிகள் & மரபுவழி",
+      cohort_exclusions_label: "விலக்கப்பட்டவர்கள் (முக்கிய விலக்குகள்):",
+      mcid_heading: "அளவீடுகள் எவ்வளவு மாறின — நீங்கள் அதை உணர்வீர்களா?",
+      mcid_intro: "ஒவ்வொரு அளவும் குறைந்தபட்ச மருத்துவ முக்கியத்துவ வேறுபாட்டுடன் (MCID) ஒப்பிடுகிறது.",
+      mcid_yes: "MCID ஐ விட அதிகம்",
+      mcid_no: "MCID ஐ விட குறைவு",
+      mcid_start: "தொடக்கம்:",
+      mcid_standard: "வழக்கமானது:",
+      mcid_treatment: "சிகிச்சை:",
+      mcid_ref_label: "MCID குறிப்பு:",
+      funding_heading: "இந்த ஆய்வுக்கு நிதியளித்தது யார்?",
+      funding_coi_summary: "ஆசிரியர் நலன் முரண்பாடு அறிக்கையைப் படிக்கவும்",
+      doctor_heading: "மருத்துவரிடம் கேட்க வேண்டிய கேள்விகள்",
+      print_checklist_btn: "மருத்துவர் பட்டியலை அச்சிடவும் / சேமிக்கவும்",
+      open_handout_btn: "A4 மருத்துவமனை கையேட்டைத் திறக்கவும் (QR உடன்)",
+      glossary_heading: "எளிய மருத்துவச் சொற்களஞ்சியம்",
+      primary_source_label: "மூல ஆதாரம்:",
+      qr_scan_caption: "தொலைபேசியில் திறக்க ஸ்கேன் செய்யவும் (ஆஃப்லைனில் வேலை செய்யும்)",
+      teach_back_label: "விரைவு சரிபார்ப்பு (Teach-Back):",
+      teach_back_ok: "மிகச் சரி! ",
+      teach_back_retry: "மீண்டும் சரிபார்ப்போம்: ",
+      audio_unsupported: "இந்த உலாவியில் குரல் வாசிப்பு ஆதரிக்கப்படவில்லை.",
+    },
+    es: {
+      title_suffix: "Guía Clínica para Pacientes MedStory",
+      skip_link: "Saltar a la guía del paciente",
+      toolbar_aria: "Controles de idioma, comodidad visual y audio",
+      locale_label: "Idioma",
+      units_label: "Unidades",
+      unit_si: "SI (mmol/L, µmol/L)",
+      unit_us: "Convencional (mg/dL, %)",
+      easy_read: "Modo Lectura Fácil",
+      dyslexia_spacing: "Espaciado Amplio (Dislexia)",
+      reduce_motion: "Reducir Movimiento",
+      font_label: "Fuente",
+      font_system: "Sans del Sistema",
+      font_atkinson: "Atkinson Hyperlegible",
+      font_lexend: "Lexend / Readex Pro",
+      theme_label: "Fondo",
+      theme_cream: "Crema Sin Reflejos",
+      theme_blue: "Azul Suave",
+      theme_hc: "Alto Contraste Oscuro",
+      listen_btn: "Escuchar y Resaltar",
+      speed_label: "Velocidad",
+      locale_names: { en: "English (en)", "zh-Hans": "简体中文 (zh-Hans)", ms: "Bahasa Melayu (ms)", ar: "العربية (ar)", ta: "தமிழ் (ta)", es: "Español (es)" },
+      aria_locale: "Elegir idioma",
+      aria_units: "Elegir unidades de laboratorio",
+      aria_font: "Elegir tipografía",
+      aria_theme: "Elegir tema de contraste de fondo",
+      aria_speed: "Velocidad de lectura de audio",
+      aria_audio_dock: "Subtítulos de audio sincronizados",
+      aria_abstract_banner: "Aviso de evidencia basada solo en resumen",
+      aria_meta_strip: "Resumen del estudio",
+      aria_hype_callout: "Verificación del titular frente al estudio",
+      aria_unit_badges: "Valores clínicos convertidos",
+      aria_guided_stage: "Reproductor visual guiado paso a paso",
+      aria_story_section: "Guía interactiva en cinco partes",
+      aria_visual_stage: "Visualización interactiva de riesgo y evidencia",
+      aria_horizon_bar: "Elegir horizonte temporal",
+      audit_summary: "Auditoría de Seguridad y Verificación de Traducción",
+      audit_retraction: "Estado de Retraction Watch / Crossref",
+      audit_completeness: "Integridad de la evidencia",
+      audit_numeric: "Paridad numérica en retrotraducción",
+      audit_polarity: "Bloqueo de polaridad DETENER / CONTINUAR",
+      audit_passed: "Verificado",
+      audit_flagged: "Revisión recomendada",
+      abstract_only_banner: "AVISO DE RESUMEN ÚNICAMENTE: El texto completo está tras un muro de pago editorial. Pregunte a su médico o suba el PDF completo para ver todos los detalles.",
+      retraction_tpl: "ADVERTENCIA DE INTEGRIDAD ({status}): Este estudio tiene un aviso de retractación o preocupación. No lo use para decisiones médicas.",
+      study_type_label: "Tipo de estudio:",
+      people_studied_label: "Personas estudiadas:",
+      preclinical_people: "0 pacientes humanos (estudio preclínico de laboratorio)",
+      followup_label: "Seguimiento:",
+      grade_label: "Certeza (GRADE):",
+      review_status_label: "Estado de revisión:",
+      hype_check_label: "Titular vs. Realidad del Estudio:",
+      study_design_labels: { rct: "ensayo clínico aleatorizado", cohort: "estudio de cohortes", case_control: "estudio de casos y controles", systematic_review: "revisión sistemática", meta_analysis: "metaanálisis", preclinical_animal_or_cell: "estudio preclínico en animales o células", other: "estudio clínico" },
+      grade_labels: { high: "Alta", moderate: "Moderada", low: "Baja", very_low: "Muy Baja" },
+      status_labels: { ai_draft: "Borrador de IA", clinician_reviewed: "Revisado por Clínico" },
+      key_takeaways_heading: "Puntos Clave",
+      video_heading: "Ver la Guía en Video Paso a Paso",
+      video_intro: "Diapositivas tranquilas con iconos claros, texto grande y subtítulos diseñados para lectura con dislexia.",
+      video_captions_label: "Subtítulos",
+      guided_prev: "Anterior",
+      guided_play: "Reproducir Resumen Guiado",
+      guided_pause: "Pausar Resumen Guiado",
+      guided_next: "Siguiente",
+      mechanism_heading: "Cómo Funciona Dentro de Su Cuerpo",
+      mechanism_walkthrough_summary: "Explicación en texto paso a paso de este diagrama",
+      part_of_tpl: "Parte {n} de {total}",
+      time_horizon_label: "Horizonte Temporal:",
+      study_horizon_tpl: "Estudio ({followup})",
+      horizon_extrapolated_tpl: "La proyección a {label} asume que la tasa constante continúa más allá de {followup} (estimación extrapolada).",
+      horizon_observed_tpl: "La estimación a {label} cae dentro de la ventana observada de {followup}.",
+      baseline_risk_label: "¿Qué Pasa Si Mi Riesgo Base Es Diferente?",
+      baseline_risk_suffix: "de cada 100 sin tratamiento",
+      slider_help: "Arrastre o use flechas Izquierda/Derecha para comparar actuar frente a esperar.",
+      sonify_btn: "Escuchar Diferencia de Riesgo (Audio)",
+      sonify_played_tpl: "Audio reproducido: riesgo esperando ({wait} de 100) y riesgo actuando ({act} de 100, {prevented} prevenidos).",
+      icon_array_aria: "Matriz de riesgo clínico de 100 personas. Use flechas para inspeccionar cada persona.",
+      live_cell_tpl: "Persona {n} de 100 (Fila {r}, Columna {c}): {label} ({shape}).",
+      legend_item_tpl: "<strong>{shape}:</strong> {label} ({count} de 100)",
+      table_summary: "Vista en texto y tabla de este gráfico de 100 personas",
+      table_caption: "Comparación de riesgo absoluto sobre 100 personas",
+      th_category: "Categoría",
+      th_shape: "Forma",
+      th_count: "Cantidad (de 100)",
+      categories: {
+        still_occurs: { label: "El evento aún ocurre", shapeName: "Cuadrado" },
+        prevented: { label: "Evento prevenido", shapeName: "Rombo" },
+        adverse: { label: "Efecto secundario adicional", shapeName: "Triángulo" },
+        no_event: { label: "Sin evento en ambos grupos", shapeName: "Círculo" },
+      },
+      multi_outcome_heading: "Comparación de Beneficios, Vida Diaria y Efectos Secundarios",
+      multi_outcome_intro: "Cada fila compara 100 personas con atención estándar frente a 100 personas con el tratamiento.",
+      standard_care_bar: "Estándar",
+      with_treatment_bar: "Con Tratamiento",
+      bigger_picture_heading: "Panorama General: Qué Dicen Revisiones Más Amplias",
+      bigger_picture_intro: "Un solo estudio rara vez cuenta toda la historia. Aquí hay revisiones sistemáticas independientes:",
+      cohort_heading: "¿Se Incluyó a Personas Como Yo en Este Estudio?",
+      cohort_age_label: "Grupo de Edad",
+      cohort_sex_label: "Distribución por Sexo",
+      cohort_region_label: "Regiones y Ascendencia",
+      cohort_exclusions_label: "Quiénes Quedaron Fuera (Exclusiones Clave):",
+      mcid_heading: "¿Cuánto Cambiaron las Mediciones — Lo Notaría Usted?",
+      mcid_intro: "Cada indicador compara los resultados con la Diferencia Mínima Clínicamente Importante (MCID).",
+      mcid_yes: "Supera MCID",
+      mcid_no: "Por debajo de MCID",
+      mcid_start: "Inicio:",
+      mcid_standard: "Estándar:",
+      mcid_treatment: "Tratamiento:",
+      mcid_ref_label: "Referencia MCID:",
+      funding_heading: "¿Quién Financió Este Estudio? (Financiación y Conflictos)",
+      funding_coi_summary: "Leer declaración de conflicto de intereses",
+      doctor_heading: "Preguntas para Llevar a Su Médico",
+      print_checklist_btn: "Imprimir o Guardar Lista para el Médico",
+      open_handout_btn: "Abrir Folleto Clínico A4 (con QR)",
+      glossary_heading: "Glosario Médico en Lenguaje Sencillo",
+      primary_source_label: "Fuente primaria:",
+      qr_scan_caption: "Escanee para abrir en su teléfono (funciona sin conexión)",
+      teach_back_label: "Comprobación Rápida (Teach-Back):",
+      teach_back_ok: "¡Correcto! ",
+      teach_back_retry: "Buen intento — repasemos: ",
+      audio_unsupported: "La narración por voz no está disponible en este navegador.",
     },
   };
 
@@ -696,6 +1030,7 @@
         return `<button type="button" class="horizon-btn" data-hidx="${idx}" aria-pressed="${state.activeHorizonIdx === idx}">${escapeHtml(lbl)}</button>`;
       }),
     ];
+    els.horizonBar.setAttribute("aria-label", t.aria_horizon_bar || "Choose time horizon");
     els.horizonBar.innerHTML = `<span><strong>${escapeHtml(t.time_horizon_label)}</strong></span>` + btns.join("");
 
     els.horizonBar.querySelectorAll(".horizon-btn").forEach((btn) => {
@@ -744,8 +1079,8 @@
         const xCtrl = toX(m.control_end_value);
         const xTx = toX(m.treatment_end_value);
         const badge = m.exceeds_mcid
-          ? `<span class="mcid-badge-yes">${escapeHtml(t.mcid_yes)} (${m.mcid_threshold} ${escapeHtml(m.unit)})</span>`
-          : `<span class="mcid-badge-no">${escapeHtml(t.mcid_no)} (${m.mcid_threshold} ${escapeHtml(m.unit)})</span>`;
+          ? `<span class="mcid-badge-yes notranslate" translate="no">${escapeHtml(t.mcid_yes)} (${m.mcid_threshold} ${escapeHtml(m.unit)})</span>`
+          : `<span class="mcid-badge-no notranslate" translate="no">${escapeHtml(t.mcid_no)} (${m.mcid_threshold} ${escapeHtml(m.unit)})</span>`;
 
         const svg = `
           <svg class="mcid-gauge-svg" viewBox="0 0 560 118" role="img" aria-label="${escapeHtml(m.metric_name)}: ${m.baseline_value}, ${m.control_end_value}, ${m.treatment_end_value} ${escapeHtml(m.unit)}." xmlns="http://www.w3.org/2000/svg">
@@ -1157,17 +1492,21 @@
     }
 
     const videoRel = (payload.video_files || {})[state.locale];
+    const vttMap = payload.video_vtt_files || {};
     if (els.videoMp4Wrap && els.videoEl) {
       if (videoRel) {
         els.videoMp4Wrap.hidden = false;
-        if (els.videoEl.getAttribute("src") !== videoRel) {
+        const desiredVtt = vttMap[state.locale] || (() => {
+          const manifests = payload.audio_manifests || {};
+          const locM = manifests[state.locale];
+          const trackMeta = locM && locM.tracks && (locM.tracks.easy_read || locM.tracks.plain);
+          return trackMeta && trackMeta.vtt_file ? trackMeta.vtt_file : "";
+        })();
+        if (els.videoEl.getAttribute("src") !== videoRel || (els.videoVttEl && (els.videoVttEl.getAttribute("src") || "") !== desiredVtt)) {
           els.videoEl.setAttribute("src", videoRel);
           if (els.videoVttEl) {
-            const manifests = payload.audio_manifests || {};
-            const locM = manifests[state.locale];
-            const trackMeta = locM && locM.tracks && (locM.tracks.easy_read || locM.tracks.plain);
-            if (trackMeta && trackMeta.vtt_file) {
-              els.videoVttEl.setAttribute("src", trackMeta.vtt_file);
+            if (desiredVtt) {
+              els.videoVttEl.setAttribute("src", desiredVtt);
             } else {
               els.videoVttEl.removeAttribute("src");
             }
@@ -1185,7 +1524,8 @@
     const idx = Math.max(0, Math.min(acts.length - 1, state.guidedSlideIndex));
     state.guidedSlideIndex = idx;
     const act = acts[idx];
-    const captionLine = (act.easy_read_bullets && act.easy_read_bullets.slice(0, 2).join(" ")) || "";
+    const bullets = (act.easy_read_bullets || []).slice(0, 2);
+    const captionCue = act.visual_alt_short || bullets.join(" ");
 
     if (els.guidedKicker) {
       els.guidedKicker.textContent = fmt(t.part_of_tpl, { n: idx + 1, total: acts.length });
@@ -1197,10 +1537,13 @@
       els.guidedTitle.textContent = act.heading_easy_read;
     }
     if (els.guidedText) {
-      els.guidedText.textContent = captionLine;
+      els.guidedText.innerHTML =
+        `<ul class="guided-bullets-list">` +
+        bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("") +
+        `</ul>`;
     }
     if (els.guidedCaption) {
-      els.guidedCaption.textContent = captionLine;
+      els.guidedCaption.textContent = captionCue;
     }
     if (els.guidedProgressFill) {
       els.guidedProgressFill.style.inlineSize = `${Math.round(((idx + 1) / acts.length) * 100)}%`;
@@ -1261,30 +1604,48 @@
 
     if (els.skipLink) els.skipLink.textContent = t.skip_link;
     if (els.toolbar) els.toolbar.setAttribute("aria-label", t.toolbar_aria);
+    if (els.audioDock) els.audioDock.setAttribute("aria-label", t.aria_audio_dock || t.toolbar_aria);
     if (els.lblLocale) els.lblLocale.textContent = t.locale_label;
     if (els.localeSelect) {
+      els.localeSelect.setAttribute("aria-label", t.aria_locale || "Choose language");
       Array.from(els.localeSelect.options).forEach((opt) => {
         opt.textContent = (t.locale_names && t.locale_names[opt.value]) || opt.value;
       });
     }
     if (els.lblUnits) els.lblUnits.textContent = t.units_label;
+    if (els.unitSelect) els.unitSelect.setAttribute("aria-label", t.aria_units || "Choose laboratory units");
     if (els.unitOptSi) els.unitOptSi.textContent = t.unit_si;
     if (els.unitOptUs) els.unitOptUs.textContent = t.unit_us;
     if (els.easyReadBtn) els.easyReadBtn.textContent = t.easy_read;
     if (els.dyslexiaBtn) els.dyslexiaBtn.textContent = t.dyslexia_spacing;
     if (els.motionBtn) els.motionBtn.textContent = t.reduce_motion;
     if (els.lblFont) els.lblFont.textContent = t.font_label;
+    if (els.fontSelect) els.fontSelect.setAttribute("aria-label", t.aria_font || "Choose typeface");
     if (els.fontOptSystem) els.fontOptSystem.textContent = t.font_system;
     if (els.fontOptAtkinson) els.fontOptAtkinson.textContent = t.font_atkinson;
     if (els.fontOptLexend) els.fontOptLexend.textContent = t.font_lexend;
     if (els.lblTheme) els.lblTheme.textContent = t.theme_label;
+    if (els.themeSelect) els.themeSelect.setAttribute("aria-label", t.aria_theme || "Choose background contrast theme");
     if (els.themeOptCream) els.themeOptCream.textContent = t.theme_cream;
     if (els.themeOptBlue) els.themeOptBlue.textContent = t.theme_blue;
     if (els.themeOptHc) els.themeOptHc.textContent = t.theme_hc;
     if (els.readAloudBtn) els.readAloudBtn.textContent = t.listen_btn;
     if (els.lblSpeed) els.lblSpeed.textContent = t.speed_label;
+    if (els.rateSelect) els.rateSelect.setAttribute("aria-label", t.aria_speed || "Audio reading speed");
 
-    if (els.abstractBanner) els.abstractBanner.textContent = t.abstract_only_banner;
+    if (els.abstractBanner) {
+      els.abstractBanner.textContent = t.abstract_only_banner;
+      els.abstractBanner.setAttribute("aria-label", t.aria_abstract_banner || "Abstract-only evidence notice");
+    }
+    if (els.metaStrip) els.metaStrip.setAttribute("aria-label", t.aria_meta_strip || "Study overview");
+    if (els.hypeCallout) els.hypeCallout.setAttribute("aria-label", t.aria_hype_callout || "Headline versus study reality check");
+    if (els.unitBadges) {
+      els.unitBadges.classList.add("notranslate");
+      els.unitBadges.setAttribute("aria-label", t.aria_unit_badges || "Converted clinical laboratory values");
+    }
+    if (els.guidedStage) els.guidedStage.setAttribute("aria-label", t.aria_guided_stage || "Interactive step-by-step visual player");
+    if (els.storySection) els.storySection.setAttribute("aria-label", t.aria_story_section || "Interactive five-part patient story");
+    if (els.stickyVisualStage) els.stickyVisualStage.setAttribute("aria-label", t.aria_visual_stage || "Interactive risk and evidence visualization");
     if (els.retractionBanner) {
       els.retractionBanner.textContent = fmt(t.retraction_tpl, {
         status: String(cir.retraction.status || "").toUpperCase(),
@@ -1428,6 +1789,19 @@
     if (els.valDisclaimer) els.valDisclaimer.textContent = lir.medical_disclaimer || cir.medical_disclaimer;
     if (els.lblPrimarySource) els.lblPrimarySource.textContent = t.primary_source_label;
     if (els.qrScanCaption) els.qrScanCaption.textContent = t.qr_scan_caption;
+
+    if (els.safetyAuditSummary) els.safetyAuditSummary.textContent = t.audit_summary || "Safety & Translation Verification Audit";
+    if (els.safetyAuditList) {
+      const bAudit = (currentBundle() && currentBundle().audit) || {};
+      const retStatus = (cir.retraction && cir.retraction.status) || "unknown";
+      const rows = [
+        `${t.audit_retraction || "Retraction Watch"}: ${retStatus}`,
+        `${t.audit_completeness || "Evidence completeness"}: ${cir.evidence_completeness || "unknown"}`,
+        `${t.audit_numeric || "Numeric parity"}: ${bAudit.numeric_parity_ok ? (t.audit_passed || "OK") : (t.audit_flagged || "Review")}`,
+        `${t.audit_polarity || "Action polarity"}: ${bAudit.polarity_invariance_ok ? (t.audit_passed || "OK") : (t.audit_flagged || "Review")}`,
+      ];
+      els.safetyAuditList.innerHTML = rows.map((r) => `<li>${escapeHtml(r)}</li>`).join("");
+    }
   }
 
   function renderUnitBadges() {
@@ -1442,7 +1816,7 @@
           state.unitSystem === "si"
             ? lm.display_si_first || m.display_si_first
             : lm.display_us_first || m.display_us_first;
-        return `<span class="unit-pill">${escapeHtml(label)}: ${escapeHtml(display)}</span>`;
+        return `<span class="unit-pill notranslate" translate="no">${escapeHtml(label)}: ${escapeHtml(display)}</span>`;
       })
       .join("");
   }

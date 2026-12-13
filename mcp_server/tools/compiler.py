@@ -50,6 +50,7 @@ def compile_medstory_bundle(
     offline_mode: bool = True,
     public_story_url: str | None = None,
     video_files: dict[str, str] | None = None,
+    video_vtt_files: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """
     Compiles a zero-backend static HTML/CSS/JS interactive patient story bundle (v0.4):
@@ -110,6 +111,7 @@ def compile_medstory_bundle(
         "audio_manifests": audio_manifests or {},
         "handout_files": handout_files,
         "video_files": video_files or {},
+        "video_vtt_files": video_vtt_files or {},
         "pictograms": get_pictogram_catalog(),
     }
 
@@ -149,7 +151,7 @@ def compile_medstory_bundle(
     cache_files = ["./index.html", "./styles.css", "./app.js", "./story-data.json", "./handout.html", "./manifest.webmanifest"]
     for extra_name in extra_handout_names:
         cache_files.append(f"./{extra_name}")
-    for v_rel in (video_files or {}).values():
+    for v_rel in [*((video_files or {}).values()), *((video_vtt_files or {}).values())]:
         if v_rel and not v_rel.startswith(("http://", "https://")):
             norm = v_rel if v_rel.startswith("./") else f"./{v_rel.lstrip('/')}"
             if norm not in cache_files:
@@ -160,7 +162,7 @@ def compile_medstory_bundle(
                 cache_files.append(f"./{tinfo['vtt_file']}")
             if tinfo.get("audio_file"):
                 cache_files.append(f"./{tinfo['audio_file']}")
-    sw_code = _build_service_worker(f"medstory-{default_bundle.storyboard.story_id}-v06", cache_files)
+    sw_code = _build_service_worker(f"medstory-{default_bundle.storyboard.story_id}-v07", cache_files)
     (out / "sw.js").write_text(sw_code, encoding="utf-8")
 
     return {
@@ -179,6 +181,7 @@ def compile_medstory_bundle(
         ],
         "handout_files": handout_files,
         "video_files": video_files or {},
+        "video_vtt_files": video_vtt_files or {},
         "locales_included": [b.locale for b in localized_bundles],
         "audio_locales_wired": sorted((audio_manifests or {}).keys()),
         "has_mechanism_svg": bool(clinical_ir.mechanism_diagram and clinical_ir.mechanism_diagram.inline_svg),

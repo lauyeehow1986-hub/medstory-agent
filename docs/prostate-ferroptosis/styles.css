@@ -558,6 +558,12 @@ h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
   }
 }
 
+@media (max-width: 768px), (max-height: 520px) {
+  .a11y-toolbar {
+    position: static;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -972,4 +978,23 @@ h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
 .guided-controls button[aria-pressed="true"] {
   background: var(--ms-accent);
   color: var(--ms-accent-fg);
+}
+
+.guided-bullets-list {
+  margin: 0.45rem 0 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.guided-bullets-list li {
+  margin-block-end: 0.35rem;
+}
+
+.audit-transparency-box {
+  margin-block-start: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.audit-transparency-list {
+  margin: 0.5rem 0 0 0;
+  padding-inline-start: 1.2rem;
 }

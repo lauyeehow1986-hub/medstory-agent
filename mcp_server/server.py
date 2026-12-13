@@ -293,6 +293,7 @@ def compile_medstory_bundle(
     offline_mode: bool = True,
     public_story_url: str | None = None,
     video_files: dict[str, str] | None = None,
+    video_vtt_files: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Compile a 100% Zero-CDN Offline PWA patient story + A4 QR Handout + Remotion video props."""
     return _compile_medstory_bundle(
@@ -303,6 +304,7 @@ def compile_medstory_bundle(
         offline_mode=offline_mode,
         public_story_url=public_story_url,
         video_files=video_files,
+        video_vtt_files=video_vtt_files,
     )
 
 

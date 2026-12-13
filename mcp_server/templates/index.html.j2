@@ -90,7 +90,7 @@
     </div>
   </header>
 
-  <section class="audio-dock" aria-label="Synchronized audio captions">
+  <section id="audio-dock" class="audio-dock" aria-label="Synchronized audio captions">
     <audio id="medstory-audio" preload="metadata" crossorigin="anonymous">
       <track id="medstory-vtt-track" kind="captions" srclang="{{ default_locale }}" label="Synchronized narration captions" default>
     </audio>
@@ -117,8 +117,8 @@
         <li><strong id="lbl-study-type">Study type:</strong> <span id="val-study-type">{{ clinical_ir.study_design | replace("_", " ") }}</span></li>
         <li><strong id="lbl-people-studied">People studied:</strong> <span id="val-people-studied">{% if clinical_ir.sample_size_total == 0 %}0 human patients (preclinical laboratory study){% else %}{{ clinical_ir.sample_size_total }}{% endif %}</span></li>
         <li><strong id="lbl-followup">Follow-up:</strong> <span id="val-followup">{{ clinical_ir.followup_window }}</span></li>
-        <li><strong id="lbl-grade">Evidence certainty (GRADE):</strong> <span id="val-grade" class="grade-badge">{{ clinical_ir.grade_certainty | replace("_", " ") }}</span></li>
-        <li><strong id="lbl-review-status">Review status:</strong> <span id="val-review-status" class="review-badge">{{ clinical_ir.review_status | replace("_", " ") }}</span></li>
+        <li><strong id="lbl-grade">Evidence certainty (GRADE):</strong> <span id="val-grade" class="grade-badge notranslate" translate="no">{{ clinical_ir.grade_certainty | replace("_", " ") }}</span></li>
+        <li><strong id="lbl-review-status">Review status:</strong> <span id="val-review-status" class="review-badge notranslate" translate="no">{{ clinical_ir.review_status | replace("_", " ") }}</span></li>
       </ul>
 
       {% if clinical_ir.news_hype_delta %}
@@ -127,7 +127,7 @@
       </aside>
       {% endif %}
 
-      <div id="unit-badges" class="unit-badges" role="group" aria-label="Converted clinical laboratory values" hidden></div>
+      <div id="unit-badges" class="unit-badges" role="group" translate="no" aria-label="Converted clinical laboratory values" hidden></div>
       <div id="key-takeaways" class="takeaways-box prose-measure"></div>
     </section>
 
@@ -146,7 +146,7 @@
           <div id="guided-pictogram" class="pictogram-svg-slot" aria-hidden="true"></div>
           <div class="guided-slide-copy">
             <h3 id="guided-slide-title" class="guided-slide-title"></h3>
-            <p id="guided-slide-text" class="prose-measure"></p>
+            <div id="guided-slide-text" class="prose-measure"></div>
           </div>
         </div>
         <p id="guided-caption-box" class="guided-caption-box" aria-live="polite"></p>
@@ -181,7 +181,7 @@
     {% endif %}
 
     <!-- Scrollama Two-Column Story + Sticky D3 100-Person Stage with Time-Horizon Scrubber -->
-    <section class="scrolly-layout" aria-label="Interactive five-part patient story">
+    <section id="story-section" class="scrolly-layout" aria-label="Interactive five-part patient story">
       <div id="acts-container" class="scrolly-narrative"></div>
 
       <aside id="sticky-visual-stage" class="scrolly-graphic" aria-label="Interactive risk and evidence visualization">
@@ -200,7 +200,7 @@
           <div id="what-if-controls" class="what-if-box">
             <label for="baseline-slider" class="slider-label">
               <strong id="lbl-baseline-risk">What If My Baseline Risk Is Different?</strong>
-              <span><output id="baseline-output" for="baseline-slider">10</output> <span id="lbl-baseline-suffix">out of 100 without treatment</span></span>
+              <span><output id="baseline-output" class="notranslate" translate="no" for="baseline-slider">10</output> <span id="lbl-baseline-suffix">out of 100 without treatment</span></span>
             </label>
             <input id="baseline-slider" type="range" min="2" max="50" step="1" value="10" aria-describedby="slider-help">
             <p id="slider-help" class="help-text">Drag or use Left/Right arrow keys to compare acting versus waiting.</p>
@@ -337,6 +337,10 @@
       <div class="prose-measure">
         <p id="val-disclaimer">{{ clinical_ir.medical_disclaimer }}</p>
         <p><span id="lbl-primary-source">Primary source:</span> <a href="{{ clinical_ir.source_url }}" rel="noopener noreferrer">{{ clinical_ir.source_url }}</a></p>
+        <details id="safety-audit-disclosure" class="a11y-table-disclosure audit-transparency-box">
+          <summary id="safety-audit-summary">Safety &amp; Translation Verification Audit</summary>
+          <ul id="safety-audit-list" class="audit-transparency-list"></ul>
+        </details>
       </div>
       {% if clinic_qr_svg %}
       <div class="clinic-qr-card">
