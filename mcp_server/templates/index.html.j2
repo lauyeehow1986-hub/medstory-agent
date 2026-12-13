@@ -27,12 +27,12 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-story">Skip to patient story</a>
+  <a id="skip-link" class="skip-link" href="#main-story">Skip to patient story</a>
 
-  <header class="a11y-toolbar" role="region" aria-label="Reading comfort, language, and audio controls">
+  <header id="a11y-toolbar" class="a11y-toolbar" role="region" aria-label="Reading comfort, language, and audio controls">
     <div class="toolbar-group">
       <label for="locale-select">
-        <span>Language</span>
+        <span id="lbl-locale">Language</span>
         <select id="locale-select" aria-label="Choose language">
           {% for loc in locales %}
           <option value="{{ loc }}" {% if loc == default_locale %}selected{% endif %}>{{ loc }}</option>
@@ -41,10 +41,10 @@
       </label>
 
       <label for="unit-select">
-        <span>Lab Units</span>
+        <span id="lbl-units">Lab Units</span>
         <select id="unit-select" aria-label="Choose laboratory units">
-          <option value="si" selected>SI (mmol/L, µmol/L)</option>
-          <option value="us">Conventional (mg/dL, %)</option>
+          <option id="unit-opt-si" value="si" selected>SI (mmol/L, µmol/L)</option>
+          <option id="unit-opt-us" value="us">Conventional (mg/dL, %)</option>
         </select>
       </label>
     </div>
@@ -57,20 +57,20 @@
 
     <div class="toolbar-group">
       <label for="font-select">
-        <span>Font</span>
+        <span id="lbl-font">Font</span>
         <select id="font-select" aria-label="Choose typeface">
-          <option value="system">System Sans</option>
-          <option value="atkinson">Atkinson Hyperlegible</option>
-          <option value="lexend">Lexend / Readex Pro</option>
+          <option id="font-opt-system" value="system">System Sans</option>
+          <option id="font-opt-atkinson" value="atkinson">Atkinson Hyperlegible</option>
+          <option id="font-opt-lexend" value="lexend">Lexend / Readex Pro</option>
         </select>
       </label>
 
       <label for="theme-select">
-        <span>Surface</span>
+        <span id="lbl-theme">Surface</span>
         <select id="theme-select" aria-label="Choose background contrast theme">
-          <option value="cream" selected>Glare-Free Cream</option>
-          <option value="pastel-blue">Soft Blue Tint</option>
-          <option value="high-contrast">High-Contrast Dark</option>
+          <option id="theme-opt-cream" value="cream" selected>Glare-Free Cream</option>
+          <option id="theme-opt-blue" value="pastel-blue">Soft Blue Tint</option>
+          <option id="theme-opt-hc" value="high-contrast">High-Contrast Dark</option>
         </select>
       </label>
     </div>
@@ -78,7 +78,7 @@
     <div class="toolbar-group">
       <button id="btn-read-aloud" type="button" aria-pressed="false">Listen &amp; Highlight</button>
       <label for="rate-select">
-        <span>Speed</span>
+        <span id="lbl-speed">Speed</span>
         <select id="rate-select" aria-label="Audio reading speed">
           <option value="0.75">0.75x</option>
           <option value="0.85">0.85x</option>
@@ -99,49 +99,79 @@
 
   <main id="main-story" class="story-shell" tabindex="-1">
     {% if clinical_ir.retraction.status in ["retracted", "expression_of_concern"] %}
-    <div class="retraction-banner" role="alert">
+    <div id="retraction-banner" class="retraction-banner" role="alert">
       INTEGRITY WARNING ({{ clinical_ir.retraction.status | upper }}): This study has a retraction or expression of concern notice. Do not use it to make health decisions.
     </div>
     {% endif %}
 
     {% if clinical_ir.evidence_completeness == "abstract_only" %}
-    <div class="abstract-only-banner" role="note" aria-label="Abstract-only evidence notice">
+    <div id="abstract-only-banner" class="abstract-only-banner" role="note" aria-label="Abstract-only evidence notice">
       ABSTRACT-ONLY SUMMARY NOTICE: The full study text was behind a publisher paywall, so full side-effect tables and subgroup details could not be read automatically. Ask your doctor or upload the full PDF for complete details.
     </div>
     {% endif %}
 
-    <section class="hero-card prose-measure" aria-labelledby="story-title">
+    <section class="hero-card" aria-labelledby="story-title">
       <h1 id="story-title" data-cue-id="plain-title">{{ clinical_ir.title }}</h1>
 
-      <ul class="meta-strip" aria-label="Study overview">
-        <li><strong>Study type:</strong> {{ clinical_ir.study_design | replace("_", " ") }}</li>
-        <li><strong>People studied:</strong> {% if clinical_ir.sample_size_total == 0 %}0 human patients (preclinical laboratory study){% else %}{{ clinical_ir.sample_size_total }}{% endif %}</li>
-        <li><strong>Follow-up:</strong> {{ clinical_ir.followup_window }}</li>
-        <li><strong>Evidence certainty (GRADE):</strong> <span class="grade-badge">{{ clinical_ir.grade_certainty | replace("_", " ") }}</span></li>
-        <li><strong>Review status:</strong> <span class="review-badge">{{ clinical_ir.review_status | replace("_", " ") }}</span></li>
+      <ul id="meta-strip" class="meta-strip" aria-label="Study overview">
+        <li><strong id="lbl-study-type">Study type:</strong> <span id="val-study-type">{{ clinical_ir.study_design | replace("_", " ") }}</span></li>
+        <li><strong id="lbl-people-studied">People studied:</strong> <span id="val-people-studied">{% if clinical_ir.sample_size_total == 0 %}0 human patients (preclinical laboratory study){% else %}{{ clinical_ir.sample_size_total }}{% endif %}</span></li>
+        <li><strong id="lbl-followup">Follow-up:</strong> <span id="val-followup">{{ clinical_ir.followup_window }}</span></li>
+        <li><strong id="lbl-grade">Evidence certainty (GRADE):</strong> <span id="val-grade" class="grade-badge">{{ clinical_ir.grade_certainty | replace("_", " ") }}</span></li>
+        <li><strong id="lbl-review-status">Review status:</strong> <span id="val-review-status" class="review-badge">{{ clinical_ir.review_status | replace("_", " ") }}</span></li>
       </ul>
 
       {% if clinical_ir.news_hype_delta %}
-      <aside class="hype-callout" aria-label="Headline versus study reality check">
-        <strong>Headline vs. Study Reality Check:</strong> {{ clinical_ir.news_hype_delta }}
+      <aside id="hype-callout" class="hype-callout prose-measure" aria-label="Headline versus study reality check">
+        <strong id="lbl-hype-check">Headline vs. Study Reality Check:</strong> <span id="val-hype-check">{{ clinical_ir.news_hype_delta }}</span>
       </aside>
       {% endif %}
 
       <div id="unit-badges" class="unit-badges" role="group" aria-label="Converted clinical laboratory values" hidden></div>
-      <div id="key-takeaways" class="takeaways-box"></div>
+      <div id="key-takeaways" class="takeaways-box prose-measure"></div>
+    </section>
+
+    <!-- Dyslexia-Friendly Dual-Coding Video Explainer + Zero-CDN Guided Storyboard Player -->
+    <section id="video-explainer-section" class="video-explainer-card" aria-labelledby="video-explainer-heading">
+      <h2 id="video-explainer-heading">Watch the Step-by-Step Video Guide</h2>
+      <p id="video-explainer-intro" class="prose-measure">Short, calm slides with icons, large text, and captions make each key idea easier to follow.</p>
+      <div id="video-mp4-wrap" class="video-mp4-wrap" hidden>
+        <video id="medstory-explainer-video" class="video-frame" controls preload="metadata" playsinline aria-labelledby="video-explainer-heading">
+          <track id="medstory-video-vtt" kind="captions" srclang="{{ default_locale }}" label="Captions" default>
+        </video>
+      </div>
+      <div id="guided-video-stage" class="guided-video-stage" aria-label="Interactive step-by-step visual player">
+        <div id="guided-slide-kicker" class="guided-slide-kicker">Part 1 of 5</div>
+        <div id="guided-slide-card" class="guided-slide-main">
+          <div id="guided-pictogram" class="pictogram-svg-slot" aria-hidden="true"></div>
+          <div class="guided-slide-copy">
+            <h3 id="guided-slide-title" class="guided-slide-title"></h3>
+            <p id="guided-slide-text" class="prose-measure"></p>
+          </div>
+        </div>
+        <p id="guided-caption-box" class="guided-caption-box" aria-live="polite"></p>
+        <div class="guided-progress-track" aria-hidden="true">
+          <div id="guided-progress-fill" class="guided-progress-fill"></div>
+        </div>
+        <div class="guided-controls">
+          <button id="btn-guided-prev" type="button">Previous</button>
+          <button id="btn-guided-play" type="button" aria-pressed="false">Play Guided Summary</button>
+          <button id="btn-guided-next" type="button">Next</button>
+        </div>
+      </div>
     </section>
 
     <!-- Wave 2: Deterministic Accessible Biological Mechanism Diagram -->
     {% if clinical_ir.mechanism_diagram and clinical_ir.mechanism_diagram.inline_svg %}
     <section class="mechanism-panel" aria-labelledby="mechanism-heading">
       <h2 id="mechanism-heading">How This Works Inside Your Body</h2>
-      <div class="mechanism-svg-wrap">
+      <div id="mechanism-svg-wrap" class="mechanism-svg-wrap" role="region" aria-labelledby="mechanism-heading" tabindex="0">
         {{ clinical_ir.mechanism_diagram.inline_svg | safe }}
       </div>
       <details class="a11y-table-disclosure">
-        <summary>Step-by-step text walkthrough of this body diagram</summary>
-        <p>{{ clinical_ir.mechanism_diagram.accessible_description }}</p>
-        <ol>
+        <summary id="mechanism-walkthrough-summary">Step-by-step text walkthrough of this body diagram</summary>
+        <p id="mechanism-accessible-desc" class="prose-measure">{{ clinical_ir.mechanism_diagram.accessible_description }}</p>
+        <ol id="mechanism-node-list">
           {% for node in clinical_ir.mechanism_diagram.nodes %}
           <li><strong>{{ node.title }}:</strong> {{ node.detail }}</li>
           {% endfor %}
@@ -169,8 +199,8 @@
 
           <div id="what-if-controls" class="what-if-box">
             <label for="baseline-slider" class="slider-label">
-              <strong>What If My Baseline Risk Is Different?</strong>
-              <span><output id="baseline-output" for="baseline-slider">10</output> out of 100 without treatment</span>
+              <strong id="lbl-baseline-risk">What If My Baseline Risk Is Different?</strong>
+              <span><output id="baseline-output" for="baseline-slider">10</output> <span id="lbl-baseline-suffix">out of 100 without treatment</span></span>
             </label>
             <input id="baseline-slider" type="range" min="2" max="50" step="1" value="10" aria-describedby="slider-help">
             <p id="slider-help" class="help-text">Drag or use Left/Right arrow keys to compare acting versus waiting.</p>
@@ -191,15 +221,15 @@
           </figure>
 
           <details class="a11y-table-disclosure">
-            <summary>Text &amp; table view of this 100-person chart</summary>
-            <p id="stage-long-desc"></p>
+            <summary id="table-disclosure-summary">Text &amp; table view of this 100-person chart</summary>
+            <p id="stage-long-desc" class="prose-measure"></p>
             <table class="data-table">
-              <caption class="sr-only">Absolute risk comparison out of 100 people</caption>
+              <caption id="table-caption" class="sr-only">Absolute risk comparison out of 100 people</caption>
               <thead>
                 <tr>
-                  <th scope="col">Outcome Category</th>
-                  <th scope="col">Shape Marker</th>
-                  <th scope="col">Count (out of 100)</th>
+                  <th id="th-outcome-cat" scope="col">Outcome Category</th>
+                  <th id="th-shape-marker" scope="col">Shape Marker</th>
+                  <th id="th-count-100" scope="col">Count (out of 100)</th>
                 </tr>
               </thead>
               <tbody id="icon-array-table-body"></tbody>
@@ -213,17 +243,17 @@
     {% if clinical_ir.secondary_outcomes %}
     <section class="act-card multi-outcome-section" aria-labelledby="multi-outcome-heading">
       <h2 id="multi-outcome-heading">Weighing Benefits, Daily Life &amp; Side Effects Side by Side</h2>
-      <p class="prose-measure">Every row compares 100 people with standard care against 100 people adding this treatment over the same time window.</p>
+      <p id="multi-outcome-intro" class="prose-measure">Every row compares 100 people with standard care against 100 people adding this treatment over the same time window.</p>
       <div id="multi-outcome-grid" class="multi-outcome-grid"></div>
     </section>
     {% endif %}
 
     <!-- Wave 2: Bigger Picture Check — Cochrane & Systematic Review Consensus -->
     {% if clinical_ir.higher_level_evidence %}
-    <section class="evidence-context-card prose-measure" aria-labelledby="bigger-picture-heading">
+    <section class="evidence-context-card" aria-labelledby="bigger-picture-heading">
       <h2 id="bigger-picture-heading">Bigger Picture Check: What Larger Reviews Say</h2>
-      <p>One study rarely tells the whole story. Here are independent systematic reviews pooling multiple clinical studies on this topic:</p>
-      <ul class="evidence-list">
+      <p id="bigger-picture-intro" class="prose-measure">One study rarely tells the whole story. Here are independent systematic reviews pooling multiple clinical studies on this topic:</p>
+      <ul id="evidence-list" class="evidence-list">
         {% for ev in clinical_ir.higher_level_evidence %}
         <li>
           <strong>{{ ev.source }}{% if ev.year %} ({{ ev.year }}){% endif %}:</strong>
@@ -241,25 +271,25 @@
       <h2 id="cohort-heading">Were People Like Me Included in This Study?</h2>
       <div class="cohort-card-grid">
         <div class="cohort-tile">
-          <strong>Age Group</strong>
-          <p style="margin-block-end:0;">{{ clinical_ir.cohort_demographics.age_summary }}</p>
+          <strong id="lbl-cohort-age">Age Group</strong>
+          <p id="val-cohort-age" style="margin-block-end:0;">{{ clinical_ir.cohort_demographics.age_summary }}</p>
         </div>
         <div class="cohort-tile">
-          <strong>Sex Breakdown</strong>
-          <p style="margin-block-end:0;">{{ clinical_ir.cohort_demographics.sex_breakdown }}</p>
+          <strong id="lbl-cohort-sex">Sex Breakdown</strong>
+          <p id="val-cohort-sex" style="margin-block-end:0;">{{ clinical_ir.cohort_demographics.sex_breakdown }}</p>
         </div>
         <div class="cohort-tile">
-          <strong>Regions &amp; Ancestry</strong>
-          <p style="margin-block-end:0;">{{ clinical_ir.cohort_demographics.region_and_ancestry }}</p>
+          <strong id="lbl-cohort-region">Regions &amp; Ancestry</strong>
+          <p id="val-cohort-region" style="margin-block-end:0;">{{ clinical_ir.cohort_demographics.region_and_ancestry }}</p>
           {% if clinical_ir.cohort_demographics.asian_representation_note %}
-          <p class="help-text">{{ clinical_ir.cohort_demographics.asian_representation_note }}</p>
+          <p id="val-cohort-asian" class="help-text">{{ clinical_ir.cohort_demographics.asian_representation_note }}</p>
           {% endif %}
         </div>
       </div>
       {% if clinical_ir.cohort_demographics.top_exclusions %}
       <div style="margin-block-start:1rem;">
-        <strong>Who Was Left Out (Key Exclusions):</strong>
-        <ul>
+        <strong id="lbl-cohort-exclusions">Who Was Left Out (Key Exclusions):</strong>
+        <ul id="cohort-exclusions-list">
           {% for ex in clinical_ir.cohort_demographics.top_exclusions %}
           <li>{{ ex }}</li>
           {% endfor %}
@@ -273,45 +303,45 @@
     {% if clinical_ir.continuous_outcomes %}
     <section class="act-card" aria-labelledby="mcid-heading">
       <h2 id="mcid-heading">How Much Did Measurements Change — And Would You Feel It?</h2>
-      <p class="prose-measure">Each gauge compares average results before the study, with standard care, and with the new treatment against the Minimal Clinically Important Difference (MCID).</p>
+      <p id="mcid-intro" class="prose-measure">Each gauge compares average results before the study, with standard care, and with the new treatment against the Minimal Clinically Important Difference (MCID).</p>
       <div id="continuous-mcid-mount"></div>
     </section>
     {% endif %}
 
     <!-- v0.6: Who Paid for This Study? (Funding & Conflict of Interest Transparency) -->
     {% if clinical_ir.funding_and_coi %}
-    <section class="funding-card prose-measure" aria-labelledby="funding-heading">
+    <section class="funding-card" aria-labelledby="funding-heading">
       <h2 id="funding-heading">Who Paid for This Study? (Funding &amp; Conflicts of Interest)</h2>
-      <p>{{ clinical_ir.funding_and_coi.plain_funding_summary }}</p>
+      <p id="val-funding-summary" class="prose-measure">{{ clinical_ir.funding_and_coi.plain_funding_summary }}</p>
       {% if clinical_ir.funding_and_coi.coi_statement %}
       <details class="a11y-table-disclosure">
-        <summary>Read exact author conflict-of-interest disclosure</summary>
-        <p style="margin-block-start:0.5rem;">{{ clinical_ir.funding_and_coi.coi_statement }}</p>
+        <summary id="funding-coi-summary">Read exact author conflict-of-interest disclosure</summary>
+        <p id="val-funding-coi" class="prose-measure" style="margin-block-start:0.5rem;">{{ clinical_ir.funding_and_coi.coi_statement }}</p>
       </details>
       {% endif %}
     </section>
     {% endif %}
 
-    <section class="act-card prose-measure doctor-card" aria-labelledby="doctor-heading">
+    <section class="act-card doctor-card" aria-labelledby="doctor-heading">
       <h2 id="doctor-heading">Questions to Bring to Your Doctor</h2>
       <ul id="doctor-questions" class="doctor-list"></ul>
-      <div class="chart-action-row"><button id="btn-print-checklist" type="button" class="print-btn">Print or Save Doctor Checklist</button><a class="print-btn" href="handout.html" style="text-decoration:none;display:inline-flex;align-items:center;">Open A4 Clinic Handout (with QR)</a></div>
+      <div class="chart-action-row"><button id="btn-print-checklist" type="button" class="print-btn">Print or Save Doctor Checklist</button><a id="handout-link" class="print-btn" href="handout.html" style="text-decoration:none;display:inline-flex;align-items:center;">Open A4 Clinic Handout (with QR)</a></div>
     </section>
 
-    <section class="act-card prose-measure" aria-labelledby="glossary-heading">
+    <section class="act-card" aria-labelledby="glossary-heading">
       <h2 id="glossary-heading">Plain-Language Medical Glossary</h2>
       <dl id="glossary-list" class="glossary-list"></dl>
     </section>
 
     <footer class="disclaimer-box clinic-footer-grid" role="contentinfo">
       <div class="prose-measure">
-        <p>{{ clinical_ir.medical_disclaimer }}</p>
-        <p>Primary source: <a href="{{ clinical_ir.source_url }}" rel="noopener noreferrer">{{ clinical_ir.source_url }}</a></p>
+        <p id="val-disclaimer">{{ clinical_ir.medical_disclaimer }}</p>
+        <p><span id="lbl-primary-source">Primary source:</span> <a href="{{ clinical_ir.source_url }}" rel="noopener noreferrer">{{ clinical_ir.source_url }}</a></p>
       </div>
       {% if clinic_qr_svg %}
       <div class="clinic-qr-card">
         {{ clinic_qr_svg | safe }}
-        <p class="help-text" style="margin-block-start:0.35rem;">Scan to reopen on your phone (works offline)</p>
+        <p id="qr-scan-caption" class="help-text" style="margin-block-start:0.35rem;">Scan to reopen on your phone (works offline)</p>
       </div>
       {% endif %}
     </footer>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "medstory-prostate-ferroptosis-43165685-v04";
+const CACHE_NAME = "medstory-prostate-ferroptosis-43165685-v06";
 const PRECACHE_URLS = [
   "./index.html",
   "./styles.css",
@@ -6,6 +6,13 @@ const PRECACHE_URLS = [
   "./story-data.json",
   "./handout.html",
   "./manifest.webmanifest",
+  "./handout_zh-Hans.html",
+  "./handout_ms.html",
+  "./handout_ar.html",
+  "./video/story_en.mp4",
+  "./video/story_zh-Hans.mp4",
+  "./video/story_ms.mp4",
+  "./video/story_ar.mp4",
   "./audio/en_plain.vtt",
   "./audio/en_easy_read.vtt",
   "./audio/zh-Hans_plain.vtt",

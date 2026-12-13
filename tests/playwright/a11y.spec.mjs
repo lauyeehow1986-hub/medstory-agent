@@ -106,4 +106,57 @@ test.describe("MedStory v0.6 Zero-CDN Offline, Clinic Handout, WCAG 2.2 AA & Dys
       expect(rtlScan.violations).toEqual([]);
     }
   });
+
+  test("zh-Hans full UI localization, full-width mobile cards & Dyslexia Video Explainer pass WCAG 2.2 AA", async ({ page }) => {
+    const hasZh = fs.existsSync(path.join(bundleDir, "story-data.json"))
+      && Boolean((storyData.bundles || {})["zh-Hans"]);
+    test.skip(!hasZh, "Bundle does not include zh-Hans locale");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(indexUrl);
+    await page.selectOption("#locale-select", "zh-Hans");
+    await page.click("#toggle-easy-read");
+    await page.click("#toggle-dyslexia");
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(overflow).toBe(false);
+
+    const heroBox = await page.locator(".hero-card").boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(heroBox.width).toBeGreaterThanOrEqual(320);
+
+    await expect(page.locator("#lbl-study-type")).toContainText("研究类型");
+    await expect(page.locator("#video-explainer-heading")).toContainText("视频讲解");
+    await expect(page.locator("#mechanism-heading")).toContainText("作用机制");
+    await expect(page.locator("#doctor-heading")).toContainText("医生");
+    await expect(page.locator("#handout-link")).toHaveAttribute("href", "handout_zh-Hans.html");
+
+    if (storyData.clinical_ir.evidence_completeness === "abstract_only") {
+      await expect(page.locator("#abstract-only-banner")).toContainText("摘要");
+    }
+
+    await page.click("#btn-guided-next");
+    await expect(page.locator("#guided-slide-kicker")).toContainText("2");
+
+    const zhScan = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(zhScan.violations).toEqual([]);
+
+    const zhHandoutPath = path.join(bundleDir, "handout_zh-Hans.html");
+    if (fs.existsSync(zhHandoutPath)) {
+      await page.goto(pathToFileURL(zhHandoutPath).href);
+      const htmlLang = await page.evaluate(() => document.documentElement.lang);
+      expect(htmlLang).toBe("zh-Hans");
+      const zhHandoutText = await page.locator("body").textContent();
+      expect(zhHandoutText).toContain("核心要点");
+      expect(zhHandoutText).not.toContain("Key Takeaways");
+      const handoutScan = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(handoutScan.violations).toEqual([]);
+    }
+  });
 });

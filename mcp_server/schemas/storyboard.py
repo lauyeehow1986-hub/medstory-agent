@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -58,6 +58,10 @@ class PatientStoryboardJSON(BaseModel):
     patient_actions: list[PatientActionItem] = Field(..., min_length=1)
     doctor_questions: list[str] = Field(..., min_length=3, max_length=5)
     glossary: dict[str, str] = Field(default_factory=dict)
+    localized_ir: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Optional locale-translated clinical IR fields (title, study_design_label, followup_window, news_hype_delta, outcome_labels, horizon_labels, cohort_demographics, funding_and_coi, higher_level_evidence, mechanism_diagram, medical_disclaimer, grade_label, review_status_label).",
+    )
 
 
 class BackTranslationViolation(BaseModel):

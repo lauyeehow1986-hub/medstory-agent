@@ -258,3 +258,133 @@ def test_preclinical_zero_human_patients_rendering(tmp_path: Path):
     compile_medstory_bundle(ir, [bundle], str(tmp_path), offline_mode=True)
     assert "0 human patients (preclinical laboratory study)" in (tmp_path / "index.html").read_text(encoding="utf-8")
     assert "0 human patients — preclinical lab study" in (tmp_path / "handout.html").read_text(encoding="utf-8")
+
+
+def test_localized_mechanism_role_badges_multilocale_handout_and_video_precache(tmp_path: Path):
+    import json
+
+    from mcp_server.schemas.clinical_ir import ClinicalStoryIR, MechanismNode, RetractionInfo
+    from mcp_server.schemas.storyboard import (
+        BackTranslationAudit,
+        DualTrackAct,
+        LocalizedStoryboardBundle,
+        PatientActionItem,
+        PatientStoryboardJSON,
+    )
+    from mcp_server.tools.clinical_math import compute_clinical_risk_and_units
+    from mcp_server.tools.compiler import compile_medstory_bundle
+    from mcp_server.tools.mechanism_diagram import build_mechanism_diagram
+
+    zh_mech = build_mechanism_diagram(
+        title="机制图",
+        accessible_description="三步实验室机制。",
+        nodes=[
+            MechanismNode(node_id="m1", title="起始", detail="阻断信号。", stage_role="problem"),
+            MechanismNode(node_id="m2", title="传导", detail="蛋白下降。", stage_role="intervention"),
+            MechanismNode(node_id="m3", title="结果", detail="仍待试验。", stage_role="patient_outcome"),
+        ],
+        role_badges={"problem": "起始变化", "intervention": "信号传导", "patient_outcome": "研究局限"},
+    )
+    assert "起始变化" in zh_mech.inline_svg
+    assert "Problem" not in zh_mech.inline_svg
+
+    risk = compute_clinical_risk_and_units("outcome", "1 year", 20, 100, 10, 100)
+    ir = ClinicalStoryIR(
+        source_url="https://pubmed.ncbi.nlm.nih.gov/43165685/",
+        pmid="43165685",
+        title="Test Study",
+        study_design="rct",
+        evidence_completeness="abstract_only",
+        sample_size_total=200,
+        followup_window="1 year",
+        population_summary="200 adults.",
+        intervention_summary="Drug A",
+        comparator_summary="Placebo",
+        primary_outcome=risk,
+        mechanism_diagram=zh_mech,
+        grade_certainty="low",
+        grade_plain_reason="Small trial.",
+        retraction=RetractionInfo(status="clean"),
+    )
+
+    def _make_bundle(loc: str, lir: dict | None = None) -> LocalizedStoryboardBundle:
+        acts = [
+            DualTrackAct(
+                act_key=k,  # type: ignore[arg-type]
+                heading_plain=f"{loc} {k}",
+                heading_easy_read=f"{loc} {k}",
+                plain_paragraphs=["Short text."],
+                easy_read_bullets=["Short text."],
+                visual_type=vt,  # type: ignore[arg-type]
+                visual_alt_short="Alt.",
+                visual_long_description="Long alt.",
+                usp_pictogram_id="general_instruction",
+            )
+            for k, vt in [
+                ("what_happens_in_body", "mechanism_diagram"),
+                ("people_like_me", "cohort_card"),
+                ("act_vs_wait_100_people", "icon_array_100"),
+                ("harms_and_certainty", "harms_grade_meter"),
+                ("today_actions_and_doctor_questions", "action_checklist"),
+            ]
+        ]
+        sb = PatientStoryboardJSON(
+            story_id="multi-locale-video-test",
+            locale=loc,
+            direction="ltr",
+            title_plain=f"Title {loc}",
+            title_easy_read=f"Title {loc}",
+            key_takeaways=["Takeaway 100.", "Takeaway 20."],
+            acts=acts,
+            patient_actions=[
+                PatientActionItem(
+                    action_id="a1",
+                    polarity="DISCUSS_WITH_DOCTOR",
+                    plain_text="Talk with doctor.",
+                    easy_read_text="Ask doctor.",
+                    usp_pictogram_id="talk_to_doctor",
+                )
+            ],
+            doctor_questions=["Q1?", "Q2?", "Q3?"],
+            glossary={"Term": "Def"},
+            localized_ir=lir or {},
+        )
+        return LocalizedStoryboardBundle(
+            locale=loc,
+            direction="ltr",
+            preferred_unit_system="si",
+            storyboard=sb,
+            audit=BackTranslationAudit(
+                locale=loc, passed=True, human_review_required=False, numeric_parity_ok=True, polarity_invariance_ok=True
+            ),
+        )
+
+    en_b = _make_bundle("en")
+    zh_b = _make_bundle(
+        "zh-Hans",
+        {
+            "study_design_label": "随机对照临床试验",
+            "followup_window": "1 年",
+            "plain_delta_sentence": "每 100 人减少 10 例事件。",
+        },
+    )
+    compiled = compile_medstory_bundle(
+        ir,
+        [en_b, zh_b],
+        str(tmp_path),
+        offline_mode=True,
+        video_files={"en": "video/story_en.mp4", "zh-Hans": "video/story_zh-Hans.mp4"},
+    )
+    assert "handout_zh-Hans.html" in compiled["files_written"]
+    zh_handout = (tmp_path / "handout_zh-Hans.html").read_text(encoding="utf-8")
+    assert "研究类型：" in zh_handout
+    assert "核心要点" in zh_handout
+    assert "每 100 人减少 10 例事件。" in zh_handout
+    assert "Key Takeaways" not in zh_handout
+
+    data = json.loads((tmp_path / "story-data.json").read_text(encoding="utf-8"))
+    assert data["handout_files"]["zh-Hans"] == "handout_zh-Hans.html"
+    assert data["video_files"]["zh-Hans"] == "video/story_zh-Hans.mp4"
+    sw = (tmp_path / "sw.js").read_text(encoding="utf-8")
+    assert "./handout_zh-Hans.html" in sw
+    assert "./video/story_zh-Hans.mp4" in sw

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
-  <title>{{ storyboard.title_plain }} — A4 Clinic Patient Handout</title>
+  <title>{{ storyboard.title_plain }} — {{ ui.title_suffix }}</title>
   <style>
     @page { size: A4; margin: 14mm; }
     * { box-sizing: border-box; }
@@ -105,9 +105,9 @@
   </style>
 </head>
 <body>
-  <nav class="print-bar" aria-label="Handout actions">
-    <a href="index.html">← Back to Interactive Story</a>
-    <button type="button" onclick="window.print()">Print A4 Patient Handout</button>
+  <nav class="print-bar" aria-label="{{ ui.actions_aria }}">
+    <a href="{{ back_href }}">{{ ui.back_to_story }}</a>
+    <button type="button" onclick="window.print()">{{ ui.print_btn }}</button>
   </nav>
 
   <main class="sheet">
@@ -115,24 +115,24 @@
       <div>
         <h1>{{ storyboard.title_plain }}</h1>
         <p class="meta">
-          <strong>Study:</strong> {{ clinical_ir.study_design | replace("_", " ") }} ({% if clinical_ir.sample_size_total == 0 %}0 human patients — preclinical lab study{% else %}{{ clinical_ir.sample_size_total }} people{% endif %}, {{ clinical_ir.followup_window }}) |
-          <strong>Certainty (GRADE):</strong> {{ clinical_ir.grade_certainty | replace("_", " ") }} |
-          <strong>Status:</strong> {{ clinical_ir.review_status | replace("_", " ") }}
+          <strong>{{ ui.study_label }}</strong> {{ study_design_label }} ({% if clinical_ir.sample_size_total == 0 %}{{ ui.preclinical_people }}{% else %}{{ clinical_ir.sample_size_total }} {{ ui.people_unit }}{% endif %}, {{ followup_window }}) |
+          <strong>{{ ui.certainty_label }}</strong> {{ grade_label }} |
+          <strong>{{ ui.status_label }}</strong> {{ review_status_label }}
         </p>
         <div class="pill-row">
-          {% for m in clinical_ir.primary_outcome.measurements_converted %}
+          {% for m in measurements_view %}
           <span class="pill">{{ m.label }}: {{ m.display_si_first }}</span>
           {% endfor %}
         </div>
       </div>
       <div class="qr-box">
         {{ qr_svg | safe }}
-        <p class="qr-caption">Scan for Audio, Easy Read &amp; Languages</p>
+        <p class="qr-caption">{{ ui.qr_caption }}</p>
       </div>
     </header>
 
     <section class="box" aria-labelledby="takeaways-h">
-      <h2 id="takeaways-h">Key Takeaways</h2>
+      <h2 id="takeaways-h">{{ ui.takeaways_heading }}</h2>
       <ul>
         {% for item in storyboard.key_takeaways %}
         <li>{{ item }}</li>
@@ -142,15 +142,15 @@
 
     <div class="two-col">
       <section aria-labelledby="risk-h">
-        <h2 id="risk-h">Out of 100 People ({{ clinical_ir.followup_window }})</h2>
+        <h2 id="risk-h">{{ ui.out_of_100 }} ({{ followup_window }})</h2>
         {{ static_icon_array_svg | safe }}
         <p style="font-size: 9pt; margin-block-start: 6px;">
-          {{ clinical_ir.primary_outcome.icon_array_100.plain_delta_sentence }}
+          {{ plain_delta_sentence }}
         </p>
-        {% if clinical_ir.key_harms %}
-        <h2>Possible Side Effects to Watch For</h2>
+        {% if key_harms %}
+        <h2>{{ ui.harms_heading }}</h2>
         <ul>
-          {% for h in clinical_ir.key_harms %}
+          {% for h in key_harms %}
           <li>{{ h }}</li>
           {% endfor %}
         </ul>
@@ -158,14 +158,14 @@
       </section>
 
       <section aria-labelledby="questions-h">
-        <h2 id="questions-h">Questions to Ask Your Doctor</h2>
+        <h2 id="questions-h">{{ ui.questions_heading }}</h2>
         <ul class="checklist">
           {% for q in storyboard.doctor_questions %}
           <li>{{ q }}</li>
           {% endfor %}
         </ul>
 
-        <h2>Action Steps</h2>
+        <h2>{{ ui.actions_heading }}</h2>
         <ul>
           {% for a in storyboard.patient_actions %}
           <li>{{ a.plain_text }}</li>
@@ -176,16 +176,16 @@
 
     {% if clinical_ir.evidence_completeness == "abstract_only" %}
     <p class="abstract-only-banner" role="note" style="background:#fef3c7;border-inline-start:4px solid #b45309;padding:6px 10px;font-size:8.8pt;font-weight:700;">
-      Note: Summary compiled from abstract only (full text behind publisher paywall).
+      {{ ui.abstract_only_note }}
     </p>
     {% endif %}
-    {% if clinical_ir.funding_and_coi %}
-    <p style="font-size:8.8pt;margin:6px 0;"><strong>Study Funding:</strong> {{ clinical_ir.funding_and_coi.plain_funding_summary }}</p>
+    {% if funding_summary %}
+    <p style="font-size:8.8pt;margin:6px 0;"><strong>{{ ui.funding_label }}</strong> {{ funding_summary }}</p>
     {% endif %}
 
     <footer class="footer">
-      <p style="margin:0 0 4px 0;">{{ clinical_ir.medical_disclaimer }}</p>
-      <p style="margin:0;">Interactive story: {{ public_url }} | Study source: {{ clinical_ir.source_url }}</p>
+      <p style="margin:0 0 4px 0;">{{ medical_disclaimer }}</p>
+      <p style="margin:0;">{{ ui.interactive_story_label }} {{ public_url }} | {{ ui.study_source_label }} {{ clinical_ir.source_url }}</p>
     </footer>
   </main>
 </body>

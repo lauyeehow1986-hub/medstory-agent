@@ -35,6 +35,7 @@ def build_mechanism_diagram(
     title: str,
     accessible_description: str,
     nodes: list[MechanismNode],
+    role_badges: dict[str, str] | None = None,
 ) -> MechanismDiagramSpec:
     """
     Deterministically compiles 3-5 everyday biological steps into BOTH:
@@ -89,7 +90,8 @@ def build_mechanism_diagram(
     for idx, n in enumerate(nodes):
         x = pad_x + idx * (box_w + gap)
         y = pad_y
-        accent, badge = ROLE_COLORS.get(n.stage_role, ("var(--ms-accent)", "Step"))
+        accent, default_badge = ROLE_COLORS.get(n.stage_role, ("var(--ms-accent)", "Step"))
+        badge = (role_badges or {}).get(n.stage_role, default_badge)
         parts.append(
             f'<g class="mech-node">'
             f'<rect x="{x}" y="{y}" width="{box_w}" height="{box_h}" rx="12" '

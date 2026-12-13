@@ -49,6 +49,7 @@ def compile_medstory_bundle(
     audio_manifests: dict[str, Any] | None = None,
     offline_mode: bool = True,
     public_story_url: str | None = None,
+    video_files: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """
     Compiles a zero-backend static HTML/CSS/JS interactive patient story bundle (v0.4):
@@ -77,7 +78,22 @@ def compile_medstory_bundle(
         bundle=default_bundle,
         output_dir=str(out),
         public_story_url=public_story_url,
+        filename="handout.html",
     )
+    handout_files: dict[str, str] = {default_bundle.locale: "handout.html"}
+    extra_handout_names: list[str] = []
+    for extra_bundle in localized_bundles[1:]:
+        extra_name = f"handout_{extra_bundle.locale}.html"
+        generate_clinic_handout(
+            clinical_ir=clinical_ir,
+            bundle=extra_bundle,
+            output_dir=str(out),
+            public_story_url=public_story_url,
+            filename=extra_name,
+        )
+        handout_files[extra_bundle.locale] = extra_name
+        extra_handout_names.append(extra_name)
+
     video_info = export_remotion_video_spec(
         clinical_ir=clinical_ir,
         storyboard=default_bundle.storyboard,
@@ -92,6 +108,8 @@ def compile_medstory_bundle(
         "clinical_ir": clinical_ir.model_dump(mode="json"),
         "bundles": {b.locale: b.model_dump(mode="json") for b in localized_bundles},
         "audio_manifests": audio_manifests or {},
+        "handout_files": handout_files,
+        "video_files": video_files or {},
         "pictograms": get_pictogram_catalog(),
     }
 
@@ -129,13 +147,20 @@ def compile_medstory_bundle(
     (out / "manifest.webmanifest").write_text(json.dumps(pwa_manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     cache_files = ["./index.html", "./styles.css", "./app.js", "./story-data.json", "./handout.html", "./manifest.webmanifest"]
+    for extra_name in extra_handout_names:
+        cache_files.append(f"./{extra_name}")
+    for v_rel in (video_files or {}).values():
+        if v_rel and not v_rel.startswith(("http://", "https://")):
+            norm = v_rel if v_rel.startswith("./") else f"./{v_rel.lstrip('/')}"
+            if norm not in cache_files:
+                cache_files.append(norm)
     for loc_m in (audio_manifests or {}).values():
         for tinfo in loc_m.get("tracks", {}).values():
             if tinfo.get("vtt_file"):
                 cache_files.append(f"./{tinfo['vtt_file']}")
             if tinfo.get("audio_file"):
                 cache_files.append(f"./{tinfo['audio_file']}")
-    sw_code = _build_service_worker(f"medstory-{default_bundle.storyboard.story_id}-v04", cache_files)
+    sw_code = _build_service_worker(f"medstory-{default_bundle.storyboard.story_id}-v06", cache_files)
     (out / "sw.js").write_text(sw_code, encoding="utf-8")
 
     return {
@@ -147,10 +172,13 @@ def compile_medstory_bundle(
             "app.js",
             "story-data.json",
             "handout.html",
+            *extra_handout_names,
             "manifest.webmanifest",
             "sw.js",
             "remotion-props.json",
         ],
+        "handout_files": handout_files,
+        "video_files": video_files or {},
         "locales_included": [b.locale for b in localized_bundles],
         "audio_locales_wired": sorted((audio_manifests or {}).keys()),
         "has_mechanism_svg": bool(clinical_ir.mechanism_diagram and clinical_ir.mechanism_diagram.inline_svg),

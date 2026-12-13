@@ -177,9 +177,15 @@ def build_mechanism_diagram(
     title: str,
     accessible_description: str,
     nodes: list[MechanismNode],
+    role_badges: dict[str, str] | None = None,
 ) -> MechanismDiagramSpec:
     """Compile 3-5 everyday biological steps into accessible Mermaid (accTitle/accDescr) + WCAG 2.2 AA inline SVG."""
-    return _build_mechanism_diagram(title=title, accessible_description=accessible_description, nodes=nodes)
+    return _build_mechanism_diagram(
+        title=title,
+        accessible_description=accessible_description,
+        nodes=nodes,
+        role_badges=role_badges,
+    )
 
 
 @mcp.tool(tags={"visuals", "pictograms"})
@@ -248,6 +254,7 @@ def generate_clinic_handout(
     bundle: LocalizedStoryboardBundle,
     output_dir: str,
     public_story_url: str | None = None,
+    filename: str = "handout.html",
 ) -> dict[str, Any]:
     """Generate an A4 printable clinic patient handout (`handout.html`) with a scannable ISO/IEC 18004 QR code SVG."""
     return _generate_clinic_handout(
@@ -255,6 +262,7 @@ def generate_clinic_handout(
         bundle=bundle,
         output_dir=output_dir,
         public_story_url=public_story_url,
+        filename=filename,
     )
 
 
@@ -284,6 +292,7 @@ def compile_medstory_bundle(
     audio_manifests: dict[str, Any] | None = None,
     offline_mode: bool = True,
     public_story_url: str | None = None,
+    video_files: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Compile a 100% Zero-CDN Offline PWA patient story + A4 QR Handout + Remotion video props."""
     return _compile_medstory_bundle(
@@ -293,6 +302,7 @@ def compile_medstory_bundle(
         audio_manifests=audio_manifests,
         offline_mode=offline_mode,
         public_story_url=public_story_url,
+        video_files=video_files,
     )
 
 
