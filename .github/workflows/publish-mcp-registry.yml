@@ -1,11 +1,6 @@
 name: Publish to Official MCP Registry (OIDC)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "server.json"
-      - ".github/workflows/publish-mcp-registry.yml"
   workflow_dispatch:
 
 permissions:

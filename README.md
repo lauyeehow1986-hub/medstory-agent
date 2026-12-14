@@ -18,7 +18,7 @@
 
 Patients and caregivers routinely encounter paywalled journal jargon, misleading health headlines, relative-risk exaggeration, and mixed lab unit standards (`mg/dL` vs. `mmol/L`), while clinicians have little time to re-author patient handouts in multiple languages. Letting a raw LLM summarize a paper from scratch risks silent arithmetic errors, dropped side-effect context, unreadable walls of text, and dangerous `STOP` ↔ `CONTINUE` translation flips.
 
-MedStory applies a strict **Fat-MCP + Thin-Skill** contract: **AI handles narrative clarity, never arithmetic or raw layout HTML**. Every ARR/RRR/NNT calculation, Hazard Ratio/Odds Ratio-to-absolute-risk conversion, Year 1/3/5 projection, 14-analyte lab conversion, MCID gauge, USP pictogram SVG, ISO QR code, readability gate, and blind back-translation polarity check executes deterministically inside typed `medstory-mcp` tools (`v0.6.1`).
+MedStory applies a strict **Fat-MCP + Thin-Skill** contract: **AI handles narrative clarity, never arithmetic or raw layout HTML**. Every ARR/RRR/NNT calculation, Hazard Ratio/Odds Ratio-to-absolute-risk conversion, Year 1/3/5 projection, 14-analyte lab conversion, MCID gauge, USP pictogram SVG, ISO QR code, readability gate, and blind back-translation polarity check executes deterministically inside typed `medstory-mcp` tools (`v0.7.0`).
 
 ---
 
@@ -36,7 +36,7 @@ Explore the **[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/
 
 ---
 
-## Key Capabilities (v0.6.1)
+## Key Capabilities (v0.7.0)
 
 - **Storyboard-First Dual-Output (`PanelBeat` + `scripts/render_storyboard_video.mjs`):** Unified learner-paced **Interactive Kinetic Storyboard Stage** (12–16 `PanelBeat`s bound to `ClinicalStoryIR` mechanism SVGs, cohort spotlights, 100-person icon arrays, harms/GRADE meters, and action panels; script-scaled captions `zh-Hans <= 9 CPS`, `en`/`ms`/`ar` `<= 20 CPS`; `<bdi>` RTL numeric isolation) paired with a collapsed secondary **"Watch, Download, or Share Video"** MP4 drawer compiled from the exact same DOM/SVG frames (`--profile=gentle|reduced`, `--aspect=16:9|9:16`, FFmpeg `loudnorm` CRF 26, lazy SW `RUNTIME_VIDEO_URLS` `206` Range caching).
 - **Zero-CDN Offline PWA & Multi-Locale QR Handouts:** Strict air-gapped Content Security Policy (`default-src 'self'`), lean `<300 KB` Service Worker core precache (`sw.js`), pure-Python ISO/IEC 18004 QR SVG encoder, CSP-safe `handout.js`, and per-locale `handout_{locale}.html`.

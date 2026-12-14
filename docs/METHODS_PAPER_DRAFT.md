@@ -1,7 +1,7 @@
 # MedStory: A Deterministic Fat-MCP + Thin-Skill Architecture for Accessible, Multilingual, and Clinician-Governed Patient Evidence Translation
 
 **Target Venues:** *JMIR Medical Informatics* / *JAMIA Open* (Methods & Implementation Draft)  
-**Repository:** `https://github.com/lauyeehow1986-hub/medstory-agent` · **PyPI:** `medstory-agent` (`0.6.1`) · **MCP Registry:** `io.github.lauyeehow1986-hub/medstory-mcp`
+**Repository:** `https://github.com/lauyeehow1986-hub/medstory-agent` · **PyPI:** `medstory-agent` (`0.7.0`) · **MCP Registry:** `io.github.lauyeehow1986-hub/medstory-mcp`
 
 ---
 

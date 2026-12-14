@@ -45,8 +45,8 @@ def test_release_metadata_versions_and_roadmap_consistent():
 
     assert "your-org" not in json.dumps(srv)
     assert "your-org" not in readme
-    assert srv["version"] == srv["packages"][0]["version"] == pkg["version"] == "0.6.1"
-    assert 'version = "0.6.1"' in pyproject
+    assert srv["version"] == srv["packages"][0]["version"] == pkg["version"] == "0.7.0"
+    assert 'version = "0.7.0"' in pyproject
 
     for rel in (
         "docs/ROADMAP.md",
