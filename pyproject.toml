@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "medstory-agent"
-version = "0.7.0"
+version = "0.7.1"
 description = "Fat-MCP + Thin-Skill medical publication data storytelling platform (Storyboard-First PanelBeat, 20 MCP tools, 6 Agent Skills, WCAG 2.2 AA, Zero-CDN Offline PWA, Clinic QR Handout)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -32,6 +32,13 @@ dev = [
     "playwright>=1.48.0",
     "ruff>=0.7.0",
 ]
+
+[project.urls]
+Homepage = "https://lauyeehow1986-hub.github.io/medstory-agent/"
+Repository = "https://github.com/lauyeehow1986-hub/medstory-agent"
+Documentation = "https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/docs/ROADMAP.md"
+Issues = "https://github.com/lauyeehow1986-hub/medstory-agent/issues"
+Changelog = "https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/CHANGELOG.md"
 
 [project.scripts]
 medstory = "mcp_server.cli:cli_main"

@@ -2,15 +2,15 @@
 
 # MedStory (`medstory-agent`)
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-0b4f8c.svg)](LICENSE)
-[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](pyproject.toml)
-[![MCP Surface](https://img.shields.io/badge/FastMCP-20%20Tools%20%C2%B7%203%20Resources%20%C2%B7%206%20Skills-0b4f8c.svg)](mcp_server/server.py)
-[![Clinical Safety Evals](https://img.shields.io/badge/Safety%20Evals-20%2F20%20Passing-157347.svg)](evals/run_eval_harness.py)
-[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2%20AA-0%20axe%20violations-157347.svg)](tests/playwright/a11y.spec.mjs)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-0b4f8c.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/pyproject.toml)
+[![MCP Surface](https://img.shields.io/badge/FastMCP-20%20Tools%20%C2%B7%203%20Resources%20%C2%B7%206%20Skills-0b4f8c.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/mcp_server/server.py)
+[![Clinical Safety Evals](https://img.shields.io/badge/Safety%20Evals-20%2F20%20Passing-157347.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/evals/run_eval_harness.py)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2%20AA-0%20axe%20violations-157347.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/tests/playwright/a11y.spec.mjs)
 
 **Turn any PubMed URL, DOI, local clinical PDF, or mainstream health-news article into a zero-CDN, multilingual, dyslexia-friendly patient data story, Interactive Kinetic Storyboard, narrated MP4 explainer, and A4 clinic QR handout.**
 
-**[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/medstory-agent/)** · **[Platform Roadmap →](docs/ROADMAP.md)** · **[Publishing Guide →](PUBLISHING.md)**
+**[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/medstory-agent/)** · **[Platform Roadmap →](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/docs/ROADMAP.md)** · **[Publishing Guide →](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/PUBLISHING.md)**
 
 ---
 
@@ -18,7 +18,7 @@
 
 Patients and caregivers routinely encounter paywalled journal jargon, misleading health headlines, relative-risk exaggeration, and mixed lab unit standards (`mg/dL` vs. `mmol/L`), while clinicians have little time to re-author patient handouts in multiple languages. Letting a raw LLM summarize a paper from scratch risks silent arithmetic errors, dropped side-effect context, unreadable walls of text, and dangerous `STOP` ↔ `CONTINUE` translation flips.
 
-MedStory applies a strict **Fat-MCP + Thin-Skill** contract: **AI handles narrative clarity, never arithmetic or raw layout HTML**. Every ARR/RRR/NNT calculation, Hazard Ratio/Odds Ratio-to-absolute-risk conversion, Year 1/3/5 projection, 14-analyte lab conversion, MCID gauge, USP pictogram SVG, ISO QR code, readability gate, and blind back-translation polarity check executes deterministically inside typed `medstory-mcp` tools (`v0.7.0`).
+MedStory applies a strict **Fat-MCP + Thin-Skill** contract: **AI handles narrative clarity, never arithmetic or raw layout HTML**. Every ARR/RRR/NNT calculation, Hazard Ratio/Odds Ratio-to-absolute-risk conversion, Year 1/3/5 projection, 14-analyte lab conversion, MCID gauge, USP pictogram SVG, ISO QR code, readability gate, and blind back-translation polarity check executes deterministically inside typed `medstory-mcp` tools (`v0.7.1`).
 
 ---
 
@@ -32,11 +32,11 @@ Explore the **[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/
 
 | Interactive Kinetic Storyboard (`PanelBeat`) | Printable A4 Clinic QR Handout |
 |---|---|
-| ![Interactive Kinetic Storyboard](docs/assets/preview-storyboard.png) | ![A4 Printable Clinic QR Handout](docs/assets/preview-handout.png) |
+| ![Interactive Kinetic Storyboard](https://raw.githubusercontent.com/lauyeehow1986-hub/medstory-agent/main/docs/assets/preview-storyboard.png) | ![A4 Printable Clinic QR Handout](https://raw.githubusercontent.com/lauyeehow1986-hub/medstory-agent/main/docs/assets/preview-handout.png) |
 
 ---
 
-## Key Capabilities (v0.7.0)
+## Key Capabilities (v0.7.1)
 
 - **Storyboard-First Dual-Output (`PanelBeat` + `scripts/render_storyboard_video.mjs`):** Unified learner-paced **Interactive Kinetic Storyboard Stage** (12–16 `PanelBeat`s bound to `ClinicalStoryIR` mechanism SVGs, cohort spotlights, 100-person icon arrays, harms/GRADE meters, and action panels; script-scaled captions `zh-Hans <= 9 CPS`, `en`/`ms`/`ar` `<= 20 CPS`; `<bdi>` RTL numeric isolation) paired with a collapsed secondary **"Watch, Download, or Share Video"** MP4 drawer compiled from the exact same DOM/SVG frames (`--profile=gentle|reduced`, `--aspect=16:9|9:16`, FFmpeg `loudnorm` CRF 26, lazy SW `RUNTIME_VIDEO_URLS` `206` Range caching).
 - **Zero-CDN Offline PWA & Multi-Locale QR Handouts:** Strict air-gapped Content Security Policy (`default-src 'self'`), lean `<300 KB` Service Worker core precache (`sw.js`), pure-Python ISO/IEC 18004 QR SVG encoder, CSP-safe `handout.js`, and per-locale `handout_{locale}.html`.
@@ -102,17 +102,17 @@ uv run medstory-review sign dist/stories/<slug> --reviewer "Dr. Name" --credenti
 uv run medstory-review verify dist/stories/<slug>
 ```
 
-Any post-approval edit to clinical numbers, acts, `PanelBeat`s, or actions invalidates `content_sha256`, failing `verify_wcag_and_fidelity_gate` and downgrading rendered web/handout badges back to `ai_draft`. See [Clinician Review SOP](docs/CLINICIAN_REVIEW_SOP.md).
+Any post-approval edit to clinical numbers, acts, `PanelBeat`s, or actions invalidates `content_sha256`, failing `verify_wcag_and_fidelity_gate` and downgrading rendered web/handout badges back to `ai_draft`. See [Clinician Review SOP](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/docs/CLINICIAN_REVIEW_SOP.md).
 
 ---
 
 ## Verification & Governance Docs
 
-- [Clinician Review & Sign-Off SOP](docs/CLINICIAN_REVIEW_SOP.md)
-- [Methods Manuscript Draft (JMIR / JAMIA Open)](docs/METHODS_PAPER_DRAFT.md)
-- [Platform Roadmap (Phases 1–4)](docs/ROADMAP.md)
-- [Publishing & Official MCP Registry Guide](PUBLISHING.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Apache-2.0 License](LICENSE)
+- [Clinician Review & Sign-Off SOP](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/docs/CLINICIAN_REVIEW_SOP.md)
+- [Methods Manuscript Draft (JMIR / JAMIA Open)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/docs/METHODS_PAPER_DRAFT.md)
+- [Platform Roadmap (Phases 1–4)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/docs/ROADMAP.md)
+- [Publishing & Official MCP Registry Guide](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/PUBLISHING.md)
+- [Changelog](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/CONTRIBUTING.md) · [Security Policy](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/SECURITY.md) · [Apache-2.0 License](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/LICENSE)
 
 > **Medical Disclaimer:** MedStory translates published research into accessible plain-language summaries for education and shared clinical discussion. Generated stories are **AI drafts** unless explicitly reviewed by a qualified clinician and do not constitute personal medical advice.

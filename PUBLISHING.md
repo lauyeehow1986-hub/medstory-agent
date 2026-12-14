@@ -20,7 +20,7 @@
 2. On PyPI (`https://pypi.org/manage/account/publishing/`), add a Pending Trusted Publisher pointing to your GitHub repo (`medstory-agent`), workflow `release.yml`, and environment `pypi`.
 3. Tag and push:
    ```bash
-   git tag -a v0.7.0 -m "MedStory v0.7.0" && git push origin v0.7.0
+   git tag -a v0.7.1 -m "MedStory v0.7.1" && git push origin v0.7.1
    ```
    GitHub Actions runs `uv build`, checks that templates (`handout.js`, `.j2`, `.css`, `.js`) and all 6 `bundled_skills` are packed inside the wheel, and publishes via `pypa/gh-action-pypi-publish@release/v1`.
 4. Anyone can then launch MedStory globally with zero clone:

@@ -2,6 +2,10 @@
 
 All notable changes to `medstory-agent` are documented in this file.
 
+## [0.7.1] — PyPI README Rendering & Project URLs
+- Replaced relative image and documentation URLs in `README.md` with absolute GitHub URLs (`raw.githubusercontent.com` / `github.com/.../blob/main/...`) so screenshots and links render cleanly on PyPI.
+- Added `[project.urls]` (`Homepage`, `Repository`, `Documentation`, `Issues`, `Changelog`) in `pyproject.toml`.
+
 ## [0.7.0] — Platform Roadmap Phases 2–4 (Evidence Library, Governance, CLI & 20-Case Evals)
 - **4-Archetype Evidence Library & Filterable Portal (`docs/index.html`):** Published *DAPA-TAVI* (5 locales incl. Tamil `ta`), *PREVIEW HbA1c MCID*, *Tirzepatide News Reality Check*, alongside *Prostate Ferroptosis* MP4s, CSP-safe `docs/library.js`, and `.github/ISSUE_TEMPLATE/request-guide.yml`.
 - **3-Tier Clinical Governance & Tamper-Evident Sign-Off (`medstory-review`):** Upgraded `ReviewStatusType`, added canonical `content_sha256`-bound `ClinicianSignOff` verification across `compiler.py`, `verify_gate.py`, UI/handout templates, and `docs/CLINICIAN_REVIEW_SOP.md`.
