@@ -1,0 +1,215 @@
+{
+  "composition_id": "MedStoryLandscape",
+  "width": 1920,
+  "height": 1080,
+  "aspect_ratio": "16:9",
+  "motion_profile": "gentle",
+  "fps": 30,
+  "duration_in_frames": 1199,
+  "locale": "en",
+  "direction": "ltr",
+  "title": "Simple Blood Tests for Blood Sugar",
+  "grade_certainty": "moderate",
+  "review_status": "ai_draft",
+  "icon_array_100": {
+    "denominator": 100,
+    "control_events_per_denom": 83,
+    "treatment_events_per_denom": 75,
+    "events_prevented_per_denom": 8,
+    "no_event_either_way": 17,
+    "adverse_events_per_denom": 0,
+    "natural_frequency_control": "83 out of 100 people",
+    "natural_frequency_treatment": "75 out of 100 people",
+    "plain_delta_sentence": "Over 1 year, acting prevents 8 ongoing prediabetes (not in remission) out of every 100 people (75 in 100 instead of 83 in 100)."
+  },
+  "disclaimer": "This story explains one medical study in plain language. It is not personal medical advice. Always talk with your doctor or pharmacist before starting, stopping, or changing any medicine.",
+  "source_url": "https://doi.org/10.1186/s12933-026-03186-0",
+  "audio_file": null,
+  "vtt_file": "audio/en_easy_read.vtt",
+  "scenes": [
+    {
+      "scene_index": 0,
+      "act_key": "what_happens_in_body",
+      "heading": "1. One Simple Blood Test Works",
+      "caption": "One simple blood test matches long clinic tests.",
+      "start_frame": 0,
+      "duration_frames": 390,
+      "visual_type": "mechanism_diagram",
+      "highlight_stat": "37 mmol/mol (5.5%)"
+    },
+    {
+      "scene_index": 1,
+      "act_key": "people_like_me",
+      "heading": "2. People in This Study",
+      "caption": "Women made up 65 in 100 of the group.",
+      "start_frame": 390,
+      "duration_frames": 188,
+      "visual_type": "cohort_card",
+      "highlight_stat": "37 mmol/mol (5.5%)"
+    },
+    {
+      "scene_index": 2,
+      "act_key": "act_vs_wait_100_people",
+      "heading": "3. Results in 100 People at 1 Year",
+      "caption": "About 83 in 100 men still had high sugar.",
+      "start_frame": 578,
+      "duration_frames": 214,
+      "visual_type": "icon_array_100",
+      "highlight_stat": "75 vs 83 in 100"
+    },
+    {
+      "scene_index": 3,
+      "act_key": "harms_and_certainty",
+      "heading": "4. Understanding Your Blood Sugar Numbers",
+      "caption": "Small HbA1c shifts under 0.5% look tiny.",
+      "start_frame": 792,
+      "duration_frames": 227,
+      "visual_type": "harms_grade_meter",
+      "highlight_stat": "37 mmol/mol (5.5%)"
+    },
+    {
+      "scene_index": 4,
+      "act_key": "today_actions_and_doctor_questions",
+      "heading": "5. Steps for Your Next Visit",
+      "caption": "Ask your doctor for your fasting sugar.",
+      "start_frame": 1019,
+      "duration_frames": 180,
+      "visual_type": "action_checklist",
+      "highlight_stat": "37 mmol/mol (5.5%)"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "m-b1",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Prediabetes risk",
+      "spoken_line": "Fasting sugar sits slightly high (5.6 to 6.9 mmol/L).",
+      "highlight_index": 0,
+      "usp_pictogram_id": "check_blood_sugar",
+      "duration_seconds": 3.31,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b2",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Weight loss plan",
+      "spoken_line": "Adults first lost 8% weight, then kept healthy habits.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.38,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b3",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Simple blood test",
+      "spoken_line": "Single fasting glucose and HbA1c matched 2-hour tests.",
+      "highlight_index": 2,
+      "usp_pictogram_id": "check_blood_sugar",
+      "duration_seconds": 3.38,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b4",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Remission tracked",
+      "spoken_line": "About 22 in 100 reached normal sugar at 1 year.",
+      "highlight_index": 3,
+      "usp_pictogram_id": "check_blood_sugar",
+      "duration_seconds": 2.94,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "c-b1",
+      "visual_kind": "cohort_spotlight",
+      "spatial_label": "1,187 adults",
+      "spoken_line": "This trial followed 1187 adults across 8 countries.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.19,
+      "act_index": 1,
+      "act_key": "people_like_me"
+    },
+    {
+      "beat_id": "c-b2",
+      "visual_kind": "cohort_spotlight",
+      "spatial_label": "Lost 8% weight",
+      "spoken_line": "All adults lost at least 8% weight before year 1.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.06,
+      "act_index": 1,
+      "act_key": "people_like_me"
+    },
+    {
+      "beat_id": "i-b1",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "Men at 1 year: 83/100",
+      "spoken_line": "About 83 in 100 men still had prediabetes at 1 year.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "check_blood_sugar",
+      "duration_seconds": 3.25,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "i-b2",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "Women at 1 year: 75/100",
+      "spoken_line": "About 75 in 100 women still had prediabetes (8 fewer per 100).",
+      "highlight_index": 1,
+      "usp_pictogram_id": "check_blood_sugar",
+      "duration_seconds": 3.88,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "h-b1",
+      "visual_kind": "harms_grade_meter",
+      "spatial_label": "MCID threshold 0.5%",
+      "spoken_line": "Small HbA1c gaps under 0.5% do not pass the MCID bar alone.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "check_blood_sugar",
+      "duration_seconds": 3.69,
+      "act_index": 3,
+      "act_key": "harms_and_certainty"
+    },
+    {
+      "beat_id": "h-b2",
+      "visual_kind": "harms_grade_meter",
+      "spatial_label": "Moderate certainty",
+      "spoken_line": "Lifestyle maintenance helped sustain remission across 3 years.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.88,
+      "act_index": 3,
+      "act_key": "harms_and_certainty"
+    },
+    {
+      "beat_id": "a-b1",
+      "visual_kind": "action_panel",
+      "spatial_label": "Keep healthy habits",
+      "spoken_line": "Keep up your healthy eating and walking plan.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 2.81,
+      "act_index": 4,
+      "act_key": "today_actions_and_doctor_questions"
+    },
+    {
+      "beat_id": "a-b2",
+      "visual_kind": "action_panel",
+      "spatial_label": "Ask HbA1c targets",
+      "spoken_line": "Ask your doctor for your HbA1c in mmol/mol and %.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "talk_to_doctor",
+      "duration_seconds": 3.06,
+      "act_index": 4,
+      "act_key": "today_actions_and_doctor_questions"
+    }
+  ]
+}

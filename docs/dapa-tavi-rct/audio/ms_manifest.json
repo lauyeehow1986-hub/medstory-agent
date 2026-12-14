@@ -1,0 +1,225 @@
+{
+  "locale": "ms",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/ms_plain.vtt",
+      "audio_file": null,
+      "cue_count": 16,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 4.0,
+          "text": "Dapagliflozin Selepas Pembaikan Injap Jantung pada Penghidap Diabetes (DAPA-TAVI)"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 4.3,
+          "end": 7.856,
+          "text": "1. Bagaimana Pil Ini Membantu Selepas Pembaikan Injap"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 8.156,
+          "end": 13.489,
+          "text": "Selepas pembaikan injap (TAVR), jantung yang kaku masih boleh menakung cecair berlebihan."
+        },
+        {
+          "cue_id": "plain-act0-p1",
+          "start": 13.789,
+          "end": 19.567,
+          "text": "Dapagliflozin membantu buah pinggang membuang lebihan gula dan garam untuk melegakan tekanan jantung."
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 19.867,
+          "end": 22.534,
+          "text": "2. Siapa Yang Menyertai Kajian Ini?"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 22.834,
+          "end": 31.723,
+          "text": "Doktor menjejaki 1222 warga emas di 39 hospital di Sepanyol dengan purata umur sekitar 82 tahun, termasuk 537 penghidap diabetes."
+        },
+        {
+          "cue_id": "plain-act1-p1",
+          "start": 32.023,
+          "end": 37.356,
+          "text": "Hampir separuh peserta adalah wanita, namun pesakit Asia tidak diwakili secara langsung."
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 37.656,
+          "end": 41.656,
+          "text": "3. Perbandingan 100 Orang Dengan Diabetes Selama 12 Bulan"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 41.956,
+          "end": 49.512,
+          "text": "Tanpa pil ini, 23 daripada 100 orang mengalami kegagalan jantung lebih teruk atau kematian dalam 12 bulan."
+        },
+        {
+          "cue_id": "plain-act2-p1",
+          "start": 49.812,
+          "end": 58.256,
+          "text": "Dengan dapagliflozin, angka ini turun kepada 14 daripada 100, mencegah 9 kejadian bagi setiap 100 orang (NNT = 11.3)."
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 58.556,
+          "end": 61.223,
+          "text": "4. Kesan Sampingan & Kepastian Bukti"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 61.523,
+          "end": 70.412,
+          "text": "Jangkitan kulat alat sulit sedikit lebih kerap (3 berbanding 1 dalam 100), dan pening boleh berlaku jika tekanan darah turun."
+        },
+        {
+          "cue_id": "plain-act3-p1",
+          "start": 70.712,
+          "end": 75.601,
+          "text": "Analisis subkumpulan pratertentu daripada ujian rawak ini dinilai sebagai bukti sederhana."
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 75.901,
+          "end": 78.568,
+          "text": "5. Soalan untuk Pasukan Jantung Anda"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 78.868,
+          "end": 83.757,
+          "text": "Teruskan mengambil ubat jantung yang ditetapkan sehingga doktor menyemak pelan anda."
+        },
+        {
+          "cue_id": "plain-act4-p1",
+          "start": 84.057,
+          "end": 89.835,
+          "text": "Pergi ke jabatan kecemasan dengan segera jika anda pengsan atau berasa sangat pening."
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/ms_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 18,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 3.556,
+          "text": "Pil Jantung Selepas Pembaikan Injap untuk Penghidap Diabetes"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 3.856,
+          "end": 6.078,
+          "text": "1. Cara Pil Membantu Jantung"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 6.378,
+          "end": 9.934,
+          "text": "Pil harian ini membuang garam dan gula berlebihan."
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 10.234,
+          "end": 12.901,
+          "text": "Kurang cecair meringankan beban jantung anda."
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 13.201,
+          "end": 14.979,
+          "text": "2. Peserta Kajian Ini"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 15.279,
+          "end": 18.39,
+          "text": "Penyelidik menjejaki 1222 orang dewasa di Sepanyol."
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 18.69,
+          "end": 21.357,
+          "text": "Kumpulan diabetes merangkumi 537 orang dewasa."
+        },
+        {
+          "cue_id": "easy_read-act1-p2",
+          "start": 21.657,
+          "end": 23.879,
+          "text": "Hampir separuh peserta adalah wanita."
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 24.179,
+          "end": 27.29,
+          "text": "3. Keputusan dalam 100 Orang (12 Bulan)"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 27.59,
+          "end": 30.701,
+          "text": "Tanpa pil, 23 daripada 100 mengalami komplikasi."
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 31.001,
+          "end": 34.112,
+          "text": "Dengan pil, 14 daripada 100 mengalami komplikasi."
+        },
+        {
+          "cue_id": "easy_read-act2-p2",
+          "start": 34.412,
+          "end": 37.968,
+          "text": "Ini mencegah 9 kes bagi setiap 100 orang."
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 38.268,
+          "end": 40.49,
+          "text": "4. Kesan Sampingan dan Kepastian"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 40.79,
+          "end": 43.457,
+          "text": "Perhatikan tanda jangkitan kulat atau pening."
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 43.757,
+          "end": 47.313,
+          "text": "Kesan sampingan serius kekal rendah dalam kedua-dua kumpulan."
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 47.613,
+          "end": 49.835,
+          "text": "5. Langkah Seterusnya Bersama Doktor"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 50.135,
+          "end": 52.802,
+          "text": "Tanya doktor sebelum memulakan pil baharu."
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 53.102,
+          "end": 56.213,
+          "text": "Beritahu klinik awal jika anda berasa pening."
+        }
+      ]
+    }
+  }
+}

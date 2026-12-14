@@ -1,0 +1,43 @@
+name: Request a Patient Evidence Guide
+description: Propose a peer-reviewed PubMed study, clinical trial, or health-news headline to compile into an accessible multilingual MedStory guide.
+title: "[Guide Request]: "
+labels: ["guide-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting a study! MedStory generates plain-language, WCAG 2.2 AA accessible educational summaries using deterministic clinical risk math.
+  - type: input
+    id: source_url
+    attributes:
+      label: Primary Study or Health News Source
+      description: Paste a PubMed URL, PMID, PMCID, DOI, or health news link citing a paper.
+      placeholder: https://pubmed.ncbi.nlm.nih.gov/31535829/
+    validations:
+      required: true
+  - type: checkboxes
+    id: languages
+    attributes:
+      label: Target Languages
+      description: Select all requested patient languages.
+      options:
+        - label: English (en)
+          required: true
+        - label: Simplified Chinese / 简体中文 (zh-Hans)
+        - label: Bahasa Melayu (ms)
+        - label: Tamil / தமிழ் (ta)
+        - label: Spanish / Español (es)
+        - label: Arabic / العربية (ar RTL)
+  - type: textarea
+    id: context
+    attributes:
+      label: Clinical Audience or Question Focus (Optional)
+      description: E.g., heart failure clinic patients, HbA1c targets, or clarifying a recent news headline.
+      placeholder: Focus on absolute risk per 100 patients and common side effects.
+  - type: checkboxes
+    id: disclaimer
+    attributes:
+      label: Educational Purpose Acknowledgment
+      options:
+        - label: I understand MedStory summaries are educational aids only (not personal medical advice or clinical diagnosis).
+          required: true

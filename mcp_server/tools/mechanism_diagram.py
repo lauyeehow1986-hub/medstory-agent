@@ -18,7 +18,7 @@ _LEADING_NUM_RE = re.compile(r"^\s*\d+[.、]\s*")
 
 def _char_units(ch: str) -> int:
     code = ord(ch)
-    if code >= 0x2E80 and not (0xFB50 <= code <= 0xFEFF):
+    if (code >= 0x2E80 and not (0xFB50 <= code <= 0xFEFF)) or (0x0900 <= code <= 0x0DFF):
         return 2
     return 1
 
@@ -118,9 +118,9 @@ def build_mechanism_diagram(
     mermaid_code = "\n".join(m_lines)
 
     # 2. Deterministic Responsive Inline SVG (supports LTR & Arabic/Hebrew RTL cleanly)
-    box_w = 220
-    box_h = 132
-    gap = 44
+    box_w = 248
+    box_h = 136
+    gap = 40
     pad_x = 18
     pad_y = 24
     total_w = pad_x * 2 + len(nodes) * box_w + (len(nodes) - 1) * gap
@@ -163,9 +163,9 @@ def build_mechanism_diagram(
             f'<text x="{text_x}" y="{y + 19}" text-anchor="start" fill="var(--ms-accent-fg)" font-size="13" font-weight="700">'
             f'{idx + 1}. {html.escape(badge)}</text>'
             f'<text x="{text_x}" y="{y + 50}" text-anchor="start" fill="var(--ms-fg)" font-size="15" font-weight="700">'
-            f'{html.escape(_truncate_units(n.title, 22))}</text>'
+            f'{html.escape(_truncate_units(n.title, 20))}</text>'
         )
-        detail_lines = _wrap_lines(n.detail, max_units=24, max_lines=3)
+        detail_lines = _wrap_lines(n.detail, max_units=22, max_lines=3)
         for l_idx, line in enumerate(detail_lines):
             parts.append(
                 f'<text x="{text_x}" y="{y + 72 + l_idx * 18}" text-anchor="start" fill="var(--ms-muted)" font-size="13">'

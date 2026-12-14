@@ -1,0 +1,195 @@
+{
+  "locale": "ms",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/ms_plain.vtt",
+      "audio_file": null,
+      "cue_count": 12,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 4.444,
+          "text": "Semakan Realiti: Tajuk Berita Mounjaro (Tirzepatide) vs Kajian Sebenar BMJ"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 4.744,
+          "end": 8.3,
+          "text": "1. Jurang Antara Tajuk Berita dan Fakta Kajian"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 8.6,
+          "end": 16.6,
+          "text": "Tajuk berita menonjolkan penurunan relatif 60%, tetapi kajian ini hanya menyemak rekod insurans lepas dan bukan ujian rawak."
+        },
+        {
+          "cue_id": "plain-act0-p1",
+          "start": 16.9,
+          "end": 22.678,
+          "text": "Penurunan mutlak sebenar kematian akibat jangkitan hanyalah kira-kira 0.5% (1 dalam 200 orang)."
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 22.978,
+          "end": 26.534,
+          "text": "2. Siapa Yang Ada dalam Kajian Rekod Ini?"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 26.834,
+          "end": 35.723,
+          "text": "Pangkalan data merangkumi 52971 orang dewasa AS berumur 40 tahun ke atas yang menghidap diabetes jenis 2 dan penyakit arteri."
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 36.023,
+          "end": 39.134,
+          "text": "3. Keputusan Sebenar dalam 100 Orang Setahun"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 39.434,
+          "end": 49.656,
+          "text": "Dengan sitagliptin, 4 dalam 100 mengalami komplikasi jantung utama berbanding 3 dalam 100 dengan tirzepatide (menyelamatkan 1 dalam 100 setahun; NNT kira-kira 70)."
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 49.956,
+          "end": 52.623,
+          "text": "4. Had Abstrak Sahaja & Kepastian"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 52.923,
+          "end": 61.812,
+          "text": "Artikel penuh tidak dapat dibaca secara terbuka di sebalik paywall penerbit, dan rekod lepas tidak dapat membuktikan sebab dan akibat."
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 62.112,
+          "end": 64.334,
+          "text": "5. Bincang Dengan Doktor Anda"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 64.634,
+          "end": 71.301,
+          "text": "Teruskan ubat diabetes sedia ada sehingga doktor menyemak bukti ujian rawak yang sesuai untuk anda."
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/ms_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 17,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 3.111,
+          "text": "Fakta Tajuk Berita Tirzepatide Berbanding Kajian Rekod"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 3.411,
+          "end": 6.078,
+          "text": "1. Tajuk Berita vs Fakta Kajian"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 6.378,
+          "end": 9.045,
+          "text": "Kajian ini menyemak rekod kesihatan lalu."
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 9.345,
+          "end": 12.012,
+          "text": "Doktor tidak membahagikan pil secara rawak."
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 12.312,
+          "end": 14.534,
+          "text": "2. Peserta dalam Kajian Ini"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 14.834,
+          "end": 17.945,
+          "text": "Semua peserta berumur 40 tahun ke atas."
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 18.245,
+          "end": 20.912,
+          "text": "Semua menghidap diabetes dan sakit arteri."
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 21.212,
+          "end": 24.323,
+          "text": "3. Dalam 100 Orang Selama 1 Tahun"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 24.623,
+          "end": 28.179,
+          "text": "Dengan sitagliptin, 4 dalam 100 alami masalah jantung."
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 28.479,
+          "end": 31.59,
+          "text": "Dengan tirzepatide, 3 dalam 100 alami masalah."
+        },
+        {
+          "cue_id": "easy_read-act2-p2",
+          "start": 31.89,
+          "end": 35.446,
+          "text": "Menyelamatkan 1 dalam 100 orang dalam 1 tahun."
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 35.746,
+          "end": 37.524,
+          "text": "4. Had Kajian Ini"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 37.824,
+          "end": 40.491,
+          "text": "Kertas penuh berada di sebalik paywall."
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 40.791,
+          "end": 43.902,
+          "text": "Rekod lalu tidak membuktikan sebab dan akibat."
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 44.202,
+          "end": 45.98,
+          "text": "5. Tanya Doktor Anda"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 46.28,
+          "end": 48.947,
+          "text": "Tanya doktor sebelum menukar pil diabetes."
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 49.247,
+          "end": 52.358,
+          "text": "Tanya bukti jantung yang sesuai untuk anda."
+        }
+      ]
+    }
+  }
+}

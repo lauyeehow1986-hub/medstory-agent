@@ -1,0 +1,215 @@
+{
+  "composition_id": "MedStoryLandscape",
+  "width": 1920,
+  "height": 1080,
+  "aspect_ratio": "16:9",
+  "motion_profile": "gentle",
+  "fps": 30,
+  "duration_in_frames": 1351,
+  "locale": "en",
+  "direction": "ltr",
+  "title": "Daily Pill After Heart Valve Repair",
+  "grade_certainty": "moderate",
+  "review_status": "ai_draft",
+  "icon_array_100": {
+    "denominator": 100,
+    "control_events_per_denom": 23,
+    "treatment_events_per_denom": 14,
+    "events_prevented_per_denom": 9,
+    "no_event_either_way": 77,
+    "adverse_events_per_denom": 2,
+    "natural_frequency_control": "23 out of 100 people",
+    "natural_frequency_treatment": "14 out of 100 people",
+    "plain_delta_sentence": "Over 12 months, acting prevents 9 death or worsening heart failure out of every 100 people (14 in 100 instead of 23 in 100)."
+  },
+  "disclaimer": "This story explains one medical study in plain language. It is not personal medical advice. Always talk with your doctor or pharmacist before starting, stopping, or changing any medicine.",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43004293/",
+  "audio_file": null,
+  "vtt_file": "audio/en_easy_read.vtt",
+  "scenes": [
+    {
+      "scene_index": 0,
+      "act_key": "what_happens_in_body",
+      "heading": "1. How the Pill Helps After Valve Repair",
+      "caption": "This daily pill clears extra salt and sugar.",
+      "start_frame": 0,
+      "duration_frames": 416,
+      "visual_type": "mechanism_diagram",
+      "highlight_stat": "117 g/L (11.7 g/dL)"
+    },
+    {
+      "scene_index": 1,
+      "act_key": "people_like_me",
+      "heading": "2. Who Took Part in This Study",
+      "caption": "Researchers tracked 1222 older adults in Spain.",
+      "start_frame": 416,
+      "duration_frames": 225,
+      "visual_type": "cohort_card",
+      "highlight_stat": "117 g/L (11.7 g/dL)"
+    },
+    {
+      "scene_index": 2,
+      "act_key": "act_vs_wait_100_people",
+      "heading": "3. Out of 100 People With Diabetes Over 12 Months",
+      "caption": "Without the pill, 23 in 100 had a heart setback.",
+      "start_frame": 641,
+      "duration_frames": 315,
+      "visual_type": "icon_array_100",
+      "highlight_stat": "14 vs 23 in 100"
+    },
+    {
+      "scene_index": 3,
+      "act_key": "harms_and_certainty",
+      "heading": "4. Side Effects and Certainty",
+      "caption": "Watch for yeast signs or feeling dizzy.",
+      "start_frame": 956,
+      "duration_frames": 180,
+      "visual_type": "harms_grade_meter",
+      "highlight_stat": "117 g/L (11.7 g/dL)"
+    },
+    {
+      "scene_index": 4,
+      "act_key": "today_actions_and_doctor_questions",
+      "heading": "5. Questions for Your Heart Team",
+      "caption": "Ask your doctor before starting any new pill.",
+      "start_frame": 1136,
+      "duration_frames": 215,
+      "visual_type": "action_checklist",
+      "highlight_stat": "117 g/L (11.7 g/dL)"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "m-b1",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Fluid builds up",
+      "spoken_line": "After valve repair, stiff hearts can hold extra fluid.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.38,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b2",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Daily SGLT2 pill",
+      "spoken_line": "Dapagliflozin clears extra salt and sugar through urine.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.5,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b3",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Lower heart strain",
+      "spoken_line": "Less extra fluid eases pressure inside heart chambers.",
+      "highlight_index": 2,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.38,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b4",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Fewer urgent visits",
+      "spoken_line": "Fewer adults with diabetes returned for urgent heart care.",
+      "highlight_index": 3,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.62,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "c-b1",
+      "visual_kind": "cohort_spotlight",
+      "spatial_label": "1,222 older adults",
+      "spoken_line": "Doctors tracked 1222 older adults in Spain, average age 82.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.69,
+      "act_index": 1,
+      "act_key": "people_like_me"
+    },
+    {
+      "beat_id": "c-b2",
+      "visual_kind": "cohort_spotlight",
+      "spatial_label": "537 with diabetes",
+      "spoken_line": "This subgroup focused on 537 adults with diabetes after TAVR.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "check_blood_sugar",
+      "duration_seconds": 3.81,
+      "act_index": 1,
+      "act_key": "people_like_me"
+    },
+    {
+      "beat_id": "i-b1",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "Without pill: 23/100",
+      "spoken_line": "Without the pill, 23 in 100 had death or heart failure.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.44,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "i-b2",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "With pill: 14/100",
+      "spoken_line": "With dapagliflozin, 14 in 100 had a heart setback.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.12,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "i-b3",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "9 in 100 prevented",
+      "spoken_line": "Over 12 months, this prevented 9 heart setbacks per 100 people.",
+      "highlight_index": 2,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.94,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "h-b1",
+      "visual_kind": "harms_grade_meter",
+      "spatial_label": "Watch mild yeast signs",
+      "spoken_line": "Genital yeast signs were slightly higher (3 vs 1 in 100).",
+      "highlight_index": 0,
+      "usp_pictogram_id": "watch_dehydration",
+      "duration_seconds": 3.56,
+      "act_index": 3,
+      "act_key": "harms_and_certainty"
+    },
+    {
+      "beat_id": "a-b1",
+      "visual_kind": "action_panel",
+      "spatial_label": "Keep heart pills",
+      "spoken_line": "Keep taking prescribed heart pills until your doctor checks them.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 4.06,
+      "act_index": 4,
+      "act_key": "today_actions_and_doctor_questions"
+    },
+    {
+      "beat_id": "a-b2",
+      "visual_kind": "action_panel",
+      "spatial_label": "Ask your heart team",
+      "spoken_line": "Tell your clinic early if you faint or feel dizzy.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "talk_to_doctor",
+      "duration_seconds": 3.12,
+      "act_index": 4,
+      "act_key": "today_actions_and_doctor_questions"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
   "composition_id": "MedStoryVertical",
   "width": 1080,
   "height": 1920,
+  "aspect_ratio": "9:16",
+  "motion_profile": "gentle",
   "fps": 30,
   "duration_in_frames": 1516,
   "locale": "en",

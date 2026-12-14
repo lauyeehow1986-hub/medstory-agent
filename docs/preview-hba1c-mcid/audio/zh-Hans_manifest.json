@@ -1,0 +1,207 @@
+{
+  "locale": "zh-Hans",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/zh-Hans_plain.vtt",
+      "audio_file": null,
+      "cue_count": 14,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 1.2,
+          "text": "简单空腹血糖与糖化血红蛋白能否替代耗时糖耐量测试？（PREVIEW PDF）"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 1.5,
+          "end": 2.7,
+          "text": "1. 为什么单次抽血就够用"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 3.0,
+          "end": 4.333,
+          "text": "传统口服糖耐量测试需要喝高糖水并多次抽血，耗时约 2 小时。"
+        },
+        {
+          "cue_id": "plain-act0-p1",
+          "start": 4.633,
+          "end": 5.833,
+          "text": "研究显示，一次空腹血糖与糖化血红蛋白（HbA1c）同样能准确判断糖尿病前期是否缓解。"
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 6.133,
+          "end": 7.333,
+          "text": "2. 本研究包含的人群"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 7.633,
+          "end": 10.744,
+          "text": "研究跨 8 个国家共纳入 1187 名肥胖或超重且伴有糖尿病前期的成人（约 65% 为女性）。"
+        },
+        {
+          "cue_id": "plain-act1-p1",
+          "start": 11.044,
+          "end": 12.822,
+          "text": "所有人在进入 3 年维持期前均先减重至少 8%。"
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 13.122,
+          "end": 15.789,
+          "text": "3. 第 1 年每 100 人的持续高血糖比例"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 16.089,
+          "end": 22.756,
+          "text": "第 1 年时，男性约每 100 人有 83 人仍处糖尿病前期，女性约每 100 人有 75 人（每 100 人少 8 例）。"
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 23.056,
+          "end": 24.834,
+          "text": "4. 用 MCID 临床门槛理解血糖数字"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 25.134,
+          "end": 27.356,
+          "text": "临床有意义最小差值（MCID）常设为 HbA1c 变化 0.5%（5 mmol/mol）；小于该门槛的微小数字变化本身并不代表重大差距。"
+        },
+        {
+          "cue_id": "plain-act3-p1",
+          "start": 27.656,
+          "end": 28.989,
+          "text": "但长期健康饮食与运动仍能切实降低 2 型糖尿病风险。"
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 29.289,
+          "end": 30.489,
+          "text": "5. 下次复诊的行动建议"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 30.789,
+          "end": 33.011,
+          "text": "坚持目前的健康饮食与规律步行计划，复诊时向医生确认您的 HbA1c 目标（% 与 mmol/mol）。"
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/zh-Hans_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 17,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 1.2,
+          "text": "一次简单抽血就能追踪糖尿病前期恢复"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 1.5,
+          "end": 2.7,
+          "text": "1. 一次简单抽血即可追踪"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 3.0,
+          "end": 4.2,
+          "text": "一次简单抽血能匹配长时测试。"
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 4.5,
+          "end": 5.7,
+          "text": "您可以减少额外的扎针次数。"
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 6.0,
+          "end": 7.2,
+          "text": "2. 参与本研究的人群"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 7.5,
+          "end": 8.7,
+          "text": "女性占研究人群的 65%。"
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 9.0,
+          "end": 10.2,
+          "text": "所有人先减重了 8%。"
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 10.5,
+          "end": 13.167,
+          "text": "3. 第 1 年每 100 人的结果"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 13.467,
+          "end": 15.689,
+          "text": "第 1 年约 83% 男性仍偏高。"
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 15.989,
+          "end": 18.211,
+          "text": "第 1 年约 75% 女性仍偏高。"
+        },
+        {
+          "cue_id": "easy_read-act2-p2",
+          "start": 18.511,
+          "end": 20.733,
+          "text": "两者相差每 100 人 8 例。"
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 21.033,
+          "end": 22.233,
+          "text": "4. 看懂血糖改善幅度"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 22.533,
+          "end": 24.755,
+          "text": "低于 0.5% 的 HbA1c 变化很小。"
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 25.055,
+          "end": 26.255,
+          "text": "坚持健康生活仍可降低风险。"
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 26.555,
+          "end": 27.755,
+          "text": "5. 下次看诊的行动步骤"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 28.055,
+          "end": 29.255,
+          "text": "复诊请医生查看空腹血糖。"
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 29.555,
+          "end": 30.755,
+          "text": "坚持每日步行与饮食计划。"
+        }
+      ]
+    }
+  }
+}

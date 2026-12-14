@@ -1,0 +1,189 @@
+{
+  "locale": "en",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/en_plain.vtt",
+      "audio_file": null,
+      "cue_count": 11,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 4.444,
+          "text": "Mounjaro News Check: What Does a 60% Lower Risk Mean?"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 4.744,
+          "end": 7.411,
+          "text": "1. Headline Claim vs. Study Design"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 7.711,
+          "end": 19.711,
+          "text": "News headlines call this a big 60% drop. In truth, a team checked 52971 past health records over 1 year and did not assign pills by chance."
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 20.011,
+          "end": 22.678,
+          "text": "2. Who Was in This Study"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 22.978,
+          "end": 31.867,
+          "text": "The study checked adults aged 40 and up in the US who had type 2 diabetes and heart artery disease."
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 32.167,
+          "end": 35.723,
+          "text": "3. Out of 100 People Over 1 Year"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 36.023,
+          "end": 48.912,
+          "text": "Over 1 year, 3 in 100 adults on tirzepatide had a heart attack, stroke, or death, vs 4 in 100 on sitagliptin. That is 1 fewer event per 100."
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 49.212,
+          "end": 53.656,
+          "text": "4. Why Certainty Is Low and Full Text Is Locked"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 53.956,
+          "end": 63.289,
+          "text": "Only the short abstract is free to read. Full side-effect facts sit behind a paywall. Past record studies give low certainty."
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 63.589,
+          "end": 66.256,
+          "text": "5. Next Steps With Your Doctor"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 66.556,
+          "end": 74.556,
+          "text": "Do not change diabetes pills based on one news story. Bring these real counts to your next visit."
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/en_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 17,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 2.222,
+          "text": "News Check: Mounjaro Study Numbers"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 2.522,
+          "end": 5.189,
+          "text": "1. News Headline vs. Study Facts"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 5.489,
+          "end": 8.156,
+          "text": "This study checked past health records."
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 8.456,
+          "end": 11.567,
+          "text": "Doctors did not assign pills by chance."
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 11.867,
+          "end": 14.534,
+          "text": "2. Who Was in This Study"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 14.834,
+          "end": 17.945,
+          "text": "All adults were age 40 or older."
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 18.245,
+          "end": 20.912,
+          "text": "Everyone had diabetes and heart disease."
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 21.212,
+          "end": 24.768,
+          "text": "3. Out of 100 People in 1 Year"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 25.068,
+          "end": 29.068,
+          "text": "With sitagliptin, 4 in 100 had a heart setback."
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 29.368,
+          "end": 33.368,
+          "text": "With tirzepatide, 3 in 100 had a heart setback."
+        },
+        {
+          "cue_id": "easy_read-act2-p2",
+          "start": 33.668,
+          "end": 37.668,
+          "text": "That saves 1 person in 100 over 1 year."
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 37.968,
+          "end": 40.19,
+          "text": "4. Limits of This Study"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 40.49,
+          "end": 43.601,
+          "text": "The full paper sits behind a paywall."
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 43.901,
+          "end": 47.012,
+          "text": "Past records cannot prove cause and effect."
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 47.312,
+          "end": 49.534,
+          "text": "5. Talk With Your Doctor"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 49.834,
+          "end": 52.945,
+          "text": "Ask your doctor before changing diabetes pills."
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 53.245,
+          "end": 56.356,
+          "text": "Ask what heart proof exists for you."
+        }
+      ]
+    }
+  }
+}

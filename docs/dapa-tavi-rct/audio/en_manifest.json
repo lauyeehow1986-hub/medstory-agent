@@ -1,0 +1,189 @@
+{
+  "locale": "en",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/en_plain.vtt",
+      "audio_file": null,
+      "cue_count": 11,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 4.0,
+          "text": "Can a Daily Heart Pill Help After Valve Repair?"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 4.3,
+          "end": 7.856,
+          "text": "1. How the Pill Helps After Valve Repair"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 8.156,
+          "end": 20.156,
+          "text": "Doctors gave 1222 older adults a heart pill each day after valve repair. In the 537 adults with diabetes, it helped kidneys clear extra salt and fluid."
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 20.456,
+          "end": 23.567,
+          "text": "2. Who Took Part in This Study"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 23.867,
+          "end": 34.978,
+          "text": "All 1222 adults in Spain had heart failure and a new valve. Most were in their early eighties. Women made up half of the group."
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 35.278,
+          "end": 39.722,
+          "text": "3. Out of 100 People With Diabetes Over 12 Months"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 40.022,
+          "end": 53.355,
+          "text": "Over 12 months, 14 in 100 adults with diabetes had worse heart failure or died with the pill, vs 23 in 100 without it. This stops 9 events per 100."
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 53.655,
+          "end": 55.877,
+          "text": "4. Side Effects and Certainty"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 56.177,
+          "end": 65.51,
+          "text": "About 2 more people in 100 had mild yeast signs or low blood pressure. Serious safety risks did not go up."
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 65.81,
+          "end": 68.477,
+          "text": "5. Questions for Your Heart Team"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 68.777,
+          "end": 75.888,
+          "text": "Ask your heart doctor if this pill fits your kidneys and blood pressure after valve care."
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/en_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 17,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 2.667,
+          "text": "Daily Pill After Heart Valve Repair"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 2.967,
+          "end": 6.523,
+          "text": "1. How the Pill Helps After Valve Repair"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 6.823,
+          "end": 10.379,
+          "text": "This daily pill clears extra salt and sugar."
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 10.679,
+          "end": 13.79,
+          "text": "Less fluid takes load off your heart."
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 14.09,
+          "end": 17.201,
+          "text": "2. Who Took Part in This Study"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 17.501,
+          "end": 20.612,
+          "text": "Researchers tracked 1222 older adults in Spain."
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 20.912,
+          "end": 24.468,
+          "text": "Women made up nearly half of the group."
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 24.768,
+          "end": 29.212,
+          "text": "3. Out of 100 People With Diabetes Over 12 Months"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 29.512,
+          "end": 33.956,
+          "text": "Without the pill, 23 in 100 had a heart setback."
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 34.256,
+          "end": 38.256,
+          "text": "With the pill, 14 in 100 had a setback."
+        },
+        {
+          "cue_id": "easy_read-act2-p2",
+          "start": 38.556,
+          "end": 41.667,
+          "text": "This stops 9 setbacks in 100 people."
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 41.967,
+          "end": 44.189,
+          "text": "4. Side Effects and Certainty"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 44.489,
+          "end": 47.6,
+          "text": "Watch for yeast signs or feeling dizzy."
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 47.9,
+          "end": 51.456,
+          "text": "Serious side effects stayed low in both arms."
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 51.756,
+          "end": 54.423,
+          "text": "5. Questions for Your Heart Team"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 54.723,
+          "end": 58.279,
+          "text": "Ask your doctor before starting any new pill."
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 58.579,
+          "end": 62.135,
+          "text": "Tell your clinic early if you feel dizzy."
+        }
+      ]
+    }
+  }
+}

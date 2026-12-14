@@ -16,15 +16,15 @@ This roadmap tracks the evolution of **MedStory (`medstory-agent`)** from a veri
 
 ---
 
-## Phase 2 — Multi-Archetype Clinical Showcase Library
+## Phase 2 — Multi-Archetype Clinical Showcase Library *(Completed)*
 **Goal:** Move beyond a single preclinical exemplar so clinicians, patients, and developers can see every deterministic MedStory visual module live on GitHub Pages.
 
-- **3 New Verified Real-World Guides** (alongside `prostate-ferroptosis`):
-  1. **Open-Access Landmark RCT (`full_text`)** — cardiovascular/diabetes/oncology trial highlighting Asian/regional cohort data, D3 100-person icon array, Year 1/3/5 horizon scrubber, multi-outcome QoL grid, and `en` / `zh-Hans` / `ms` / `ta` / `ar` support.
-  2. **Continuous-Outcome MCID Trial** — HbA1c (`%` + `mmol/mol`) or blood pressure (`mmHg`) trial showcasing the Before-vs.-After SVG Minimal Clinically Important Difference (MCID) gauge.
-  3. **Mainstream Health-News Hype Check** — news headline traced to primary PMID/DOI demonstrating `news_hype_delta` and `abstract_only` amber paywall disclosure.
-- **Evidence Library Hub (`docs/index.html`):** Add accessible vanilla-JS filtering by study archetype, `evidence_completeness`, language, and `review_status`, plus a GitHub Issue template (*Request a Patient Guide*).
-- **Exit Gate:** All 4 bundles return HTTP 200 on GitHub Pages and pass `npm run test:a11y` with 0 `@axe-core/playwright` violations across all locales and 320px/390px viewports.
+- [x] **3 New Verified Real-World Guides** (alongside `prostate-ferroptosis`):
+  1. **Open-Access Landmark RCT (`dapa-tavi-rct` · `full_text`)** — DAPA-TAVI (`PMID 43004293`, `N=1,222`), highlighting D3 100-person icon array (`23 vs 14 in 100`, 9 prevented), Year 1/3/5 horizon scrubber, multi-outcome QoL grid, and 5 locales (`en`, `zh-Hans`, `ms`, `ta` Tamil, `ar` RTL).
+  2. **Continuous-Outcome MCID Trial (`preview-hba1c-mcid` · `local_pdf`)** — PREVIEW (`PMID 42021301`, `N=1,187`), showcasing the Before-vs.-After SVG Minimal Clinically Important Difference (MCID) gauge (`HbA1c %` + `mmol/mol`) across 4 locales.
+  3. **Mainstream Health-News Hype Check (`tirzepatide-news-check` · `abstract_only`)** — ScienceDaily → BMJ (`PMID 42556854`, `N=52,971`), contrasting "60% lower risk" headline hype against `0.5%` (`NNT = 200`) + amber paywall disclosure across 4 locales.
+- [x] **Evidence Library Hub (`docs/index.html` + `docs/library.js`):** CSP-safe accessible filtering by study archetype, source access, language (incl. Tamil `ta`), and review status, plus `.github/ISSUE_TEMPLATE/request-guide.yml` (*Request a Patient Guide*).
+- [x] **Exit Gate:** All 4 bundles pass `npm run test:a11y` with `0` `@axe-core/playwright` violations across all locales and 320px/390px viewports.
 
 ---
 

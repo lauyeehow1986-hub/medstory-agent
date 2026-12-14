@@ -22,7 +22,13 @@ MedStory applies a strict **Fat-MCP + Thin-Skill** contract: **AI handles narrat
 
 ---
 
-## Live Preview (`PMID 43165685`)
+## Live Evidence Library (`4` Clinical Archetypes · `5` Languages)
+
+Explore the **[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/medstory-agent/)** featuring a filterable Evidence Library across all MedStory clinical archetypes (`en`, `zh-Hans`, `ms`, `ta`, `ar` RTL):
+- **Open-Access Landmark RCT (`DAPA-TAVI` · `PMID 43004293`):** Full-text heart valve diabetes trial (`N=1,222`, `23 vs 14 in 100`) across 5 languages including **Tamil (`ta`)**, with Year 1/3/5 horizon scrubber and multi-outcome QoL cards.
+- **Continuous-Outcome MCID Trial (`PREVIEW` · `PMID 42021301`):** `local_pdf` HbA1c (`%` + `mmol/mol`) trial showcasing the Before-vs.-After SVG **Minimal Clinically Important Difference (MCID)** gauge.
+- **Health-News Hype Check (`BMJ` · `PMID 42556854`):** Contrasts a *"60% lower risk"* ScienceDaily headline against observational reality (`0.5%` absolute gap, `NNT = 200`) and amber `abstract_only` paywall warning.
+- **Preclinical Lab Reality Check (`Science` · `PMID 43165685`):** `0` human patients disclosure, NIH grant extraction, 12-beat storyboard, and narrated 16:9 MP4 explainers.
 
 | Interactive Kinetic Storyboard (`PanelBeat`) | Printable A4 Clinic QR Handout |
 |---|---|

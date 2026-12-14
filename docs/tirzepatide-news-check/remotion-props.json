@@ -1,0 +1,215 @@
+{
+  "composition_id": "MedStoryLandscape",
+  "width": 1920,
+  "height": 1080,
+  "aspect_ratio": "16:9",
+  "motion_profile": "gentle",
+  "fps": 30,
+  "duration_in_frames": 1331,
+  "locale": "en",
+  "direction": "ltr",
+  "title": "News Check: Mounjaro Study Numbers",
+  "grade_certainty": "low",
+  "review_status": "ai_draft",
+  "icon_array_100": {
+    "denominator": 100,
+    "control_events_per_denom": 4,
+    "treatment_events_per_denom": 3,
+    "events_prevented_per_denom": 1,
+    "no_event_either_way": 96,
+    "adverse_events_per_denom": 0,
+    "natural_frequency_control": "4 out of 100 people",
+    "natural_frequency_treatment": "3 out of 100 people",
+    "plain_delta_sentence": "Over 1 year, acting prevents 1 heart attack, stroke, or death out of every 100 people (3 in 100 instead of 4 in 100)."
+  },
+  "disclaimer": "This story explains one medical study in plain language. It is not personal medical advice. Always talk with your doctor or pharmacist before starting, stopping, or changing any medicine.",
+  "source_url": "https://www.sciencedaily.com/releases/2026/12/261210215149.htm",
+  "audio_file": null,
+  "vtt_file": "audio/en_easy_read.vtt",
+  "scenes": [
+    {
+      "scene_index": 0,
+      "act_key": "what_happens_in_body",
+      "heading": "1. News Headline vs. Study Facts",
+      "caption": "This study checked past health records.",
+      "start_frame": 0,
+      "duration_frames": 425,
+      "visual_type": "mechanism_diagram",
+      "highlight_stat": ""
+    },
+    {
+      "scene_index": 1,
+      "act_key": "people_like_me",
+      "heading": "2. Who Was in This Study",
+      "caption": "All adults were age 40 or older.",
+      "start_frame": 425,
+      "duration_frames": 197,
+      "visual_type": "cohort_card",
+      "highlight_stat": ""
+    },
+    {
+      "scene_index": 2,
+      "act_key": "act_vs_wait_100_people",
+      "heading": "3. Out of 100 People in 1 Year",
+      "caption": "With sitagliptin, 4 in 100 had a heart setback.",
+      "start_frame": 622,
+      "duration_frames": 315,
+      "visual_type": "icon_array_100",
+      "highlight_stat": "3 vs 4 in 100"
+    },
+    {
+      "scene_index": 3,
+      "act_key": "harms_and_certainty",
+      "heading": "4. Limits of This Study",
+      "caption": "The full paper sits behind a paywall.",
+      "start_frame": 937,
+      "duration_frames": 180,
+      "visual_type": "harms_grade_meter",
+      "highlight_stat": ""
+    },
+    {
+      "scene_index": 4,
+      "act_key": "today_actions_and_doctor_questions",
+      "heading": "5. Talk With Your Doctor",
+      "caption": "Ask your doctor before changing diabetes pills.",
+      "start_frame": 1117,
+      "duration_frames": 214,
+      "visual_type": "action_checklist",
+      "highlight_stat": ""
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "m-b1",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Headline says 60%",
+      "spoken_line": "News headlines highlighted a '60% lower death risk' claim.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.62,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b2",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Health records study",
+      "spoken_line": "Researchers analyzed past US insurance claims, not a trial.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.69,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b3",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Small absolute gap",
+      "spoken_line": "Infection death fell 0.5% overall (about 1 in 200 adults).",
+      "highlight_index": 2,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.62,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b4",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Paywalled full text",
+      "spoken_line": "Detailed side-effect tables stayed behind a paywall.",
+      "highlight_index": 3,
+      "usp_pictogram_id": "side_effect_caution",
+      "duration_seconds": 3.25,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "c-b1",
+      "visual_kind": "cohort_spotlight",
+      "spatial_label": "52,971 US adults",
+      "spoken_line": "Insurance claims included 52971 adults aged 40 or older.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.5,
+      "act_index": 1,
+      "act_key": "people_like_me"
+    },
+    {
+      "beat_id": "c-b2",
+      "visual_kind": "cohort_spotlight",
+      "spatial_label": "Diabetes + heart risk",
+      "spoken_line": "All had type 2 diabetes and known artery disease.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "check_blood_sugar",
+      "duration_seconds": 3.06,
+      "act_index": 1,
+      "act_key": "people_like_me"
+    },
+    {
+      "beat_id": "i-b1",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "Sitagliptin: 4 in 100",
+      "spoken_line": "With sitagliptin, 4 in 100 had heart setbacks over 1 year.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.62,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "i-b2",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "Tirzepatide: 3 in 100",
+      "spoken_line": "With tirzepatide, 3 in 100 had setbacks (NNT about 70).",
+      "highlight_index": 1,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.44,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "i-b3",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "1 in 100 difference",
+      "spoken_line": "That is about 1 fewer major heart event per 100 people.",
+      "highlight_index": 2,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.44,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "h-b1",
+      "visual_kind": "harms_grade_meter",
+      "spatial_label": "Abstract only limit",
+      "spoken_line": "This is an observational records check with moderate certainty.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "side_effect_caution",
+      "duration_seconds": 3.94,
+      "act_index": 3,
+      "act_key": "harms_and_certainty"
+    },
+    {
+      "beat_id": "a-b1",
+      "visual_kind": "action_panel",
+      "spatial_label": "Keep current pills",
+      "spoken_line": "Keep taking your diabetes pill until your doctor checks it.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.69,
+      "act_index": 4,
+      "act_key": "today_actions_and_doctor_questions"
+    },
+    {
+      "beat_id": "a-b2",
+      "visual_kind": "action_panel",
+      "spatial_label": "Ask randomized proof",
+      "spoken_line": "Ask your doctor what randomized trial evidence applies.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "talk_to_doctor",
+      "duration_seconds": 3.44,
+      "act_index": 4,
+      "act_key": "today_actions_and_doctor_questions"
+    }
+  ]
+}

@@ -50,18 +50,18 @@ jobs:
       - name: Install Playwright & axe-core dependencies
         run: npm install
 
-      - name: Install Chromium for Playwright
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium and international fonts for Playwright
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-cjk
+          npx playwright install --with-deps chromium
 
-      - name: Run WCAG 2.2 AA Gate on Generated Demo Bundle
-        env:
-          MEDSTORY_BUNDLE_DIR: ${{ github.workspace }}/dist/demo
-        run: npm run test:a11y
-
-      - name: Run WCAG 2.2 AA Gate on Published Docs Bundle
-        env:
-          MEDSTORY_BUNDLE_DIR: ${{ github.workspace }}/docs/prostate-ferroptosis
-        run: npm run test:a11y
+      - name: Run WCAG 2.2 AA Gate on Demo & All 4 Published Library Bundles
+        run: |
+          for bundle in dist/demo docs/dapa-tavi-rct docs/preview-hba1c-mcid docs/tirzepatide-news-check docs/prostate-ferroptosis; do
+            echo "=== Auditing $bundle ==="
+            MEDSTORY_BUNDLE_DIR="${{ github.workspace }}/$bundle" npm run test:a11y
+          done
 
       - name: Upload Playwright report on failure
         if: failure()

@@ -1,0 +1,231 @@
+{
+  "locale": "zh-Hans",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/zh-Hans_plain.vtt",
+      "audio_file": null,
+      "cue_count": 16,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 1.2,
+          "text": "心脏瓣膜修复后使用达格列净与糖尿病患者预后（DAPA-TAVI）"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 1.5,
+          "end": 2.7,
+          "text": "1. 药物如何在体内减轻心脏负担"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 3.0,
+          "end": 4.2,
+          "text": "经导管主动脉瓣置换术（TAVR）后，部分高龄患者仍可能因体液潴留出现心力衰竭。"
+        },
+        {
+          "cue_id": "plain-act0-p1",
+          "start": 4.5,
+          "end": 5.7,
+          "text": "达格列净（SGLT2 抑制剂）帮助肾脏排出多余糖分与钠盐，从而减轻心脏负荷。"
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 6.0,
+          "end": 7.2,
+          "text": "2. 谁参与了这项研究？"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 7.5,
+          "end": 11.5,
+          "text": "研究在西班牙 39 家医院共追踪 1222 名高龄患者，平均年龄约 82 岁（其中 537 人患有糖尿病）。"
+        },
+        {
+          "cue_id": "plain-act1-p1",
+          "start": 11.8,
+          "end": 13.0,
+          "text": "女性接近半数，但该西班牙队列缺少亚洲人群直接代表性。"
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 13.3,
+          "end": 15.522,
+          "text": "3. 12 个月内每 100 名糖尿病患者的结果对比"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 15.822,
+          "end": 18.933,
+          "text": "在 12 个月内，未用该药者每 100 人中有 23 人出现死亡或心衰恶化。"
+        },
+        {
+          "cue_id": "plain-act2-p1",
+          "start": 19.233,
+          "end": 24.122,
+          "text": "服用达格列净者每 100 人中有 14 人发生该事件，相当于每 100 人减少 9 例（NNT = 11.3）。"
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 24.422,
+          "end": 25.622,
+          "text": "4. 副作用、研究局限与证据等级"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 25.922,
+          "end": 27.122,
+          "text": "糖尿病组生殖道念珠菌感染略微增多，两组均需留意头晕或低血压。"
+        },
+        {
+          "cue_id": "plain-act3-p1",
+          "start": 27.422,
+          "end": 28.622,
+          "text": "本项为随机对照试验中的预设亚组分析，证据确定性评为中等。"
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 28.922,
+          "end": 30.122,
+          "text": "5. 接下来可以问心内科医生的问题"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 30.422,
+          "end": 31.622,
+          "text": "未与医生沟通前，请继续按处方服用现有的心脏与瓣膜药物。"
+        },
+        {
+          "cue_id": "plain-act4-p1",
+          "start": 31.922,
+          "end": 33.122,
+          "text": "若出现晕厥或明显头晕，请立即前往急诊科就诊。"
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/zh-Hans_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 19,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 1.2,
+          "text": "瓣膜术后糖尿病患者的护心药片研究"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 1.5,
+          "end": 2.7,
+          "text": "1. 药片如何帮助术后心脏"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 3.0,
+          "end": 4.2,
+          "text": "每日口服药片帮肾脏排盐排糖。"
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 4.5,
+          "end": 5.7,
+          "text": "体内积液减少后心脏压力下降。"
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 6.0,
+          "end": 7.2,
+          "text": "2. 本研究纳入的人群"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 7.5,
+          "end": 8.833,
+          "text": "研究共追踪西班牙 1222 名高龄成人。"
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 9.133,
+          "end": 10.466,
+          "text": "糖尿病亚组包含 537 名患者。"
+        },
+        {
+          "cue_id": "easy_read-act1-p2",
+          "start": 10.766,
+          "end": 11.966,
+          "text": "女性比例接近一半。"
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 12.266,
+          "end": 14.933,
+          "text": "3. 每 100 人的 12 个月结果"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 15.233,
+          "end": 17.455,
+          "text": "不用药每 100 人 23 人出事。"
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 17.755,
+          "end": 19.977,
+          "text": "用药后每 100 人 14 人出事。"
+        },
+        {
+          "cue_id": "easy_read-act2-p2",
+          "start": 20.277,
+          "end": 22.944,
+          "text": "12 个月每 100 人减少 9 例。"
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 23.244,
+          "end": 24.444,
+          "text": "4. 副作用与证据可信度"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 24.744,
+          "end": 25.944,
+          "text": "留意酵母菌感染或头晕症状。"
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 26.244,
+          "end": 27.444,
+          "text": "两组严重副作用均较少见。"
+        },
+        {
+          "cue_id": "easy_read-act3-p2",
+          "start": 27.744,
+          "end": 29.966,
+          "text": "每 100 人约多 2 例轻微感染。"
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 30.266,
+          "end": 31.466,
+          "text": "5. 看诊时询问医生的问题"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 31.766,
+          "end": 32.966,
+          "text": "请先询问医生后再调整药物。"
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 33.266,
+          "end": 34.466,
+          "text": "如有头晕请尽早告诉诊所。"
+        }
+      ]
+    }
+  }
+}

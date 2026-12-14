@@ -1,0 +1,9 @@
+{
+  "name": "Mounjaro News Check: What Does a 60% Lower Risk Mean? — MedStory",
+  "short_name": "MedStory",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#0b4f8c",
+  "description": "Accessible offline medical publication patient story."
+}

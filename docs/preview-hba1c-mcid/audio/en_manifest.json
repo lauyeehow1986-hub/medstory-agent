@@ -1,0 +1,189 @@
+{
+  "locale": "en",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/en_plain.vtt",
+      "audio_file": null,
+      "cue_count": 11,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 4.0,
+          "text": "Can One Simple Fasting Blood Test Track Sugar Control?"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 4.3,
+          "end": 7.411,
+          "text": "1. Why One Fasting Blood Draw Works"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 7.711,
+          "end": 17.489,
+          "text": "Doctors checked 1187 adults in a 3-year health plan. Long sugar drink tests did not beat one fasting blood draw and HbA1c."
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 17.789,
+          "end": 20.011,
+          "text": "2. Who Joined This Trial"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 20.311,
+          "end": 27.867,
+          "text": "A research team tracked 767 women and 420 men in eight countries. Mean age was 54 years."
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 28.167,
+          "end": 32.611,
+          "text": "3. Out of 100 Men vs. Women at 1 Year"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 32.911,
+          "end": 44.911,
+          "text": "At 1 year, 75 in 100 women still had prediabetes vs 83 in 100 men, an 8 per 100 gap. Overall, 22 in 100 reached normal sugar."
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 45.211,
+          "end": 48.767,
+          "text": "4. Reading Your HbA1c and Blood Sugar Gauges"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 49.067,
+          "end": 60.178,
+          "text": "People who got better started at 5.3% HbA1c vs 5.5%. That 0.2% gap is under the 0.5% mark. Their 2-hour sugar differed by 1.0 mmol/L."
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 60.478,
+          "end": 62.256,
+          "text": "5. Your Clinic Checklist"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 62.556,
+          "end": 70.112,
+          "text": "Ask your doctor for your fasting sugar and HbA1c in mmol/L and percent. Keep up daily walks."
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/en_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 17,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 2.667,
+          "text": "Simple Blood Tests for Blood Sugar"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 2.967,
+          "end": 5.634,
+          "text": "1. One Simple Blood Test Works"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 5.934,
+          "end": 9.49,
+          "text": "One simple blood test matches long clinic tests."
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 9.79,
+          "end": 12.457,
+          "text": "You can skip extra needle sticks."
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 12.757,
+          "end": 14.979,
+          "text": "2. People in This Study"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 15.279,
+          "end": 19.279,
+          "text": "Women made up 65 in 100 of the group."
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 19.579,
+          "end": 22.246,
+          "text": "Everyone lost 8 percent weight first."
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 22.546,
+          "end": 26.102,
+          "text": "3. Results in 100 People at 1 Year"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 26.402,
+          "end": 30.402,
+          "text": "About 83 in 100 men still had high sugar."
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 30.702,
+          "end": 34.702,
+          "text": "About 75 in 100 women still had high sugar."
+        },
+        {
+          "cue_id": "easy_read-act2-p2",
+          "start": 35.002,
+          "end": 38.113,
+          "text": "That is 8 fewer per 100 people."
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 38.413,
+          "end": 41.08,
+          "text": "4. Understanding Your Blood Sugar Numbers"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 41.38,
+          "end": 44.491,
+          "text": "Small HbA1c shifts under 0.5% look tiny."
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 44.791,
+          "end": 47.902,
+          "text": "Daily healthy habits still cut diabetes risk."
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 48.202,
+          "end": 50.869,
+          "text": "5. Steps for Your Next Visit"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 51.169,
+          "end": 54.28,
+          "text": "Ask your doctor for your fasting sugar."
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 54.58,
+          "end": 58.136,
+          "text": "Keep up your daily walking and food plan."
+        }
+      ]
+    }
+  }
+}

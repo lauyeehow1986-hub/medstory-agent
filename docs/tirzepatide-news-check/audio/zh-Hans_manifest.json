@@ -1,0 +1,195 @@
+{
+  "locale": "zh-Hans",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/zh-Hans_plain.vtt",
+      "audio_file": null,
+      "cue_count": 12,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 1.778,
+          "text": "新闻求真：替尔泊肽媒体标题 vs BMJ 真实数据库研究"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 2.078,
+          "end": 3.278,
+          "text": "1. 新闻标题与研究原文的落差"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 3.578,
+          "end": 4.778,
+          "text": "媒体报道强调感染死亡相对风险降低 60%，容易让人误以为多数患者直接获益。"
+        },
+        {
+          "cue_id": "plain-act0-p1",
+          "start": 5.078,
+          "end": 6.278,
+          "text": "实际上，这只是回顾美国既往医保报销记录的分析，而非随机分配用药的试验。"
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 6.578,
+          "end": 7.778,
+          "text": "2. 谁被纳入这项病历分析"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 8.078,
+          "end": 11.189,
+          "text": "研究筛选了 52971 名 40 岁及以上、患有 2 型糖尿病且合并动脉疾病的美国医保成人。"
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 11.489,
+          "end": 13.711,
+          "text": "3. 1 年内每 100 人的绝对结果"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 14.011,
+          "end": 21.122,
+          "text": "1 年期间，西格列汀组每 100 人有 4 人发生心梗、脑卒中或死亡，替尔泊肽组为每 100 人 3 人（每 100 人少 1 例，NNT 约 70）。"
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 21.422,
+          "end": 22.622,
+          "text": "4. 摘要局限性与证据确定性"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 22.922,
+          "end": 24.122,
+          "text": "论文全文受出版商付费墙限制，系统仅能读取公开摘要，且回顾性保险数据无法证明绝对因果关系。"
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 24.422,
+          "end": 25.622,
+          "text": "5. 与医生沟通的问题"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 25.922,
+          "end": 27.122,
+          "text": "请先继续按医嘱服用当前降糖药，与医生核对有哪些随机临床试验证据适合您。"
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/zh-Hans_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 17,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 1.2,
+          "text": "对比替尔泊肽新闻标题与真实研究"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 1.5,
+          "end": 2.7,
+          "text": "1. 新闻标题与研究事实"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 3.0,
+          "end": 4.2,
+          "text": "这项研究检查过往病历。"
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 4.5,
+          "end": 5.7,
+          "text": "医生没有随机分组给药。"
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 6.0,
+          "end": 7.2,
+          "text": "2. 本研究的人群范围"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 7.5,
+          "end": 8.833,
+          "text": "所有受试者年满 40 岁。"
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 9.133,
+          "end": 10.333,
+          "text": "人人患有糖尿病与动脉病。"
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 10.633,
+          "end": 12.855,
+          "text": "3. 1 年内每 100 人结果"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 13.155,
+          "end": 15.377,
+          "text": "对照药每 100 人 4 例出事。"
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 15.677,
+          "end": 17.899,
+          "text": "替尔泊肽每 100 人 3 例出事。"
+        },
+        {
+          "cue_id": "easy_read-act2-p2",
+          "start": 18.199,
+          "end": 20.866,
+          "text": "1 年每 100 人少 1 例。"
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 21.166,
+          "end": 22.366,
+          "text": "4. 本项研究的局限"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 22.666,
+          "end": 23.866,
+          "text": "原文全文目前处于付费墙后。"
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 24.166,
+          "end": 25.366,
+          "text": "过往病历无法证明直接因果。"
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 25.666,
+          "end": 26.866,
+          "text": "5. 就诊时询问医生"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 27.166,
+          "end": 28.366,
+          "text": "换降糖药前先问您的医生。"
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 28.666,
+          "end": 29.866,
+          "text": "询问适合您心脏的真实证据。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Can a Daily Heart Pill Help After Valve Repair? — MedStory",
+  "short_name": "MedStory",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#0b4f8c",
+  "description": "Accessible offline medical publication patient story."
+}

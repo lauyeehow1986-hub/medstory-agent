@@ -1,0 +1,207 @@
+{
+  "locale": "ms",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/ms_plain.vtt",
+      "audio_file": null,
+      "cue_count": 14,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 6.222,
+          "text": "Adakah Ujian Gula Darah Ringkas Sama Baik Seperti Ujian Toleransi Gula Panjang? (PREVIEW PDF)"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 6.522,
+          "end": 10.078,
+          "text": "1. Mengapa Satu Ujian Darah Ringkas Sudah Memadai"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 10.378,
+          "end": 15.711,
+          "text": "Ujian toleransi glukosa memakan masa 2 jam dan memerlukan beberapa cucukan jarum."
+        },
+        {
+          "cue_id": "plain-act0-p1",
+          "start": 16.011,
+          "end": 21.344,
+          "text": "Ujian glukosa puasa dan HbA1c tunggal memadankan ujian panjang ini dengan baik."
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 21.644,
+          "end": 23.422,
+          "text": "2. Peserta Kajian Ini"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 23.722,
+          "end": 30.389,
+          "text": "Kajian melibatkan 1187 orang dewasa di 8 negara yang berjaya menurunkan sekurang-kurangnya 8% berat badan."
+        },
+        {
+          "cue_id": "plain-act1-p1",
+          "start": 30.689,
+          "end": 33.8,
+          "text": "Kira-kira 65 daripada 100 peserta adalah wanita."
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 34.1,
+          "end": 37.656,
+          "text": "3. Keputusan dalam 100 Orang pada Tahun 1"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 37.956,
+          "end": 48.178,
+          "text": "Pada tahun 1, sekitar 83 dalam 100 lelaki dan 75 dalam 100 wanita masih berada dalam julat pradiabetes (8 lebih rendah setiap 100)."
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 48.478,
+          "end": 51.145,
+          "text": "4. Memahami Perbezaan Klinikal Bermakna (MCID)"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 51.445,
+          "end": 58.556,
+          "text": "Ambang MCID bagi HbA1c biasanya 0.5% (5 mmol/mol). Perubahan di bawah 0.5% kelihatan kecil secara klinikal."
+        },
+        {
+          "cue_id": "plain-act3-p1",
+          "start": 58.856,
+          "end": 63.3,
+          "text": "Namun tabiat pemakanan sihat dan berjalan tetap mengurangkan risiko diabetes."
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 63.6,
+          "end": 66.267,
+          "text": "5. Langkah untuk Lawatan Klinik Seterusnya"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 66.567,
+          "end": 72.789,
+          "text": "Teruskan pemakanan sihat dan berjalan setiap hari, dan semak sasaran HbA1c anda dengan doktor."
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/ms_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 17,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 3.556,
+          "text": "Satu Ujian Darah Ringkas Sudah Memadai untuk Pradiabetes"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 3.856,
+          "end": 6.523,
+          "text": "1. Satu Ujian Darah Ringkas Berkesan"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 6.823,
+          "end": 9.934,
+          "text": "Satu ujian darah ringkas sepadan ujian panjang."
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 10.234,
+          "end": 12.901,
+          "text": "Anda boleh mengelakkan cucukan jarum tambahan."
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 13.201,
+          "end": 15.423,
+          "text": "2. Orang dalam Kajian Ini"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 15.723,
+          "end": 18.39,
+          "text": "Wanita merangkumi 65 daripada 100 peserta."
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 18.69,
+          "end": 21.801,
+          "text": "Semua peserta menurunkan 8 peratus berat dahulu."
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 22.101,
+          "end": 25.212,
+          "text": "3. Keputusan 100 Orang pada Tahun 1"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 25.512,
+          "end": 28.623,
+          "text": "Kira-kira 83 dalam 100 lelaki masih tinggi."
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 28.923,
+          "end": 32.034,
+          "text": "Kira-kira 75 dalam 100 wanita masih tinggi."
+        },
+        {
+          "cue_id": "easy_read-act2-p2",
+          "start": 32.334,
+          "end": 35.445,
+          "text": "Itu 8 lebih sedikit setiap 100 orang."
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 35.745,
+          "end": 37.967,
+          "text": "4. Memahami Angka Gula Darah"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 38.267,
+          "end": 40.934,
+          "text": "Anjakan HbA1c bawah 0.5% kelihatan kecil."
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 41.234,
+          "end": 43.901,
+          "text": "Tabiat sihat harian tetap kurangkan risiko."
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 44.201,
+          "end": 46.423,
+          "text": "5. Langkah untuk Lawatan Anda"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 46.723,
+          "end": 49.39,
+          "text": "Minta doktor semak gula puasa anda."
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 49.69,
+          "end": 52.357,
+          "text": "Teruskan pelan pemakanan dan berjalan harian."
+        }
+      ]
+    }
+  }
+}

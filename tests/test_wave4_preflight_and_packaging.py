@@ -56,3 +56,28 @@ def test_release_metadata_versions_and_roadmap_consistent():
         asset = REPO_ROOT / rel
         assert asset.exists() and asset.stat().st_size > 0, f"Missing or empty {rel}"
 
+
+def test_phase2_evidence_library_and_issue_template_present():
+    expected_slugs = (
+        "dapa-tavi-rct",
+        "preview-hba1c-mcid",
+        "tirzepatide-news-check",
+        "prostate-ferroptosis",
+    )
+    index_html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    assert "onclick=" not in index_html
+    assert (REPO_ROOT / "docs" / "library.js").exists()
+    assert (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "request-guide.yml").exists()
+
+    for slug in expected_slugs:
+        assert slug in index_html, f"docs/index.html missing guide card for {slug}"
+        bundle_dir = REPO_ROOT / "docs" / slug
+        assert (bundle_dir / "index.html").exists()
+        assert (bundle_dir / "handout.html").exists()
+        assert (bundle_dir / "story-data.json").exists()
+
+    dapa_data = json.loads((REPO_ROOT / "docs" / "dapa-tavi-rct" / "story-data.json").read_text(encoding="utf-8"))
+    for loc in ("en", "zh-Hans", "ms", "ta", "ar"):
+        assert loc in dapa_data["bundles"], f"dapa-tavi-rct missing locale {loc}"
+
+

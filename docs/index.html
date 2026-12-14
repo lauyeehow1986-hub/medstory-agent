@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
-  <title>MedStory — Patient-Friendly Medical Evidence Guides</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>MedStory — Patient-Friendly Medical Evidence Library</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 2rem 1.25rem;
+      padding: 1.75rem 1.25rem;
       background: #fbf8f1;
       color: #181c20;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -17,76 +17,337 @@
       line-height: 1.6;
     }
     main {
-      max-inline-size: 52rem;
+      max-inline-size: 62rem;
       margin-inline: auto;
       background: #ffffff;
       border: 2px solid #b8afa0;
       border-radius: 0.75rem;
       padding: 1.75rem;
     }
-    h1 { margin-top: 0; color: #0b4f8c; font-size: 1.75rem; line-height: 1.25; }
-    h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
-    .card {
-      background: #f6f2ea;
-      border-inline-start: 5px solid #0b4f8c;
-      border-radius: 0.5rem;
-      padding: 1rem 1.25rem;
+    header { margin-bottom: 1.25rem; }
+    h1 { margin: 0 0 0.5rem 0; color: #0b4f8c; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; }
+    h2 { font-size: 1.25rem; margin: 0 0 0.45rem 0; color: #181c20; line-height: 1.3; }
+    p { overflow-wrap: anywhere; }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+    .filter-bar {
+      background: #f2ece0;
+      border: 1.5px solid #b8afa0;
+      border-radius: 0.6rem;
+      padding: 1rem 1.15rem;
       margin-block: 1.25rem;
+    }
+    .filter-bar legend {
+      font-weight: 700;
+      color: #0b4f8c;
+      padding-inline: 0.35rem;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+      gap: 0.75rem 1rem;
+      align-items: end;
+    }
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .filter-field label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #181c20;
+    }
+    .filter-field select,
+    .reset-btn {
+      min-block-size: 2.5rem;
+      padding: 0.4rem 0.65rem;
+      border: 2px solid #0b4f8c;
+      border-radius: 0.4rem;
+      background: #ffffff;
+      color: #181c20;
+      font: inherit;
+      font-size: 0.95rem;
+    }
+    .reset-btn {
+      font-weight: 700;
+      color: #0b4f8c;
+      cursor: pointer;
+    }
+    .status-line {
+      margin-top: 0.75rem;
+      margin-bottom: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0b4f8c;
+    }
+    .guide-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .guide-card {
+      background: #f6f2ea;
+      border: 1.5px solid #b8afa0;
+      border-inline-start: 6px solid #0b4f8c;
+      border-radius: 0.6rem;
+      padding: 1.15rem 1.25rem;
+    }
+    .guide-card[hidden] { display: none; }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid #0b4f8c;
+      background: #ffffff;
+      color: #0b4f8c;
+    }
+    .badge-green {
+      border-color: #0b6e4f;
+      color: #0b6e4f;
+    }
+    .badge-amber {
+      border-color: #92400e;
+      background: #fef3c7;
+      color: #451a03;
+    }
+    .badge-red {
+      border-color: #991b1b;
+      color: #7f1d1d;
     }
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1rem;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
     }
     .btn {
       display: inline-block;
-      padding: 0.6rem 1rem;
+      padding: 0.5rem 0.9rem;
       border: 2px solid #0b4f8c;
       border-radius: 0.4rem;
       background: #0b4f8c;
       color: #ffffff;
       font-weight: 700;
+      font-size: 0.95rem;
       text-decoration: none;
     }
     .btn-secondary {
       background: #ffffff;
       color: #0b4f8c;
     }
-    .meta { color: #404852; font-size: 0.95rem; }
+    .meta { color: #363e47; font-size: 0.95rem; margin-block: 0.35rem; }
+    :focus-visible {
+      outline: 3px solid #0b4f8c;
+      outline-offset: 2px;
+    }
+    footer {
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1.5px solid #b8afa0;
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>MedStory Patient Evidence Guides</h1>
-    <p>Accessible, zero-CDN, multilingual patient guides built with WCAG 2.2 AA compliance, Easy Read mode, synchronized audio captions, and printable A4 clinic QR handouts.</p>
+    <header>
+      <h1>MedStory Patient Evidence Library</h1>
+      <p>Zero-CDN, WCAG 2.2 AA verified, multilingual patient data stories with 12-beat Interactive Kinetic Storyboards, 100-person risk graphics, SI lab conversions, and printable A4 clinic QR handouts.</p>
+      <div class="header-actions">
+        <a class="btn" href="https://github.com/lauyeehow1986-hub/medstory-agent/issues/new?template=request-guide.yml">Request a Patient Guide</a>
+        <a class="btn btn-secondary" href="https://github.com/lauyeehow1986-hub/medstory-agent">View Source &amp; MCP Server</a>
+        <a class="btn btn-secondary" href="./ROADMAP.md">Platform Roadmap</a>
+      </div>
+    </header>
 
-    <section class="card" aria-labelledby="story-pf">
-      <h2 id="story-pf">How Hormone Care Triggers Iron-Linked Cell Death in Prostate Lab Models</h2>
-      <p class="meta">Source: PubMed PMID 43165685 (Science, 2026) · Preclinical laboratory study (0 human patients) · Languages: English, 简体中文, Bahasa Melayu, العربية (RTL)</p>
-      <div class="actions">
-        <a class="btn" href="./prostate-ferroptosis/index.html">Open Guide (English)</a>
-        <a class="btn" lang="zh-Hans" href="./prostate-ferroptosis/index.html?locale=zh-Hans">打开指南（简体中文）</a>
-        <a class="btn" lang="ms" href="./prostate-ferroptosis/index.html?locale=ms">Buka Panduan (Bahasa Melayu)</a>
-        <a class="btn" lang="ar" dir="rtl" href="./prostate-ferroptosis/index.html?locale=ar">افتح الدليل (العربية)</a>
+    <fieldset class="filter-bar">
+      <legend>Filter Verified Guides</legend>
+      <div class="filter-grid">
+        <div class="filter-field">
+          <label for="filter-study-type">Study Design</label>
+          <select id="filter-study-type">
+            <option value="all">All study types</option>
+            <option value="rct">Randomized Controlled Trial (RCT)</option>
+            <option value="cohort_observational">Observational Cohort / News Check</option>
+            <option value="preclinical_animal_or_cell">Preclinical Lab Study</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-access">Source Access</label>
+          <select id="filter-access">
+            <option value="all">All access levels</option>
+            <option value="full_text">Full Text (Open Access)</option>
+            <option value="local_pdf">Local PDF Verified</option>
+            <option value="abstract_only">Abstract Only (Paywalled)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-language">Language</label>
+          <select id="filter-language">
+            <option value="all">All languages</option>
+            <option value="en">English (en)</option>
+            <option value="zh-Hans">简体中文 (zh-Hans)</option>
+            <option value="ms">Bahasa Melayu (ms)</option>
+            <option value="ta">தமிழ் (ta)</option>
+            <option value="ar">العربية (ar RTL)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-review-status">Review Status</label>
+          <select id="filter-review-status">
+            <option value="all">All statuses</option>
+            <option value="ai_draft">AI Draft (Safety-Gated)</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" id="btn-reset-filters" class="reset-btn">Reset Filters</button>
+        </div>
       </div>
-      <div class="actions">
-        <a class="btn btn-secondary" href="./prostate-ferroptosis/handout.html">A4 QR Handout (EN)</a>
-        <a class="btn btn-secondary" lang="zh-Hans" href="./prostate-ferroptosis/handout_zh-Hans.html">A4 单页指南（简体中文）</a>
-        <a class="btn btn-secondary" lang="ms" href="./prostate-ferroptosis/handout_ms.html">Risalah A4 (MS)</a>
-        <a class="btn btn-secondary" lang="ar" dir="rtl" href="./prostate-ferroptosis/handout_ar.html">نشرة A4 (AR)</a>
-      </div>
-      <div class="actions">
-        <a class="btn btn-secondary" href="./prostate-ferroptosis/video/story_en.mp4">Narrated Dyslexia Video (EN MP4)</a>
-        <a class="btn btn-secondary" lang="zh-Hans" href="./prostate-ferroptosis/video/story_zh-Hans.mp4">分步护眼视频（简体中文 MP4）</a>
-        <a class="btn btn-secondary" lang="ms" href="./prostate-ferroptosis/video/story_ms.mp4">Video Disleksia (MS MP4)</a>
-        <a class="btn btn-secondary" lang="ar" dir="rtl" href="./prostate-ferroptosis/video/story_ar.mp4">فيديو توضيحي (AR MP4)</a>
-      </div>
+      <p id="library-filter-status" class="status-line" aria-live="polite">Showing all 4 verified patient guides</p>
+    </fieldset>
+
+    <section class="guide-grid" aria-label="Patient evidence guides">
+      <article
+        class="guide-card"
+        data-study-type="rct"
+        data-access="full_text"
+        data-languages="en zh-Hans ms ta ar"
+        data-review-status="ai_draft"
+      >
+        <div class="badge-row">
+          <span class="badge">Open-Access RCT</span>
+          <span class="badge badge-green">Full Text</span>
+          <span class="badge">5 Languages (incl. தமிழ்)</span>
+          <span class="badge">AI Draft</span>
+        </div>
+        <h2>Dapagliflozin After Heart Valve Repair in People With Diabetes (DAPA-TAVI)</h2>
+        <p class="meta">Source: PubMed PMID 43004293 (DOI: 10.1186/s12933-026-03297-8) · 1,222 older adults (537 with diabetes) · GRADE: Moderate · Highlights 100-person icon array (23 vs 14 in 100; 9 prevented) + Year 1/3/5 horizon scrubber.</p>
+        <div class="actions">
+          <a class="btn" href="./dapa-tavi-rct/index.html">Open Guide (EN)</a>
+          <a class="btn" lang="zh-Hans" href="./dapa-tavi-rct/index.html?locale=zh-Hans">简体中文</a>
+          <a class="btn" lang="ms" href="./dapa-tavi-rct/index.html?locale=ms">Bahasa Melayu</a>
+          <a class="btn" lang="ta" href="./dapa-tavi-rct/index.html?locale=ta">தமிழ்</a>
+          <a class="btn" lang="ar" dir="rtl" href="./dapa-tavi-rct/index.html?locale=ar">العربية</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="./dapa-tavi-rct/handout.html">A4 QR Handout (EN)</a>
+          <a class="btn btn-secondary" lang="zh-Hans" href="./dapa-tavi-rct/handout_zh-Hans.html">A4 简体中文</a>
+          <a class="btn btn-secondary" lang="ms" href="./dapa-tavi-rct/handout_ms.html">A4 Melayu</a>
+          <a class="btn btn-secondary" lang="ta" href="./dapa-tavi-rct/handout_ta.html">A4 தமிழ்</a>
+          <a class="btn btn-secondary" lang="ar" dir="rtl" href="./dapa-tavi-rct/handout_ar.html">A4 العربية</a>
+        </div>
+      </article>
+
+      <article
+        class="guide-card"
+        data-study-type="rct"
+        data-access="local_pdf"
+        data-languages="en zh-Hans ms ar"
+        data-review-status="ai_draft"
+      >
+        <div class="badge-row">
+          <span class="badge">Continuous Outcome RCT</span>
+          <span class="badge badge-green">Local PDF</span>
+          <span class="badge">MCID Gauge (HbA1c % + mmol/mol)</span>
+          <span class="badge">AI Draft</span>
+        </div>
+        <h2>Do Simple Blood Sugar Tests Work as Well as Long Sugar Tolerance Tests? (PREVIEW)</h2>
+        <p class="meta">Source: PubMed PMID 42021301 (DOI: 10.1186/s12933-026-03186-0) · 1,187 adults across 8 countries · GRADE: Moderate · Highlights Minimal Clinically Important Difference (MCID) before-vs-after SVG gauge + SI dual units.</p>
+        <div class="actions">
+          <a class="btn" href="./preview-hba1c-mcid/index.html">Open Guide (EN)</a>
+          <a class="btn" lang="zh-Hans" href="./preview-hba1c-mcid/index.html?locale=zh-Hans">简体中文</a>
+          <a class="btn" lang="ms" href="./preview-hba1c-mcid/index.html?locale=ms">Bahasa Melayu</a>
+          <a class="btn" lang="ar" dir="rtl" href="./preview-hba1c-mcid/index.html?locale=ar">العربية</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="./preview-hba1c-mcid/handout.html">A4 QR Handout (EN)</a>
+          <a class="btn btn-secondary" lang="zh-Hans" href="./preview-hba1c-mcid/handout_zh-Hans.html">A4 简体中文</a>
+          <a class="btn btn-secondary" lang="ms" href="./preview-hba1c-mcid/handout_ms.html">A4 Melayu</a>
+          <a class="btn btn-secondary" lang="ar" dir="rtl" href="./preview-hba1c-mcid/handout_ar.html">A4 العربية</a>
+        </div>
+      </article>
+
+      <article
+        class="guide-card"
+        data-study-type="cohort_observational"
+        data-access="abstract_only"
+        data-languages="en zh-Hans ms ar"
+        data-review-status="ai_draft"
+      >
+        <div class="badge-row">
+          <span class="badge badge-red">News Headline Reality Check</span>
+          <span class="badge badge-amber">Abstract Only (Paywalled)</span>
+          <span class="badge">4 Languages</span>
+          <span class="badge">AI Draft</span>
+        </div>
+        <h2>Reality Check: Mounjaro (Tirzepatide) News Headline vs. The Actual BMJ Study</h2>
+        <p class="meta">Source: ScienceDaily News → BMJ Study (PMID 42556854) · 52,971 US health-record adults · Contrasts &ldquo;60% lower risk&rdquo; headline hype against a 0.5% real-world difference (NNT = 200) and amber paywall notice.</p>
+        <div class="actions">
+          <a class="btn" href="./tirzepatide-news-check/index.html">Open Guide (EN)</a>
+          <a class="btn" lang="zh-Hans" href="./tirzepatide-news-check/index.html?locale=zh-Hans">简体中文</a>
+          <a class="btn" lang="ms" href="./tirzepatide-news-check/index.html?locale=ms">Bahasa Melayu</a>
+          <a class="btn" lang="ar" dir="rtl" href="./tirzepatide-news-check/index.html?locale=ar">العربية</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="./tirzepatide-news-check/handout.html">A4 QR Handout (EN)</a>
+          <a class="btn btn-secondary" lang="zh-Hans" href="./tirzepatide-news-check/handout_zh-Hans.html">A4 简体中文</a>
+          <a class="btn btn-secondary" lang="ms" href="./tirzepatide-news-check/handout_ms.html">A4 Melayu</a>
+          <a class="btn btn-secondary" lang="ar" dir="rtl" href="./tirzepatide-news-check/handout_ar.html">A4 العربية</a>
+        </div>
+      </article>
+
+      <article
+        class="guide-card"
+        data-study-type="preclinical_animal_or_cell"
+        data-access="abstract_only"
+        data-languages="en zh-Hans ms ar"
+        data-review-status="ai_draft"
+      >
+        <div class="badge-row">
+          <span class="badge">Preclinical Lab Study (0 Patients)</span>
+          <span class="badge badge-amber">Abstract Only (Paywalled)</span>
+          <span class="badge">Narrated 16:9 MP4s</span>
+          <span class="badge">AI Draft</span>
+        </div>
+        <h2>How Hormone Care Triggers Iron-Linked Cell Death in Prostate Lab Models</h2>
+        <p class="meta">Source: PubMed PMID 43165685 (Science, 2026) · Preclinical laboratory study (0 human patients) · Includes NIH funding extraction, preclinical hype warning, 12-beat storyboard, and 4-locale narrated MP4 + WebVTT explainers.</p>
+        <div class="actions">
+          <a class="btn" href="./prostate-ferroptosis/index.html">Open Guide (EN)</a>
+          <a class="btn" lang="zh-Hans" href="./prostate-ferroptosis/index.html?locale=zh-Hans">简体中文</a>
+          <a class="btn" lang="ms" href="./prostate-ferroptosis/index.html?locale=ms">Bahasa Melayu</a>
+          <a class="btn" lang="ar" dir="rtl" href="./prostate-ferroptosis/index.html?locale=ar">العربية</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="./prostate-ferroptosis/handout.html">A4 QR Handout (EN)</a>
+          <a class="btn btn-secondary" lang="zh-Hans" href="./prostate-ferroptosis/handout_zh-Hans.html">A4 简体中文</a>
+          <a class="btn btn-secondary" lang="ms" href="./prostate-ferroptosis/handout_ms.html">A4 Melayu</a>
+          <a class="btn btn-secondary" lang="ar" dir="rtl" href="./prostate-ferroptosis/handout_ar.html">A4 العربية</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="./prostate-ferroptosis/video/story_en.mp4">MP4 (EN)</a>
+          <a class="btn btn-secondary" lang="zh-Hans" href="./prostate-ferroptosis/video/story_zh-Hans.mp4">MP4 (简体中文)</a>
+          <a class="btn btn-secondary" lang="ms" href="./prostate-ferroptosis/video/story_ms.mp4">MP4 (MS)</a>
+          <a class="btn btn-secondary" lang="ar" dir="rtl" href="./prostate-ferroptosis/video/story_ar.mp4">MP4 (AR)</a>
+        </div>
+      </article>
     </section>
 
     <footer>
-      <p class="meta">Educational plain-language summaries only — not personal medical advice. Always consult your clinician before changing any medicine.</p>
+      <p class="meta">Educational plain-language summaries only — not personal medical advice. Always consult your clinician before starting, stopping, or changing any medicine.</p>
     </footer>
   </main>
+  <script src="./library.js"></script>
 </body>
 </html>

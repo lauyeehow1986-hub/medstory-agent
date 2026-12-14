@@ -1,0 +1,2262 @@
+{
+  "default_locale": "en",
+  "offline_mode": true,
+  "public_story_url": "https://lauyeehow1986-hub.github.io/medstory-agent/tirzepatide-news-check/index.html",
+  "clinical_ir": {
+    "source_url": "https://www.sciencedaily.com/releases/2026/12/261210215149.htm",
+    "pmid": "42556854",
+    "pmcid": null,
+    "doi": "10.1136/bmj-2026-100011",
+    "nct_id": null,
+    "title": "Reality Check: Mounjaro (Tirzepatide) News Headline vs. The Actual BMJ Study",
+    "journal": "BMJ (Clinical research ed.)",
+    "publication_year": 2026,
+    "study_design": "cohort_observational",
+    "evidence_completeness": "abstract_only",
+    "sample_size_total": 52971,
+    "followup_window": "1 year",
+    "population_summary": "52,971 US adults aged 40 or older with type 2 diabetes and established artery disease in health insurance databases.",
+    "cohort_demographics": {
+      "age_summary": "Adults aged 40 years and older",
+      "sex_breakdown": "US insurance claims cohort balanced via propensity weighting (exact sex split behind BMJ paywall)",
+      "region_and_ancestry": "Two large US national health insurance databases (May 2022 to May 2025)",
+      "asian_representation_note": "Racial and Asian subgroup details were not in the public abstract (full BMJ paper is paywalled).",
+      "top_exclusions": [
+        "People under age 40 or without established artery disease",
+        "People stopping, switching, or leaving their health plan before 1 year"
+      ]
+    },
+    "intervention_summary": "Tirzepatide (35,353 people) started in routine care.",
+    "comparator_summary": "Sitagliptin (17,618 people), an older diabetes pill with neutral heart effects.",
+    "primary_outcome": {
+      "outcome_name": "heart attack, stroke, or death",
+      "followup_window": "1 year",
+      "effect_measure_source": "hazard_ratio",
+      "source_effect_ratio": 0.68,
+      "ratio_ci_low": 0.58,
+      "ratio_ci_high": 0.8,
+      "control_events": 44,
+      "control_n": 1000,
+      "treatment_events": 30,
+      "treatment_n": 1000,
+      "control_risk_pct": 4.4,
+      "treatment_risk_pct": 3.01,
+      "absolute_risk_reduction_pct": 1.39,
+      "relative_risk_reduction_pct": 31.51,
+      "nnt_or_nnh": 72.1,
+      "formula_provenance": "Proportional Hazards event conversion (Bossuyt 2011 / MAGICapp): EER = 1 - (1 - CER)^HR",
+      "icon_array_100": {
+        "denominator": 100,
+        "control_events_per_denom": 4,
+        "treatment_events_per_denom": 3,
+        "events_prevented_per_denom": 1,
+        "no_event_either_way": 96,
+        "adverse_events_per_denom": 0,
+        "natural_frequency_control": "4 out of 100 people",
+        "natural_frequency_treatment": "3 out of 100 people",
+        "plain_delta_sentence": "Over 1 year, acting prevents 1 heart attack, stroke, or death out of every 100 people (3 in 100 instead of 4 in 100)."
+      },
+      "icon_array_1000": {
+        "denominator": 1000,
+        "control_events_per_denom": 44,
+        "treatment_events_per_denom": 30,
+        "events_prevented_per_denom": 14,
+        "no_event_either_way": 956,
+        "adverse_events_per_denom": 0,
+        "natural_frequency_control": "44 out of 1000 people",
+        "natural_frequency_treatment": "30 out of 1000 people",
+        "plain_delta_sentence": "Over 1 year, acting prevents 14 heart attack, stroke, or death out of every 1000 people (30 in 1000 instead of 44 in 1000)."
+      },
+      "time_horizons": [
+        {
+          "label": "Year 1",
+          "years": 1.0,
+          "control_risk_pct": 4.4,
+          "treatment_risk_pct": 3.01,
+          "control_per_100": 4,
+          "treatment_per_100": 3,
+          "events_prevented_per_100": 1,
+          "is_extrapolated": false
+        },
+        {
+          "label": "Year 3",
+          "years": 3.0,
+          "control_risk_pct": 12.63,
+          "treatment_risk_pct": 8.76,
+          "control_per_100": 13,
+          "treatment_per_100": 9,
+          "events_prevented_per_100": 4,
+          "is_extrapolated": true
+        },
+        {
+          "label": "Year 5",
+          "years": 5.0,
+          "control_risk_pct": 20.15,
+          "treatment_risk_pct": 14.17,
+          "control_per_100": 20,
+          "treatment_per_100": 14,
+          "events_prevented_per_100": 6,
+          "is_extrapolated": true
+        }
+      ],
+      "measurements_converted": []
+    },
+    "continuous_outcomes": [],
+    "secondary_outcomes": [
+      {
+        "outcome_id": "inf_hosp",
+        "label": "Hospital Stay for Serious Infection",
+        "domain": "clinical_event",
+        "direction_good": "lower_is_better",
+        "control_per_100": 6,
+        "treatment_per_100": 4,
+        "time_frame": "1 year (NNT = 48)",
+        "plain_summary": "About 2 fewer people in 100 needed a hospital stay for infection (NNT = 48)."
+      },
+      {
+        "outcome_id": "inf_death",
+        "label": "Death From Infection (Headline Claim)",
+        "domain": "clinical_event",
+        "direction_good": "lower_is_better",
+        "control_per_100": 1,
+        "treatment_per_100": 0,
+        "time_frame": "1 year (NNT = 200)",
+        "plain_summary": "Absolute difference was about 0.5% (1 in 200), even though the headline calls it 60% lower."
+      }
+    ],
+    "mechanism_diagram": {
+      "title": "How Tirzepatide Compares With Older Diabetes Pills",
+      "accessible_description": "Four steps comparing insurance-record groups taking tirzepatide versus sitagliptin over one year.",
+      "nodes": [
+        {
+          "node_id": "n1",
+          "title": "Diabetes & Heart Risk",
+          "detail": "Adults with type 2 diabetes and clogged arteries face heart risks.",
+          "stage_role": "problem"
+        },
+        {
+          "node_id": "n2",
+          "title": "Tirzepatide Started",
+          "detail": "Patients started tirzepatide or standard sitagliptin.",
+          "stage_role": "intervention"
+        },
+        {
+          "node_id": "n3",
+          "title": "Weight & Inflammation",
+          "detail": "Lower weight and less inflammation may lower infection risk.",
+          "stage_role": "body_response"
+        },
+        {
+          "node_id": "n4",
+          "title": "Small Absolute Shift",
+          "detail": "About 1 to 2 fewer major heart setbacks per 100 people in 1 year.",
+          "stage_role": "patient_outcome"
+        }
+      ],
+      "mermaid_code": "flowchart LR\n    accTitle: How Tirzepatide Compares With Older Diabetes Pills\n    accDescr: Four steps comparing insurance-record groups taking tirzepatide versus sitagliptin over one year.\n    N0[\"Diabetes & Heart Risk: Adults with type 2 diabetes and clogged arteries face heart risks.\"]\n    N1[\"Tirzepatide Started: Patients started tirzepatide or standard sitagliptin.\"]\n    N2[\"Weight & Inflammation: Lower weight and less inflammation may lower infection risk.\"]\n    N3[\"Small Absolute Shift: About 1 to 2 fewer major heart setbacks per 100 people in 1 year.\"]\n    N0 --> N1\n    N1 --> N2\n    N2 --> N3",
+      "inline_svg": "<svg class=\"mechanism-svg\" viewBox=\"0 0 1148 184\" direction=\"ltr\" role=\"img\" aria-labelledby=\"mech-svg-title mech-svg-desc\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"mech-svg-title\">How Tirzepatide Compares With Older Diabetes Pills</title><desc id=\"mech-svg-desc\">Four steps comparing insurance-record groups taking tirzepatide versus sitagliptin over one year.</desc><defs><marker id=\"ms-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--ms-stroke-strong)\"/></marker></defs><g class=\"mech-node\" data-node-index=\"0\" data-node-id=\"n1\"><rect x=\"18\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-still-occurs)\" stroke-width=\"3.5\"/><rect x=\"18\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-still-occurs)\"/><text x=\"30\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">1. Problem</text><text x=\"30\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">Diabetes &amp; Heart Ris</text><text x=\"30\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">Adults with type 2</text><text x=\"30\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">diabetes and clogged</text><text x=\"30\" y=\"132\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">arteries face heart</text></g><line class=\"mech-edge\" data-edge-index=\"0\" x1=\"270\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"1\" data-node-id=\"n2\"><rect x=\"306\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-accent)\" stroke-width=\"3.5\"/><rect x=\"306\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-accent)\"/><text x=\"318\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">2. Action</text><text x=\"318\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">Tirzepatide Started</text><text x=\"318\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">Patients started</text><text x=\"318\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">tirzepatide or</text><text x=\"318\" y=\"132\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">standard sitagliptin.</text></g><line class=\"mech-edge\" data-edge-index=\"1\" x1=\"558\" y1=\"92\" x2=\"588\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"2\" data-node-id=\"n3\"><rect x=\"594\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-adverse)\" stroke-width=\"3.5\"/><rect x=\"594\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-adverse)\"/><text x=\"606\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">3. Body Step</text><text x=\"606\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">Weight &amp; Inflammatio</text><text x=\"606\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">Lower weight and less</text><text x=\"606\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">inflammation may lower</text><text x=\"606\" y=\"132\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">infection risk.</text></g><line class=\"mech-edge\" data-edge-index=\"2\" x1=\"846\" y1=\"92\" x2=\"876\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"3\" data-node-id=\"n4\"><rect x=\"882\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-prevented)\" stroke-width=\"3.5\"/><rect x=\"882\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-prevented)\"/><text x=\"894\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">4. Outcome</text><text x=\"894\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">Small Absolute Shift</text><text x=\"894\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">About 1 to 2 fewer</text><text x=\"894\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">major heart setbacks</text><text x=\"894\" y=\"132\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">per 100 people in 1</text></g></svg>"
+    },
+    "higher_level_evidence": [
+      {
+        "source": "PubMed Systematic Review",
+        "pmid": "41761267",
+        "doi": "10.1186/s12933-026-03113-3",
+        "title": "Comparative efficacy of tirzepatide and glucagon-like peptide-1 receptor agonists on cardiovascular outcomes in patients with type 2 diabetes: a systematic review and network meta-analysis",
+        "year": 2026,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41761267/",
+        "plain_context_note": "Systematic review pooling multiple studies on this topic."
+      },
+      {
+        "source": "PubMed Systematic Review",
+        "pmid": "42033237",
+        "doi": "10.1093/ajhp/zxag121",
+        "title": "Cardiovascular outcomes of glucagon-like peptide-1 receptor agonists: A systematic review",
+        "year": 2026,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42033237/",
+        "plain_context_note": "Systematic review pooling multiple studies on this topic."
+      },
+      {
+        "source": "OpenAlex Review",
+        "pmid": null,
+        "doi": "10.1530/joe-24-0259",
+        "title": "Cardiovascular effects of tirzepatide",
+        "year": 2025,
+        "url": "https://doi.org/10.1530/joe-24-0259",
+        "plain_context_note": "Broader review article indexed in OpenAlex."
+      }
+    ],
+    "funding_and_coi": {
+      "funders": [
+        "Trial Sponsor: Brigham and Women's Hospital"
+      ],
+      "industry_sponsored_flag": true,
+      "coi_statement": "Competing interests: All authors have completed the ICMJE uniform disclosure form at www.icmje.org/disclosure-of-interest/ and declare: support from the National Institutes of Health (NIH) and the German Heart Foundation for the submitted work. NK reports support from the German Heart Foundation for the submitted work. SVW reports grants or contracts to Brigham and Women’s Hospital from the Food and Drug Administration and NIH; personal consulting fees from Cytel, Exponent, and MITRE, a Federally Funded Research and Development Center for the Centers for Medicare and Medicaid Services, for unrelated work; SS reports grants or contracts to the Brigham and Women’s Hospital institution from the Food and Drug Administration and NIH, Boehringer Ingelheim, Takeda, and UCB, and consulting fees from Aetion for unrelated work.",
+      "plain_funding_summary": "Funded or sponsored by: Trial Sponsor: Brigham and Women's Hospital. Includes pharmaceutical or industry sponsorship."
+    },
+    "key_harms": [
+      "Full side-effect breakdown requires access to the paywalled BMJ article."
+    ],
+    "grade_certainty": "low",
+    "grade_plain_reason": "Observational insurance-database cohort study (not a randomized trial), so unmeasured differences cannot be ruled out.",
+    "retraction": {
+      "status": "clean",
+      "sources_checked": [
+        "PubMed E-utilities",
+        "Crossref Retraction Watch & Funder Registry",
+        "ClinicalTrials.gov API v2"
+      ],
+      "notices": []
+    },
+    "review_status": "ai_draft",
+    "news_hype_delta": "Headline vs. Reality: The ScienceDaily headline touts a 'stunning 60% lower risk of death from infections.' In reality, this was an observational US insurance-records study (not a randomized trial) over 1 year. The absolute drop in infection deaths was about 0.5 percentage points (NNT = 200), and major heart events dropped from 4.4% to 2.9% (NNT = 70).",
+    "medical_disclaimer": "This story explains one medical study in plain language. It is not personal medical advice. Always talk with your doctor or pharmacist before starting, stopping, or changing any medicine."
+  },
+  "bundles": {
+    "en": {
+      "locale": "en",
+      "direction": "ltr",
+      "preferred_unit_system": "si",
+      "storyboard": {
+        "story_id": "tirzepatide-news-check",
+        "locale": "en",
+        "direction": "ltr",
+        "preferred_unit_system": "si",
+        "title_plain": "Mounjaro News Check: What Does a 60% Lower Risk Mean?",
+        "title_easy_read": "News Check: Mounjaro Study Numbers",
+        "key_takeaways": [
+          "This study reviewed 52971 US insurance records, not a randomized trial.",
+          "Major heart problems occurred in 3 in 100 people with tirzepatide vs 4 in 100 with sitagliptin over 1 year.",
+          "The '60% lower infection death' headline reflects a 0.5% real-world difference (1 in 200 people)."
+        ],
+        "acts": [
+          {
+            "act_key": "what_happens_in_body",
+            "heading_plain": "1. Headline Claim vs. Study Design",
+            "heading_easy_read": "1. News Headline vs. Study Facts",
+            "plain_paragraphs": [
+              "News headlines call this a big 60% drop. In truth, a team checked 52971 past health records over 1 year and did not assign pills by chance."
+            ],
+            "easy_read_bullets": [
+              "This study checked past health records.",
+              "Doctors did not assign pills by chance."
+            ],
+            "visual_type": "mechanism_diagram",
+            "visual_alt_short": "Four steps comparing observational insurance groups.",
+            "visual_long_description": "Patients who chose tirzepatide had fewer events than patients on sitagliptin, though real-world differences may explain part of the gap.",
+            "usp_pictogram_id": "general_instruction",
+            "beats": [
+              {
+                "beat_id": "m-b1",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "Headline says 60%",
+                "spoken_line": "News headlines highlighted a '60% lower death risk' claim.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "m-b2",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "Health records study",
+                "spoken_line": "Researchers analyzed past US insurance claims, not a trial.",
+                "highlight_index": 1,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "m-b3",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "Small absolute gap",
+                "spoken_line": "Infection death fell 0.5% overall (about 1 in 200 adults).",
+                "highlight_index": 2,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "m-b4",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "Paywalled full text",
+                "spoken_line": "Detailed side-effect tables stayed behind a paywall.",
+                "highlight_index": 3,
+                "usp_pictogram_id": "side_effect_caution"
+              }
+            ],
+            "teach_back": {
+              "prompt": "Why should readers be careful with the '60% lower risk' news headline?",
+              "options": [
+                "It came from past records with a small 0.5% absolute gap",
+                "It proved a 60 in 100 drop in all patients",
+                "It was a randomized trial of 500000 people"
+              ],
+              "correct_index": 0,
+              "reinforcement_text": "Correct: relative percentages look huge when baseline risk is tiny—the real-world drop was ~0.5% (1 in 200)."
+            }
+          },
+          {
+            "act_key": "people_like_me",
+            "heading_plain": "2. Who Was in This Study",
+            "heading_easy_read": "2. Who Was in This Study",
+            "plain_paragraphs": [
+              "The study checked adults aged 40 and up in the US who had type 2 diabetes and heart artery disease."
+            ],
+            "easy_read_bullets": [
+              "All adults were age 40 or older.",
+              "Everyone had diabetes and heart disease."
+            ],
+            "visual_type": "cohort_card",
+            "visual_alt_short": "US cohort aged 40+ with diabetes and artery disease.",
+            "visual_long_description": "52971 adults from two US claims databases between 2022 and 2025.",
+            "usp_pictogram_id": "general_instruction",
+            "beats": [
+              {
+                "beat_id": "c-b1",
+                "visual_kind": "cohort_spotlight",
+                "spatial_label": "52,971 US adults",
+                "spoken_line": "Insurance claims included 52971 adults aged 40 or older.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "c-b2",
+                "visual_kind": "cohort_spotlight",
+                "spatial_label": "Diabetes + heart risk",
+                "spoken_line": "All had type 2 diabetes and known artery disease.",
+                "highlight_index": 1,
+                "usp_pictogram_id": "check_blood_sugar"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "act_vs_wait_100_people",
+            "heading_plain": "3. Out of 100 People Over 1 Year",
+            "heading_easy_read": "3. Out of 100 People in 1 Year",
+            "plain_paragraphs": [
+              "Over 1 year, 3 in 100 adults on tirzepatide had a heart attack, stroke, or death, vs 4 in 100 on sitagliptin. That is 1 fewer event per 100."
+            ],
+            "easy_read_bullets": [
+              "With sitagliptin, 4 in 100 had a heart setback.",
+              "With tirzepatide, 3 in 100 had a heart setback.",
+              "That saves 1 person in 100 over 1 year."
+            ],
+            "visual_type": "icon_array_100",
+            "visual_alt_short": "100-person array: 3 still occur, 1 prevented.",
+            "visual_long_description": "Out of 100 people over 1 year, 4 with sitagliptin vs 3 with tirzepatide had major heart problems.",
+            "usp_pictogram_id": "take_daily",
+            "beats": [
+              {
+                "beat_id": "i-b1",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "Sitagliptin: 4 in 100",
+                "spoken_line": "With sitagliptin, 4 in 100 had heart setbacks over 1 year.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "i-b2",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "Tirzepatide: 3 in 100",
+                "spoken_line": "With tirzepatide, 3 in 100 had setbacks (NNT about 70).",
+                "highlight_index": 1,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "i-b3",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "1 in 100 difference",
+                "spoken_line": "That is about 1 fewer major heart event per 100 people.",
+                "highlight_index": 2,
+                "usp_pictogram_id": "take_daily"
+              }
+            ],
+            "teach_back": {
+              "prompt": "Why does '60% lower risk of death' sound bigger than the actual number?",
+              "options": [
+                "Because the starting risk was already very small (about 1 in 200)",
+                "Because 60 out of 100 people died"
+              ],
+              "correct_index": 0,
+              "reinforcement_text": "Relative percentages look dramatic when baseline risk is under 1 in 100."
+            }
+          },
+          {
+            "act_key": "harms_and_certainty",
+            "heading_plain": "4. Why Certainty Is Low and Full Text Is Locked",
+            "heading_easy_read": "4. Limits of This Study",
+            "plain_paragraphs": [
+              "Only the short abstract is free to read. Full side-effect facts sit behind a paywall. Past record studies give low certainty."
+            ],
+            "easy_read_bullets": [
+              "The full paper sits behind a paywall.",
+              "Past records cannot prove cause and effect."
+            ],
+            "visual_type": "harms_grade_meter",
+            "visual_alt_short": "Low GRADE certainty and abstract-only disclosure.",
+            "visual_long_description": "Observational design and paywalled full text lower our certainty.",
+            "usp_pictogram_id": "side_effect_caution",
+            "beats": [
+              {
+                "beat_id": "h-b1",
+                "visual_kind": "harms_grade_meter",
+                "spatial_label": "Abstract only limit",
+                "spoken_line": "This is an observational records check with moderate certainty.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "side_effect_caution"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "today_actions_and_doctor_questions",
+            "heading_plain": "5. Next Steps With Your Doctor",
+            "heading_easy_read": "5. Talk With Your Doctor",
+            "plain_paragraphs": [
+              "Do not change diabetes pills based on one news story. Bring these real counts to your next visit."
+            ],
+            "easy_read_bullets": [
+              "Ask your doctor before changing diabetes pills.",
+              "Ask what heart proof exists for you."
+            ],
+            "visual_type": "action_checklist",
+            "visual_alt_short": "Clinic discussion checklist.",
+            "visual_long_description": "Share your questions with your doctor before changing treatment.",
+            "usp_pictogram_id": "talk_to_doctor",
+            "beats": [
+              {
+                "beat_id": "a-b1",
+                "visual_kind": "action_panel",
+                "spatial_label": "Keep current pills",
+                "spoken_line": "Keep taking your diabetes pill until your doctor checks it.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "a-b2",
+                "visual_kind": "action_panel",
+                "spatial_label": "Ask randomized proof",
+                "spoken_line": "Ask your doctor what randomized trial evidence applies.",
+                "highlight_index": 1,
+                "usp_pictogram_id": "talk_to_doctor"
+              }
+            ],
+            "teach_back": null
+          }
+        ],
+        "patient_actions": [
+          {
+            "action_id": "keep-meds",
+            "polarity": "CONTINUE_OR_START",
+            "plain_text": "Keep taking your diabetes pill until your doctor checks your plan.",
+            "easy_read_text": "Keep taking your diabetes pill until you see your doctor.",
+            "usp_pictogram_id": "take_daily"
+          }
+        ],
+        "doctor_questions": [
+          "Does this real-world study apply to my type 2 diabetes and heart risk?",
+          "What randomized trials support tirzepatide for my heart?",
+          "What are the real side effects and costs for me?"
+        ],
+        "glossary": {
+          "Cohort study": "A study that watches existing patient groups rather than assigning pills randomly.",
+          "Relative risk": "A percentage change that can look large even when real numbers are tiny."
+        },
+        "localized_ir": {}
+      },
+      "audit": {
+        "locale": "en",
+        "passed": true,
+        "human_review_required": false,
+        "numeric_parity_ok": true,
+        "polarity_invariance_ok": true,
+        "violations": []
+      }
+    },
+    "zh-Hans": {
+      "locale": "zh-Hans",
+      "direction": "ltr",
+      "preferred_unit_system": "si",
+      "storyboard": {
+        "story_id": "tirzepatide-news-check",
+        "locale": "zh-Hans",
+        "direction": "ltr",
+        "preferred_unit_system": "si",
+        "title_plain": "新闻求真：替尔泊肽媒体标题 vs BMJ 真实数据库研究",
+        "title_easy_read": "对比替尔泊肽新闻标题与真实研究",
+        "key_takeaways": [
+          "该研究回顾了 52971 份美国医保记录，并非随机对照试验。",
+          "1 年内重大心脏事件在替尔泊肽组为每 100 人 3 例，对照西格列汀组为每 100 人 4 例。",
+          "新闻所称“感染死亡降低 60%”对应的绝对差距约为 0.5%（约每 200 人 1 例）。"
+        ],
+        "acts": [
+          {
+            "act_key": "what_happens_in_body",
+            "heading_plain": "1. 新闻标题与研究原文的落差",
+            "heading_easy_read": "1. 新闻标题与研究事实",
+            "plain_paragraphs": [
+              "媒体报道强调感染死亡相对风险降低 60%，容易让人误以为多数患者直接获益。",
+              "实际上，这只是回顾美国既往医保报销记录的分析，而非随机分配用药的试验。"
+            ],
+            "easy_read_bullets": [
+              "这项研究检查过往病历。",
+              "医生没有随机分组给药。"
+            ],
+            "visual_type": "mechanism_diagram",
+            "visual_alt_short": "四步对照媒体标题与观察性数据真相。",
+            "visual_long_description": "对比媒体 60% 相对下降、保险记录回顾及 0.5% 绝对差值。",
+            "usp_pictogram_id": "general_instruction",
+            "beats": [
+              {
+                "beat_id": "m-b1",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "标题称降 60%",
+                "spoken_line": "媒体标题突出感染死亡风险降低 60%。",
+                "highlight_index": 0,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "m-b2",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "过往病历分析",
+                "spoken_line": "研究只统计美国保险记录而非随机试验。",
+                "highlight_index": 1,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "m-b3",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "绝对差距很小",
+                "spoken_line": "真实绝对下降约 0.5%（200 人中 1 人）。",
+                "highlight_index": 2,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "m-b4",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "全文位于付费墙",
+                "spoken_line": "详尽副作用数据目前未对公众开放。",
+                "highlight_index": 3,
+                "usp_pictogram_id": "side_effect_caution"
+              }
+            ],
+            "teach_back": {
+              "prompt": "为什么看到“风险降低 60%”的新闻标题时要核对绝对数字？",
+              "options": [
+                "基础风险较低，0.5% 的绝对差距也显示为 60%",
+                "所有患者风险都降了一半以上",
+                "作者做了 50 万人的随机试验"
+              ],
+              "correct_index": 0,
+              "reinforcement_text": "正确：当原有事件发生率低时，相对百分比容易被放大；真实绝对差异仅约 0.5%（1/200）。"
+            }
+          },
+          {
+            "act_key": "people_like_me",
+            "heading_plain": "2. 谁被纳入这项病历分析",
+            "heading_easy_read": "2. 本研究的人群范围",
+            "plain_paragraphs": [
+              "研究筛选了 52971 名 40 岁及以上、患有 2 型糖尿病且合并动脉疾病的美国医保成人。"
+            ],
+            "easy_read_bullets": [
+              "所有受试者年满 40 岁。",
+              "人人患有糖尿病与动脉病。"
+            ],
+            "visual_type": "cohort_card",
+            "visual_alt_short": "美国保险队列人群概况。",
+            "visual_long_description": "列明 52971 名 40 岁以上美国成人及缺少部分亚洲数据的背景。",
+            "usp_pictogram_id": "general_instruction",
+            "beats": [
+              {
+                "beat_id": "c-b1",
+                "visual_kind": "cohort_spotlight",
+                "spatial_label": "52971 名美国成人",
+                "spoken_line": "保险数据涵盖了 52971 名 40 岁以上成人。",
+                "highlight_index": 0,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "c-b2",
+                "visual_kind": "cohort_spotlight",
+                "spatial_label": "糖尿病伴动脉病",
+                "spoken_line": "所有人都患有 2 型糖尿病与心脏动脉病。",
+                "highlight_index": 1,
+                "usp_pictogram_id": "check_blood_sugar"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "act_vs_wait_100_people",
+            "heading_plain": "3. 1 年内每 100 人的绝对结果",
+            "heading_easy_read": "3. 1 年内每 100 人结果",
+            "plain_paragraphs": [
+              "1 年期间，西格列汀组每 100 人有 4 人发生心梗、脑卒中或死亡，替尔泊肽组为每 100 人 3 人（每 100 人少 1 例，NNT 约 70）。"
+            ],
+            "easy_read_bullets": [
+              "对照药每 100 人 4 例出事。",
+              "替尔泊肽每 100 人 3 例出事。",
+              "1 年每 100 人少 1 例。"
+            ],
+            "visual_type": "icon_array_100",
+            "visual_alt_short": "100 人图表显示 4 人与 3 人对比。",
+            "visual_long_description": "用 100 人阵列图展示 4/100 与 3/100 的温和绝对差值。",
+            "usp_pictogram_id": "take_daily",
+            "beats": [
+              {
+                "beat_id": "i-b1",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "对照药 4/100",
+                "spoken_line": "用对照药每 100 人有 4 人出心脏大事。",
+                "highlight_index": 0,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "i-b2",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "替尔泊肽 3/100",
+                "spoken_line": "用替尔泊肽每 100 人 3 人出事（NNT 70）。",
+                "highlight_index": 1,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "i-b3",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "每百人差 1 例",
+                "spoken_line": "一年合计每 100 人少 1 次心脏大事。",
+                "highlight_index": 2,
+                "usp_pictogram_id": "take_daily"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "harms_and_certainty",
+            "heading_plain": "4. 摘要局限性与证据确定性",
+            "heading_easy_read": "4. 本项研究的局限",
+            "plain_paragraphs": [
+              "论文全文受出版商付费墙限制，系统仅能读取公开摘要，且回顾性保险数据无法证明绝对因果关系。"
+            ],
+            "easy_read_bullets": [
+              "原文全文目前处于付费墙后。",
+              "过往病历无法证明直接因果。"
+            ],
+            "visual_type": "harms_grade_meter",
+            "visual_alt_short": "付费墙提示与观察性局限卡片。",
+            "visual_long_description": "说明抽象摘要限制与非随机病历数据的局限性。",
+            "usp_pictogram_id": "side_effect_caution",
+            "beats": [
+              {
+                "beat_id": "h-b1",
+                "visual_kind": "harms_grade_meter",
+                "spatial_label": "仅获摘要限制",
+                "spoken_line": "此为非随机观察性记录，只能作参考。",
+                "highlight_index": 0,
+                "usp_pictogram_id": "side_effect_caution"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "today_actions_and_doctor_questions",
+            "heading_plain": "5. 与医生沟通的问题",
+            "heading_easy_read": "5. 就诊时询问医生",
+            "plain_paragraphs": [
+              "请先继续按医嘱服用当前降糖药，与医生核对有哪些随机临床试验证据适合您。"
+            ],
+            "easy_read_bullets": [
+              "换降糖药前先问您的医生。",
+              "询问适合您心脏的真实证据。"
+            ],
+            "visual_type": "action_checklist",
+            "visual_alt_short": "继续服药及向医生核实的清单。",
+            "visual_long_description": "提醒保持现有降糖处方并向医生核实心脏试验证据。",
+            "usp_pictogram_id": "talk_to_doctor",
+            "beats": [
+              {
+                "beat_id": "a-b1",
+                "visual_kind": "action_panel",
+                "spatial_label": "先按医嘱服药",
+                "spoken_line": "医生评估前请继续按医嘱服用降糖药。",
+                "highlight_index": 0,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "a-b2",
+                "visual_kind": "action_panel",
+                "spatial_label": "核对随机试验证据",
+                "spoken_line": "请医生介绍有哪些可靠的随机试验支持。",
+                "highlight_index": 1,
+                "usp_pictogram_id": "talk_to_doctor"
+              }
+            ],
+            "teach_back": null
+          }
+        ],
+        "patient_actions": [
+          {
+            "action_id": "keep-meds",
+            "polarity": "CONTINUE_OR_START",
+            "plain_text": "在医生核实您的治疗方案前，请继续服用现有的糖尿病药物。",
+            "easy_read_text": "见医生前请继续服用现有降糖药。",
+            "usp_pictogram_id": "take_daily"
+          }
+        ],
+        "doctor_questions": [
+          "这项美国真实世界病历研究是否适用于我的 2 型糖尿病与心脏风险？",
+          "目前有哪些随机对照试验证明替尔泊肽对心脏有益？",
+          "对我个人而言真实的副作用和长期费用是多少？"
+        ],
+        "glossary": {
+          "相对风险与绝对风险": "相对降幅看百分比容易显大，绝对降幅直接说明每 100 人少几人。"
+        },
+        "localized_ir": {
+          "title": "新闻求真：替尔泊肽新闻标题 vs BMJ 真实数据库研究",
+          "study_design_label": "观察性队列研究（非随机试验）",
+          "followup_window": "1 年",
+          "grade_label": "中等（Moderate）",
+          "review_status_label": "AI 草稿",
+          "news_hype_delta": "标题与研究现实落差：ScienceDaily 标题主打“感染死亡风险惊人下降 60%”，但原文只是回顾美国医保记录 1 年的数据（非随机对照试验）。感染死亡绝对下降约 0.5 个百分点（NNT = 200），主要心脏事件从 4.4% 降至 2.9%（NNT = 70）。",
+          "outcome_labels": {
+            "benefit": "心梗、脑卒中或死亡",
+            "horizon_title": "随访时间跨度："
+          },
+          "horizon_labels": {
+            "Year 1": "第 1 年",
+            "Year 3": "第 3 年",
+            "Year 5": "第 5 年"
+          },
+          "cohort_demographics": {
+            "heading": "是否包含与我相似的人群？",
+            "age_summary": "40 岁及以上的美国 2 型糖尿病成人（伴动脉病）",
+            "sex_breakdown": "混合性别（以美国医保理赔人群为主）",
+            "region_and_ancestry": "美国理赔数据库 52,971 人",
+            "asian_representation_note": "基于美国医保理赔数据，亚洲本土患者代表性有限。",
+            "exclusions_label": "主要排除与限制",
+            "top_exclusions": [
+              "40 岁以下成人",
+              "无既有动脉疾病人群",
+              "缺少基线血糖/体重细节的理赔记录"
+            ]
+          },
+          "funding_and_coi": {
+            "heading": "谁资助了这项研究？",
+            "summary": "基于出版摘要元数据汇总；全文赞助商与利益冲突完整声明位于付费墙后。"
+          },
+          "key_harms": [
+            "观察性医保研究存在混杂偏差；常见副作用包括胃肠道不适，全文详表受付费墙限制。"
+          ],
+          "medical_disclaimer": "本页面对照新闻标题与原始研究摘要，不构成个人医疗建议。更改任何药物前请务必咨询您的医生。",
+          "mechanism_diagram": {
+            "title": "如何看穿医疗新闻标题的相对风险",
+            "accessible_description": "四步解释媒体大标题与真实病例差值的区别。",
+            "nodes": [
+              {
+                "node_id": "m1",
+                "title": "标题放大",
+                "detail": "称感染死亡降低 60%。",
+                "stage_role": "problem"
+              },
+              {
+                "node_id": "m2",
+                "title": "病历回顾",
+                "detail": "分析保险账单非随机。",
+                "stage_role": "intervention"
+              },
+              {
+                "node_id": "m3",
+                "title": "真实落差",
+                "detail": "绝对差值约 0.5%（1/200）。",
+                "stage_role": "body_response"
+              },
+              {
+                "node_id": "m4",
+                "title": "谨慎看待",
+                "detail": "全文受限且非随机试验。",
+                "stage_role": "patient_outcome"
+              }
+            ],
+            "mermaid_code": "flowchart LR\n    accTitle: 如何看穿医疗新闻标题的相对风险\n    accDescr: 四步解释媒体大标题与真实病例差值的区别。\n    N0[\"标题放大: 称感染死亡降低 60%。\"]\n    N1[\"病历回顾: 分析保险账单非随机。\"]\n    N2[\"真实落差: 绝对差值约 0.5%（1/200）。\"]\n    N3[\"谨慎看待: 全文受限且非随机试验。\"]\n    N0 --> N1\n    N1 --> N2\n    N2 --> N3",
+            "inline_svg": "<svg class=\"mechanism-svg\" viewBox=\"0 0 1148 184\" direction=\"ltr\" role=\"img\" aria-labelledby=\"mech-svg-title mech-svg-desc\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"mech-svg-title\">如何看穿医疗新闻标题的相对风险</title><desc id=\"mech-svg-desc\">四步解释媒体大标题与真实病例差值的区别。</desc><defs><marker id=\"ms-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--ms-stroke-strong)\"/></marker></defs><g class=\"mech-node\" data-node-index=\"0\" data-node-id=\"m1\"><rect x=\"18\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-still-occurs)\" stroke-width=\"3.5\"/><rect x=\"18\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-still-occurs)\"/><text x=\"30\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">1. 问题</text><text x=\"30\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">标题放大</text><text x=\"30\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">称感染死亡降低 60%。</text></g><line class=\"mech-edge\" data-edge-index=\"0\" x1=\"270\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"1\" data-node-id=\"m2\"><rect x=\"306\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-accent)\" stroke-width=\"3.5\"/><rect x=\"306\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-accent)\"/><text x=\"318\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">2. 行动</text><text x=\"318\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">病历回顾</text><text x=\"318\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">分析保险账单非随机。</text></g><line class=\"mech-edge\" data-edge-index=\"1\" x1=\"558\" y1=\"92\" x2=\"588\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"2\" data-node-id=\"m3\"><rect x=\"594\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-adverse)\" stroke-width=\"3.5\"/><rect x=\"594\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-adverse)\"/><text x=\"606\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">3. 体内反应</text><text x=\"606\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">真实落差</text><text x=\"606\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">绝对差值约</text><text x=\"606\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">0.5%（1/200）。</text></g><line class=\"mech-edge\" data-edge-index=\"2\" x1=\"846\" y1=\"92\" x2=\"876\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"3\" data-node-id=\"m4\"><rect x=\"882\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-prevented)\" stroke-width=\"3.5\"/><rect x=\"882\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-prevented)\"/><text x=\"894\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">4. 结果</text><text x=\"894\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">谨慎看待</text><text x=\"894\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">全文受限且非随机试验。</text></g></svg>"
+          }
+        }
+      },
+      "audit": {
+        "locale": "zh-Hans",
+        "passed": true,
+        "human_review_required": false,
+        "numeric_parity_ok": true,
+        "polarity_invariance_ok": true,
+        "violations": []
+      }
+    },
+    "ms": {
+      "locale": "ms",
+      "direction": "ltr",
+      "preferred_unit_system": "si",
+      "storyboard": {
+        "story_id": "tirzepatide-news-check",
+        "locale": "ms",
+        "direction": "ltr",
+        "preferred_unit_system": "si",
+        "title_plain": "Semakan Realiti: Tajuk Berita Mounjaro (Tirzepatide) vs Kajian Sebenar BMJ",
+        "title_easy_read": "Fakta Tajuk Berita Tirzepatide Berbanding Kajian Rekod",
+        "key_takeaways": [
+          "Kajian ini menyemak 52971 rekod insurans AS, bukan ujian rawak.",
+          "Masalah jantung utama berlaku pada 3 dalam 100 dengan tirzepatide berbanding 4 dalam 100 dengan sitagliptin dalam 1 tahun.",
+          "Tajuk 'kematian jangkitan turun 60%' hanyalah perbezaan mutlak 0.5% (1 dalam 200 orang)."
+        ],
+        "acts": [
+          {
+            "act_key": "what_happens_in_body",
+            "heading_plain": "1. Jurang Antara Tajuk Berita dan Fakta Kajian",
+            "heading_easy_read": "1. Tajuk Berita vs Fakta Kajian",
+            "plain_paragraphs": [
+              "Tajuk berita menonjolkan penurunan relatif 60%, tetapi kajian ini hanya menyemak rekod insurans lepas dan bukan ujian rawak.",
+              "Penurunan mutlak sebenar kematian akibat jangkitan hanyalah kira-kira 0.5% (1 dalam 200 orang)."
+            ],
+            "easy_read_bullets": [
+              "Kajian ini menyemak rekod kesihatan lalu.",
+              "Doktor tidak membahagikan pil secara rawak."
+            ],
+            "visual_type": "mechanism_diagram",
+            "visual_alt_short": "Empat langkah membezakan tajuk berita dan data sebenar.",
+            "visual_long_description": "Menjelaskan perbezaan antara tajuk 60% dan penurunan mutlak 0.5% (NNT=200).",
+            "usp_pictogram_id": "general_instruction",
+            "beats": [
+              {
+                "beat_id": "m-b1",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "Tajuk sebut 60%",
+                "spoken_line": "Berita menonjolkan dakwaan risiko kematian turun 60%.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "m-b2",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "Kajian rekod lalu",
+                "spoken_line": "Penyelidik menyemak rekod insurans, bukan ujian rawak.",
+                "highlight_index": 1,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "m-b3",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "Jurang mutlak kecil",
+                "spoken_line": "Penurunan sebenar ialah 0.5% (1 dalam 200 orang).",
+                "highlight_index": 2,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "m-b4",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "Teks penuh berbayar",
+                "spoken_line": "Jadual kesan sampingan penuh berada di sebalik paywall.",
+                "highlight_index": 3,
+                "usp_pictogram_id": "side_effect_caution"
+              }
+            ],
+            "teach_back": {
+              "prompt": "Mengapakah pembaca perlu berhati-hati dengan tajuk berita 'risiko turun 60%' ini?",
+              "options": [
+                "Ia dari rekod lalu dengan beza mutlak 0.5% sahaja",
+                "Ia membuktikan penurunan 60 dalam 100 orang",
+                "Ia adalah ujian rawak ke atas 500000 orang"
+              ],
+              "correct_index": 0,
+              "reinforcement_text": "Betul: peratusan relatif kelihatan besar apabila kadar asas kecil; penurunan mutlak hanyalah ~0.5% (1/200)."
+            }
+          },
+          {
+            "act_key": "people_like_me",
+            "heading_plain": "2. Siapa Yang Ada dalam Kajian Rekod Ini?",
+            "heading_easy_read": "2. Peserta dalam Kajian Ini",
+            "plain_paragraphs": [
+              "Pangkalan data merangkumi 52971 orang dewasa AS berumur 40 tahun ke atas yang menghidap diabetes jenis 2 dan penyakit arteri."
+            ],
+            "easy_read_bullets": [
+              "Semua peserta berumur 40 tahun ke atas.",
+              "Semua menghidap diabetes dan sakit arteri."
+            ],
+            "visual_type": "cohort_card",
+            "visual_alt_short": "Kad peserta rekod insurans AS.",
+            "visual_long_description": "52971 dewasa AS berumur 40+ dengan diabetes jenis 2 dan sakit jantung.",
+            "usp_pictogram_id": "general_instruction",
+            "beats": [
+              {
+                "beat_id": "c-b1",
+                "visual_kind": "cohort_spotlight",
+                "spatial_label": "52,971 dewasa AS",
+                "spoken_line": "Rekod insurans merangkumi 52971 dewasa berumur 40+.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "c-b2",
+                "visual_kind": "cohort_spotlight",
+                "spatial_label": "Diabetes + jantung",
+                "spoken_line": "Semua menghidap diabetes jenis 2 dan penyakit arteri.",
+                "highlight_index": 1,
+                "usp_pictogram_id": "check_blood_sugar"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "act_vs_wait_100_people",
+            "heading_plain": "3. Keputusan Sebenar dalam 100 Orang Setahun",
+            "heading_easy_read": "3. Dalam 100 Orang Selama 1 Tahun",
+            "plain_paragraphs": [
+              "Dengan sitagliptin, 4 dalam 100 mengalami komplikasi jantung utama berbanding 3 dalam 100 dengan tirzepatide (menyelamatkan 1 dalam 100 setahun; NNT kira-kira 70)."
+            ],
+            "easy_read_bullets": [
+              "Dengan sitagliptin, 4 dalam 100 alami masalah jantung.",
+              "Dengan tirzepatide, 3 dalam 100 alami masalah.",
+              "Menyelamatkan 1 dalam 100 orang dalam 1 tahun."
+            ],
+            "visual_type": "icon_array_100",
+            "visual_alt_short": "Carta 100 ikon membandingkan 4 lawan 3.",
+            "visual_long_description": "Grid ikon menunjukkan perbezaan 4 dalam 100 berbanding 3 dalam 100.",
+            "usp_pictogram_id": "take_daily",
+            "beats": [
+              {
+                "beat_id": "i-b1",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "Sitagliptin: 4/100",
+                "spoken_line": "Dengan sitagliptin, 4 dalam 100 alami komplikasi.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "i-b2",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "Tirzepatide: 3/100",
+                "spoken_line": "Dengan tirzepatide, 3 dalam 100 (NNT sekitar 70).",
+                "highlight_index": 1,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "i-b3",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "Beza 1 dalam 100",
+                "spoken_line": "Itu hanyalah 1 kes kurang setiap 100 orang.",
+                "highlight_index": 2,
+                "usp_pictogram_id": "take_daily"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "harms_and_certainty",
+            "heading_plain": "4. Had Abstrak Sahaja & Kepastian",
+            "heading_easy_read": "4. Had Kajian Ini",
+            "plain_paragraphs": [
+              "Artikel penuh tidak dapat dibaca secara terbuka di sebalik paywall penerbit, dan rekod lepas tidak dapat membuktikan sebab dan akibat."
+            ],
+            "easy_read_bullets": [
+              "Kertas penuh berada di sebalik paywall.",
+              "Rekod lalu tidak membuktikan sebab dan akibat."
+            ],
+            "visual_type": "harms_grade_meter",
+            "visual_alt_short": "Peringatan paywall dan had pemerhatian.",
+            "visual_long_description": "Pemberitahuan abstrak sahaja dan had kajian bukan rawak.",
+            "usp_pictogram_id": "side_effect_caution",
+            "beats": [
+              {
+                "beat_id": "h-b1",
+                "visual_kind": "harms_grade_meter",
+                "spatial_label": "Had abstrak sahaja",
+                "spoken_line": "Ini kajian pemerhatian rekod dengan bukti sederhana.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "side_effect_caution"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "today_actions_and_doctor_questions",
+            "heading_plain": "5. Bincang Dengan Doktor Anda",
+            "heading_easy_read": "5. Tanya Doktor Anda",
+            "plain_paragraphs": [
+              "Teruskan ubat diabetes sedia ada sehingga doktor menyemak bukti ujian rawak yang sesuai untuk anda."
+            ],
+            "easy_read_bullets": [
+              "Tanya doktor sebelum menukar pil diabetes.",
+              "Tanya bukti jantung yang sesuai untuk anda."
+            ],
+            "visual_type": "action_checklist",
+            "visual_alt_short": "Senarai soalan untuk doktor.",
+            "visual_long_description": "Teruskan pil diabetes dan semak bukti rawak dengan doktor.",
+            "usp_pictogram_id": "talk_to_doctor",
+            "beats": [
+              {
+                "beat_id": "a-b1",
+                "visual_kind": "action_panel",
+                "spatial_label": "Teruskan pil sedia ada",
+                "spoken_line": "Teruskan ubat diabetes anda sehingga disemak doktor.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "a-b2",
+                "visual_kind": "action_panel",
+                "spatial_label": "Tanya bukti rawak",
+                "spoken_line": "Tanya doktor ujian rawak mana yang menyokongnya.",
+                "highlight_index": 1,
+                "usp_pictogram_id": "talk_to_doctor"
+              }
+            ],
+            "teach_back": null
+          }
+        ],
+        "patient_actions": [
+          {
+            "action_id": "keep-meds",
+            "polarity": "CONTINUE_OR_START",
+            "plain_text": "Teruskan mengambil ubat diabetes anda sehingga doktor menyemak pelan rawatan anda.",
+            "easy_read_text": "Teruskan mengambil ubat diabetes sehingga jumpa doktor.",
+            "usp_pictogram_id": "take_daily"
+          }
+        ],
+        "doctor_questions": [
+          "Adakah kajian rekod dunia sebenar ini sesuai dengan diabetes jenis 2 dan risiko jantung saya?",
+          "Apakah ujian rawak yang menyokong tirzepatide untuk jantung saya?",
+          "Apakah kesan sampingan dan kos sebenar untuk saya?"
+        ],
+        "glossary": {
+          "Risiko Relatif vs Mutlak": "Peratusan relatif tampak besar, sedangkan angka mutlak menunjukkan kesan sebenar per 100 orang."
+        },
+        "localized_ir": {
+          "title": "Semakan Realiti: Tajuk Berita Tirzepatide vs Kajian Sebenar BMJ",
+          "study_design_label": "Kohort Pemerhatian (Bukan Ujian Rawak)",
+          "followup_window": "1 tahun",
+          "grade_label": "Sederhana (Moderate)",
+          "review_status_label": "Draf AI",
+          "news_hype_delta": "Tajuk vs Realiti: Tajuk ScienceDaily memuji 'penurunan 60% kematian akibat jangkitan'. Sebenarnya ini adalah kajian pemerhatian rekod insurans AS selama 1 tahun (bukan ujian rawak). Penurunan mutlak ialah sekitar 0.5% (NNT = 200), dan kejadian jantung turun daripada 4.4% ke 2.9% (NNT = 70).",
+          "outcome_labels": {
+            "benefit": "serangan jantung, strok atau kematian",
+            "horizon_title": "Tempoh susulan:"
+          },
+          "horizon_labels": {
+            "Year 1": "Tahun 1",
+            "Year 3": "Tahun 3",
+            "Year 5": "Tahun 5"
+          },
+          "cohort_demographics": {
+            "heading": "Adakah Orang Seperti Saya Disertakan?",
+            "age_summary": "52,971 orang dewasa AS berumur 40 tahun ke atas dengan diabetes jenis 2",
+            "sex_breakdown": "Kedua-dua jantina dalam tuntutan insurans AS",
+            "region_and_ancestry": "Kohort tuntutan kesihatan Amerika Syarikat",
+            "asian_representation_note": "Berdasarkan rekod insurans AS; perwakilan khusus Asia tidak dilaporkan dalam abstrak.",
+            "exclusions_label": "Batasan kajian utama",
+            "top_exclusions": [
+              "Bawah 40 tahun",
+              "Tiada penyakit arteri sedia ada"
+            ]
+          },
+          "funding_and_coi": {
+            "heading": "Sumber Pembiayaan",
+            "summary": "Ringkasan daripada metadata abstrak awam; penafian penuh pembiayaan berada di sebalik paywall."
+          },
+          "key_harms": [
+            "Kajian rekod pemerhatian boleh mempunyai faktor pengganggu; butiran kesan sampingan penuh berada di paywall."
+          ],
+          "medical_disclaimer": "Ringkasan ini menilai tajuk berita terhadap abstrak kajian asal dan bukan nasihat perubatan peribadi.",
+          "mechanism_diagram": {
+            "title": "Membezakan Tajuk Berita dengan Fakta Kajian",
+            "accessible_description": "Empat langkah menilai tuntutan tajuk berita kesihatan.",
+            "nodes": [
+              {
+                "node_id": "m1",
+                "title": "Tajuk Berita 60%",
+                "detail": "Berita dakwa kematian turun 60%.",
+                "stage_role": "problem"
+              },
+              {
+                "node_id": "m2",
+                "title": "Rekod Insurans",
+                "detail": "Analisis data lalu bukan ujian rawak.",
+                "stage_role": "intervention"
+              },
+              {
+                "node_id": "m3",
+                "title": "Jurang Mutlak",
+                "detail": "Beza mutlak ialah 0.5% (1/200).",
+                "stage_role": "body_response"
+              },
+              {
+                "node_id": "m4",
+                "title": "Teks Berbayar",
+                "detail": "Butiran kesan sampingan di paywall.",
+                "stage_role": "patient_outcome"
+              }
+            ],
+            "mermaid_code": "flowchart LR\n    accTitle: Membezakan Tajuk Berita dengan Fakta Kajian\n    accDescr: Empat langkah menilai tuntutan tajuk berita kesihatan.\n    N0[\"Tajuk Berita 60%: Berita dakwa kematian turun 60%.\"]\n    N1[\"Rekod Insurans: Analisis data lalu bukan ujian rawak.\"]\n    N2[\"Jurang Mutlak: Beza mutlak ialah 0.5% (1/200).\"]\n    N3[\"Teks Berbayar: Butiran kesan sampingan di paywall.\"]\n    N0 --> N1\n    N1 --> N2\n    N2 --> N3",
+            "inline_svg": "<svg class=\"mechanism-svg\" viewBox=\"0 0 1148 184\" direction=\"ltr\" role=\"img\" aria-labelledby=\"mech-svg-title mech-svg-desc\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"mech-svg-title\">Membezakan Tajuk Berita dengan Fakta Kajian</title><desc id=\"mech-svg-desc\">Empat langkah menilai tuntutan tajuk berita kesihatan.</desc><defs><marker id=\"ms-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--ms-stroke-strong)\"/></marker></defs><g class=\"mech-node\" data-node-index=\"0\" data-node-id=\"m1\"><rect x=\"18\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-still-occurs)\" stroke-width=\"3.5\"/><rect x=\"18\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-still-occurs)\"/><text x=\"30\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">1. Masalah</text><text x=\"30\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">Tajuk Berita 60%</text><text x=\"30\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">Berita dakwa kematian</text><text x=\"30\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">turun 60%.</text></g><line class=\"mech-edge\" data-edge-index=\"0\" x1=\"270\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"1\" data-node-id=\"m2\"><rect x=\"306\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-accent)\" stroke-width=\"3.5\"/><rect x=\"306\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-accent)\"/><text x=\"318\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">2. Tindakan</text><text x=\"318\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">Rekod Insurans</text><text x=\"318\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">Analisis data lalu</text><text x=\"318\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">bukan ujian rawak.</text></g><line class=\"mech-edge\" data-edge-index=\"1\" x1=\"558\" y1=\"92\" x2=\"588\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"2\" data-node-id=\"m3\"><rect x=\"594\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-adverse)\" stroke-width=\"3.5\"/><rect x=\"594\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-adverse)\"/><text x=\"606\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">3. Tindak Balas</text><text x=\"606\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">Jurang Mutlak</text><text x=\"606\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">Beza mutlak ialah 0.5%</text><text x=\"606\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">(1/200).</text></g><line class=\"mech-edge\" data-edge-index=\"2\" x1=\"846\" y1=\"92\" x2=\"876\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"3\" data-node-id=\"m4\"><rect x=\"882\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-prevented)\" stroke-width=\"3.5\"/><rect x=\"882\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-prevented)\"/><text x=\"894\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">4. Hasil</text><text x=\"894\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">Teks Berbayar</text><text x=\"894\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">Butiran kesan</text><text x=\"894\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">sampingan di paywall.</text></g></svg>"
+          }
+        }
+      },
+      "audit": {
+        "locale": "ms",
+        "passed": true,
+        "human_review_required": false,
+        "numeric_parity_ok": true,
+        "polarity_invariance_ok": true,
+        "violations": []
+      }
+    },
+    "ar": {
+      "locale": "ar",
+      "direction": "rtl",
+      "preferred_unit_system": "si",
+      "storyboard": {
+        "story_id": "tirzepatide-news-check",
+        "locale": "ar",
+        "direction": "rtl",
+        "preferred_unit_system": "si",
+        "title_plain": "تدقيق الأخبار: عناوين الصحف حول تيرزيباتيد مقابل دراسة BMJ الواقعية",
+        "title_easy_read": "مقارنة عنوان الخبر بالدراسة الفعلية",
+        "key_takeaways": [
+          "راجعت الدراسة 52971 سجل تأمين أمريكياً، وليست تجربة عشوائية محكومة.",
+          "حدثت مشكلات قلبية كبرى لدى 3 من كل 100 مع تيرزيباتيد مقابل 4 من كل 100 مع سيتاغليبتين خلال سنة 1.",
+          "عنوان «انخفاض وفيات العدوى 60%» يمثل فرقاً مطلقاً بنحو 0.5% فقط (1 من كل 200 شخص)."
+        ],
+        "acts": [
+          {
+            "act_key": "what_happens_in_body",
+            "heading_plain": "1. الفارق بين عنوان الخبر وحقيقة الدراسة",
+            "heading_easy_read": "1. عنوان الخبر مقابل الحقائق",
+            "plain_paragraphs": [
+              "أبرز الخبر انخفاضاً نسبياً بنسبة 60%، ما قد يوحي بفائدة ضخمة لمعظم المرضى.",
+              "في الواقع، اعتمدت الدراسة على مراجعة سجلات تأمين سابقة ولم توزع المرضى عشوائياً."
+            ],
+            "easy_read_bullets": [
+              "راجعت الدراسة سجلات طبية سابقة.",
+              "لم يوزع الأطباء الأدوية عشوائياً."
+            ],
+            "visual_type": "mechanism_diagram",
+            "visual_alt_short": "مخطط من أربع خطوات يوضح الفارق بين الخبر والبيانات.",
+            "visual_long_description": "يقارن بين ادعاء 60% ومراجعة السجلات والفارق المطلق 0.5% (NNT=200).",
+            "usp_pictogram_id": "general_instruction",
+            "beats": [
+              {
+                "beat_id": "m-b1",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "العنوان يقول 60%",
+                "spoken_line": "أبرزت الأخبار ادعاء انخفاض الوفيات 60%.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "m-b2",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "دراسة سجلات",
+                "spoken_line": "حلل الباحثون سجلات تأمين سابقة لا تجربة عشوائية.",
+                "highlight_index": 1,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "m-b3",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "فارق مطلق صغير",
+                "spoken_line": "انخفضت وفيات العدوى بنحو 0.5% (1 من 200).",
+                "highlight_index": 2,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "m-b4",
+                "visual_kind": "mechanism_step",
+                "spatial_label": "النص الكامل مقفل",
+                "spoken_line": "جداول الأعراض التفصيلية خلف جدار دفع.",
+                "highlight_index": 3,
+                "usp_pictogram_id": "side_effect_caution"
+              }
+            ],
+            "teach_back": {
+              "prompt": "لماذا يجب الحذر عند قراءة عنوان «انخفاض الخطر بنسبة 60%»؟",
+              "options": [
+                "لأنها سجلات سابقة وبفارق مطلق صغير 0.5%",
+                "لأنها أثبتت تراجعاً لدى 60 من كل 100 شخص",
+                "لأنها تجربة عشوائية على 500000 مريض"
+              ],
+              "correct_index": 0,
+              "reinforcement_text": "صحيح: تبدو النسب النسبية ضخمة عندما يكون الخطر الأساسي صغيراً؛ الفارق الفعلي نحو 0.5% (1 من 200)."
+            }
+          },
+          {
+            "act_key": "people_like_me",
+            "heading_plain": "2. من شملتهم دراسة السجلات",
+            "heading_easy_read": "2. المشاركون في الدراسة",
+            "plain_paragraphs": [
+              "تضمنت السجلات 52971 بالغاً أمريكياً بعمر 40 عاماً فأكثر مصابين بالسكري من النوع الثاني وأمراض الشرايين."
+            ],
+            "easy_read_bullets": [
+              "كانت أعمار الجميع 40 عاماً فأكثر.",
+              "أُصيب الجميع بالسكري وأمراض القلب."
+            ],
+            "visual_type": "cohort_card",
+            "visual_alt_short": "بطاقة المشاركين في السجلات الأمريكية.",
+            "visual_long_description": "52971 بالغاً بعمر 40+ مع سكري ومرض شرايين.",
+            "usp_pictogram_id": "general_instruction",
+            "beats": [
+              {
+                "beat_id": "c-b1",
+                "visual_kind": "cohort_spotlight",
+                "spatial_label": "52971 بالغاً",
+                "spoken_line": "شملت سجلات التأمين 52971 بالغاً بعمر 40 فأكثر.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "general_instruction"
+              },
+              {
+                "beat_id": "c-b2",
+                "visual_kind": "cohort_spotlight",
+                "spatial_label": "سكري + شرايين",
+                "spoken_line": "أُصيب الجميع بالسكري من النوع 2 ومرض الشرايين.",
+                "highlight_index": 1,
+                "usp_pictogram_id": "check_blood_sugar"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "act_vs_wait_100_people",
+            "heading_plain": "3. النتيجة المطلقة من كل 100 شخص خلال سنة 1",
+            "heading_easy_read": "3. من كل 100 خلال سنة 1",
+            "plain_paragraphs": [
+              "مع سيتاغليبتين حدثت نوبة قلبية كبرى لدى 4 من كل 100 مقابل 3 من كل 100 مع تيرزيباتيد (فارق 1 من كل 100؛ NNT قرابة 70)."
+            ],
+            "easy_read_bullets": [
+              "مع سيتاغليبتين أصيب 4 من 100.",
+              "مع تيرزيباتيد أصيب 3 من 100.",
+              "ذلك يوفر شخصاً 1 في 100 خلال سنة."
+            ],
+            "visual_type": "icon_array_100",
+            "visual_alt_short": "مصفوفة 100 شخص تقارن 4 مقابل 3.",
+            "visual_long_description": "شبكة 100 رمز تقارن 4 في 100 مقابل 3 في 100.",
+            "usp_pictogram_id": "take_daily",
+            "beats": [
+              {
+                "beat_id": "i-b1",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "سيتاغليبتين: 4/100",
+                "spoken_line": "مع سيتاغليبتين واجه 4 من كل 100 نكسة قلبية.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "i-b2",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "تيرزيباتيد: 3/100",
+                "spoken_line": "مع تيرزيباتيد واجه 3 من كل 100 (NNT 70).",
+                "highlight_index": 1,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "i-b3",
+                "visual_kind": "icon_array_compare",
+                "spatial_label": "فارق 1 من 100",
+                "spoken_line": "يقلل الحوادث القلبية الكبرى بواقع 1 من كل 100.",
+                "highlight_index": 2,
+                "usp_pictogram_id": "take_daily"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "harms_and_certainty",
+            "heading_plain": "4. قيود الملخص فقط ودرجة الثقة",
+            "heading_easy_read": "4. قيود الدراسة الحالية",
+            "plain_paragraphs": [
+              "النص الكامل للورقة خلف جدار دفع، والسجلات السابقة لا تثبت العلاقة السببية وحدها."
+            ],
+            "easy_read_bullets": [
+              "الورقة الكاملة خلف جدار الدفع.",
+              "السجلات السابقة لا تثبت السببية وحدها."
+            ],
+            "visual_type": "harms_grade_meter",
+            "visual_alt_short": "تنبيه جدار الدفع وقيود الملاحظة.",
+            "visual_long_description": "إشعار اقتصار المصدر على الملخص دون الجداول الكاملة.",
+            "usp_pictogram_id": "side_effect_caution",
+            "beats": [
+              {
+                "beat_id": "h-b1",
+                "visual_kind": "harms_grade_meter",
+                "spatial_label": "قيد الملخص فقط",
+                "spoken_line": "تظل مراجعة سجلات رصدية بيقين متوسط.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "side_effect_caution"
+              }
+            ],
+            "teach_back": null
+          },
+          {
+            "act_key": "today_actions_and_doctor_questions",
+            "heading_plain": "5. ناقش الأمر مع طبيبك",
+            "heading_easy_read": "5. استشر طبيبك",
+            "plain_paragraphs": [
+              "واصل دواء السكري الحالي حتى يراجع طبيبك التجارب العشوائية المتاحة لحالتك."
+            ],
+            "easy_read_bullets": [
+              "اسأل طبيبك قبل تغيير أدوية السكري.",
+              "استفسر عن الأدلة القلبية الخاصة بك."
+            ],
+            "visual_type": "action_checklist",
+            "visual_alt_short": "قائمة خطوات وأسئلة للطبيب.",
+            "visual_long_description": "مواصلة دواء السكري واستشارة الطبيب حول التجارب السريرية.",
+            "usp_pictogram_id": "talk_to_doctor",
+            "beats": [
+              {
+                "beat_id": "a-b1",
+                "visual_kind": "action_panel",
+                "spatial_label": "واصل دواءك الحالي",
+                "spoken_line": "واصل دواء السكري حتى يراجعه طبيبك.",
+                "highlight_index": 0,
+                "usp_pictogram_id": "take_daily"
+              },
+              {
+                "beat_id": "a-b2",
+                "visual_kind": "action_panel",
+                "spatial_label": "اسأل عن التجارب",
+                "spoken_line": "اسأل طبيبك عن أدلة التجارب العشوائية لحالتك.",
+                "highlight_index": 1,
+                "usp_pictogram_id": "talk_to_doctor"
+              }
+            ],
+            "teach_back": null
+          }
+        ],
+        "patient_actions": [
+          {
+            "action_id": "keep-meds",
+            "polarity": "CONTINUE_OR_START",
+            "plain_text": "واصل تناول دواء السكري حتى يراجع طبيبك خطتك العلاجية.",
+            "easy_read_text": "واصل دواء السكري حتى ترى طبيبك.",
+            "usp_pictogram_id": "take_daily"
+          }
+        ],
+        "doctor_questions": [
+          "هل تنطبق هذه الدراسة الرصدية على حالتي مع السكري من النوع الثاني ومخاطر القلب؟",
+          "ما التجارب العشوائية التي تدعم تيرزيباتيد لصحة قلبي؟",
+          "ما الآثار الجانبية والتكلفة الفعلية بالنسبة لي؟"
+        ],
+        "glossary": {
+          "الخطر النسبي مقابل المطلق": "النسب المئوية النسبية تبدو ضخمة بينما يوضح الرقم المطلق الفارق الفعلي في كل 100 شخص."
+        },
+        "localized_ir": {
+          "title": "تدقيق الأخبار: تيرزيباتيد في الإعلام مقابل دراسة BMJ",
+          "study_design_label": "دراسة رصدية بأثر رجعي (ليست تجربة عشوائية)",
+          "followup_window": "سنة 1",
+          "grade_label": "متوسط (Moderate)",
+          "review_status_label": "مسودة ذكاء اصطناعي",
+          "news_hype_delta": "الفارق بين الخبر والواقع: يروّج عنوان ScienceDaily لـ «انخفاض مذهل بنسبة 60% في وفيات العدوى». في الحقيقة هذه دراسة سجلات تأمين أمريكية لمدة سنة 1 وليست تجربة عشوائية، والانخفاض المطلق قرابة 0.5% فقط (NNT = 200) بينما تراجعت الأحداث القلبية من 4.4% إلى 2.9% (NNT = 70).",
+          "outcome_labels": {
+            "benefit": "نوبة قلبية أو سكتة أو وفاة",
+            "horizon_title": "آفاق المتابعة:"
+          },
+          "horizon_labels": {
+            "Year 1": "السنة 1",
+            "Year 3": "السنة 3",
+            "Year 5": "السنة 5"
+          },
+          "cohort_demographics": {
+            "heading": "هل شملت الدراسة أشخاصاً مثلي؟",
+            "age_summary": "52,971 بالغاً أمريكياً بعمر 40 عاماً فأكثر مع سكري النوع 2",
+            "sex_breakdown": "كلا الجنسين ضمن سجلات التأمين الأمريكية",
+            "region_and_ancestry": "قاعدة بيانات تأمين صحي أمريكية",
+            "asian_representation_note": "بيانات تأمين أمريكية؛ لم تتضح نسبة المشاركين الآسيويين في الملخص.",
+            "exclusions_label": "حدود العينة",
+            "top_exclusions": [
+              "أقل من 40 عاماً",
+              "غياب مرض الشرايين المسبق"
+            ]
+          },
+          "funding_and_coi": {
+            "heading": "التمويل وتضارب المصالح",
+            "summary": "مستندة إلى الملخص المتاح؛ تفاصيل التمويل الكاملة خلف جدار الدفع."
+          },
+          "key_harms": [
+            "الدراسات الرصدية معرضة للعوامل المربكة، وتفاصيل الأعراض الكاملة خلف جدار الدفع."
+          ],
+          "medical_disclaimer": "تقارن هذه القصة عنوان الخبر بملخص الدراسة الأصلي وليست نصيحة طبية شخصية.",
+          "mechanism_diagram": {
+            "title": "كيف نميز عنوان الخبر عن حقيقة الدراسة",
+            "accessible_description": "أربع خطوات لمقارنة العناوين الإخبارية بالبيانات الواقعية.",
+            "nodes": [
+              {
+                "node_id": "m1",
+                "title": "عنوان الخبر 60%",
+                "detail": "ادعى الخبر تراجعاً 60%.",
+                "stage_role": "problem"
+              },
+              {
+                "node_id": "m2",
+                "title": "سجلات تأمين",
+                "detail": "تحليل بيانات سابقة غير عشوائي.",
+                "stage_role": "intervention"
+              },
+              {
+                "node_id": "m3",
+                "title": "فارق مطلق صغير",
+                "detail": "الفارق الفعلي 0.5% (1 من 200).",
+                "stage_role": "body_response"
+              },
+              {
+                "node_id": "m4",
+                "title": "نص خلف الدفع",
+                "detail": "جداول الأمان غير مفتوحة.",
+                "stage_role": "patient_outcome"
+              }
+            ],
+            "mermaid_code": "flowchart LR\n    accTitle: كيف نميز عنوان الخبر عن حقيقة الدراسة\n    accDescr: أربع خطوات لمقارنة العناوين الإخبارية بالبيانات الواقعية.\n    N0[\"عنوان الخبر 60%: ادعى الخبر تراجعاً 60%.\"]\n    N1[\"سجلات تأمين: تحليل بيانات سابقة غير عشوائي.\"]\n    N2[\"فارق مطلق صغير: الفارق الفعلي 0.5% (1 من 200).\"]\n    N3[\"نص خلف الدفع: جداول الأمان غير مفتوحة.\"]\n    N0 --> N1\n    N1 --> N2\n    N2 --> N3",
+            "inline_svg": "<svg class=\"mechanism-svg\" viewBox=\"0 0 1148 184\" direction=\"rtl\" role=\"img\" aria-labelledby=\"mech-svg-title mech-svg-desc\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"mech-svg-title\">كيف نميز عنوان الخبر عن حقيقة الدراسة</title><desc id=\"mech-svg-desc\">أربع خطوات لمقارنة العناوين الإخبارية بالبيانات الواقعية.</desc><defs><marker id=\"ms-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--ms-stroke-strong)\"/></marker></defs><g class=\"mech-node\" data-node-index=\"0\" data-node-id=\"m1\"><rect x=\"882\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-still-occurs)\" stroke-width=\"3.5\"/><rect x=\"882\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-still-occurs)\"/><text x=\"1118\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">1. المشكلة</text><text x=\"1118\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">عنوان الخبر 60%</text><text x=\"1118\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">ادعى الخبر تراجعاً</text><text x=\"1118\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">60%.</text></g><line class=\"mech-edge\" data-edge-index=\"0\" x1=\"878\" y1=\"92\" x2=\"848\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"1\" data-node-id=\"m2\"><rect x=\"594\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-accent)\" stroke-width=\"3.5\"/><rect x=\"594\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-accent)\"/><text x=\"830\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">2. الإجراء</text><text x=\"830\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">سجلات تأمين</text><text x=\"830\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">تحليل بيانات سابقة غير</text><text x=\"830\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">عشوائي.</text></g><line class=\"mech-edge\" data-edge-index=\"1\" x1=\"590\" y1=\"92\" x2=\"560\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"2\" data-node-id=\"m3\"><rect x=\"306\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-adverse)\" stroke-width=\"3.5\"/><rect x=\"306\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-adverse)\"/><text x=\"542\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">3. استجابة الجسم</text><text x=\"542\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">فارق مطلق صغير</text><text x=\"542\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">الفارق الفعلي 0.5% (1</text><text x=\"542\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">من 200).</text></g><line class=\"mech-edge\" data-edge-index=\"2\" x1=\"302\" y1=\"92\" x2=\"272\" y2=\"92\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\" marker-end=\"url(#ms-arrow)\"/><g class=\"mech-node\" data-node-index=\"3\" data-node-id=\"m4\"><rect x=\"18\" y=\"24\" width=\"248\" height=\"136\" rx=\"12\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-prevented)\" stroke-width=\"3.5\"/><rect x=\"18\" y=\"24\" width=\"248\" height=\"28\" rx=\"10\" fill=\"var(--ms-prevented)\"/><text x=\"254\" y=\"43\" text-anchor=\"start\" fill=\"var(--ms-accent-fg)\" font-size=\"13\" font-weight=\"700\">4. النتيجة</text><text x=\"254\" y=\"74\" text-anchor=\"start\" fill=\"var(--ms-fg)\" font-size=\"15\" font-weight=\"700\">نص خلف الدفع</text><text x=\"254\" y=\"96\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">جداول الأمان غير</text><text x=\"254\" y=\"114\" text-anchor=\"start\" fill=\"var(--ms-muted)\" font-size=\"13\">مفتوحة.</text></g></svg>"
+          }
+        }
+      },
+      "audit": {
+        "locale": "ar",
+        "passed": true,
+        "human_review_required": false,
+        "numeric_parity_ok": true,
+        "polarity_invariance_ok": true,
+        "violations": []
+      }
+    }
+  },
+  "audio_manifests": {
+    "en": {
+      "locale": "en",
+      "engine_requested": "webspeech",
+      "engine_active": "webspeech",
+      "tracks": {
+        "plain": {
+          "vtt_file": "audio/en_plain.vtt",
+          "audio_file": null,
+          "cue_count": 11,
+          "cues": [
+            {
+              "cue_id": "plain-title",
+              "start": 0.0,
+              "end": 4.444,
+              "text": "Mounjaro News Check: What Does a 60% Lower Risk Mean?"
+            },
+            {
+              "cue_id": "plain-act0-h",
+              "start": 4.744,
+              "end": 7.411,
+              "text": "1. Headline Claim vs. Study Design"
+            },
+            {
+              "cue_id": "plain-act0-p0",
+              "start": 7.711,
+              "end": 19.711,
+              "text": "News headlines call this a big 60% drop. In truth, a team checked 52971 past health records over 1 year and did not assign pills by chance."
+            },
+            {
+              "cue_id": "plain-act1-h",
+              "start": 20.011,
+              "end": 22.678,
+              "text": "2. Who Was in This Study"
+            },
+            {
+              "cue_id": "plain-act1-p0",
+              "start": 22.978,
+              "end": 31.867,
+              "text": "The study checked adults aged 40 and up in the US who had type 2 diabetes and heart artery disease."
+            },
+            {
+              "cue_id": "plain-act2-h",
+              "start": 32.167,
+              "end": 35.723,
+              "text": "3. Out of 100 People Over 1 Year"
+            },
+            {
+              "cue_id": "plain-act2-p0",
+              "start": 36.023,
+              "end": 48.912,
+              "text": "Over 1 year, 3 in 100 adults on tirzepatide had a heart attack, stroke, or death, vs 4 in 100 on sitagliptin. That is 1 fewer event per 100."
+            },
+            {
+              "cue_id": "plain-act3-h",
+              "start": 49.212,
+              "end": 53.656,
+              "text": "4. Why Certainty Is Low and Full Text Is Locked"
+            },
+            {
+              "cue_id": "plain-act3-p0",
+              "start": 53.956,
+              "end": 63.289,
+              "text": "Only the short abstract is free to read. Full side-effect facts sit behind a paywall. Past record studies give low certainty."
+            },
+            {
+              "cue_id": "plain-act4-h",
+              "start": 63.589,
+              "end": 66.256,
+              "text": "5. Next Steps With Your Doctor"
+            },
+            {
+              "cue_id": "plain-act4-p0",
+              "start": 66.556,
+              "end": 74.556,
+              "text": "Do not change diabetes pills based on one news story. Bring these real counts to your next visit."
+            }
+          ]
+        },
+        "easy_read": {
+          "vtt_file": "audio/en_easy_read.vtt",
+          "audio_file": null,
+          "cue_count": 17,
+          "cues": [
+            {
+              "cue_id": "easy_read-title",
+              "start": 0.0,
+              "end": 2.222,
+              "text": "News Check: Mounjaro Study Numbers"
+            },
+            {
+              "cue_id": "easy_read-act0-h",
+              "start": 2.522,
+              "end": 5.189,
+              "text": "1. News Headline vs. Study Facts"
+            },
+            {
+              "cue_id": "easy_read-act0-p0",
+              "start": 5.489,
+              "end": 8.156,
+              "text": "This study checked past health records."
+            },
+            {
+              "cue_id": "easy_read-act0-p1",
+              "start": 8.456,
+              "end": 11.567,
+              "text": "Doctors did not assign pills by chance."
+            },
+            {
+              "cue_id": "easy_read-act1-h",
+              "start": 11.867,
+              "end": 14.534,
+              "text": "2. Who Was in This Study"
+            },
+            {
+              "cue_id": "easy_read-act1-p0",
+              "start": 14.834,
+              "end": 17.945,
+              "text": "All adults were age 40 or older."
+            },
+            {
+              "cue_id": "easy_read-act1-p1",
+              "start": 18.245,
+              "end": 20.912,
+              "text": "Everyone had diabetes and heart disease."
+            },
+            {
+              "cue_id": "easy_read-act2-h",
+              "start": 21.212,
+              "end": 24.768,
+              "text": "3. Out of 100 People in 1 Year"
+            },
+            {
+              "cue_id": "easy_read-act2-p0",
+              "start": 25.068,
+              "end": 29.068,
+              "text": "With sitagliptin, 4 in 100 had a heart setback."
+            },
+            {
+              "cue_id": "easy_read-act2-p1",
+              "start": 29.368,
+              "end": 33.368,
+              "text": "With tirzepatide, 3 in 100 had a heart setback."
+            },
+            {
+              "cue_id": "easy_read-act2-p2",
+              "start": 33.668,
+              "end": 37.668,
+              "text": "That saves 1 person in 100 over 1 year."
+            },
+            {
+              "cue_id": "easy_read-act3-h",
+              "start": 37.968,
+              "end": 40.19,
+              "text": "4. Limits of This Study"
+            },
+            {
+              "cue_id": "easy_read-act3-p0",
+              "start": 40.49,
+              "end": 43.601,
+              "text": "The full paper sits behind a paywall."
+            },
+            {
+              "cue_id": "easy_read-act3-p1",
+              "start": 43.901,
+              "end": 47.012,
+              "text": "Past records cannot prove cause and effect."
+            },
+            {
+              "cue_id": "easy_read-act4-h",
+              "start": 47.312,
+              "end": 49.534,
+              "text": "5. Talk With Your Doctor"
+            },
+            {
+              "cue_id": "easy_read-act4-p0",
+              "start": 49.834,
+              "end": 52.945,
+              "text": "Ask your doctor before changing diabetes pills."
+            },
+            {
+              "cue_id": "easy_read-act4-p1",
+              "start": 53.245,
+              "end": 56.356,
+              "text": "Ask what heart proof exists for you."
+            }
+          ]
+        }
+      }
+    },
+    "zh-Hans": {
+      "locale": "zh-Hans",
+      "engine_requested": "webspeech",
+      "engine_active": "webspeech",
+      "tracks": {
+        "plain": {
+          "vtt_file": "audio/zh-Hans_plain.vtt",
+          "audio_file": null,
+          "cue_count": 12,
+          "cues": [
+            {
+              "cue_id": "plain-title",
+              "start": 0.0,
+              "end": 1.778,
+              "text": "新闻求真：替尔泊肽媒体标题 vs BMJ 真实数据库研究"
+            },
+            {
+              "cue_id": "plain-act0-h",
+              "start": 2.078,
+              "end": 3.278,
+              "text": "1. 新闻标题与研究原文的落差"
+            },
+            {
+              "cue_id": "plain-act0-p0",
+              "start": 3.578,
+              "end": 4.778,
+              "text": "媒体报道强调感染死亡相对风险降低 60%，容易让人误以为多数患者直接获益。"
+            },
+            {
+              "cue_id": "plain-act0-p1",
+              "start": 5.078,
+              "end": 6.278,
+              "text": "实际上，这只是回顾美国既往医保报销记录的分析，而非随机分配用药的试验。"
+            },
+            {
+              "cue_id": "plain-act1-h",
+              "start": 6.578,
+              "end": 7.778,
+              "text": "2. 谁被纳入这项病历分析"
+            },
+            {
+              "cue_id": "plain-act1-p0",
+              "start": 8.078,
+              "end": 11.189,
+              "text": "研究筛选了 52971 名 40 岁及以上、患有 2 型糖尿病且合并动脉疾病的美国医保成人。"
+            },
+            {
+              "cue_id": "plain-act2-h",
+              "start": 11.489,
+              "end": 13.711,
+              "text": "3. 1 年内每 100 人的绝对结果"
+            },
+            {
+              "cue_id": "plain-act2-p0",
+              "start": 14.011,
+              "end": 21.122,
+              "text": "1 年期间，西格列汀组每 100 人有 4 人发生心梗、脑卒中或死亡，替尔泊肽组为每 100 人 3 人（每 100 人少 1 例，NNT 约 70）。"
+            },
+            {
+              "cue_id": "plain-act3-h",
+              "start": 21.422,
+              "end": 22.622,
+              "text": "4. 摘要局限性与证据确定性"
+            },
+            {
+              "cue_id": "plain-act3-p0",
+              "start": 22.922,
+              "end": 24.122,
+              "text": "论文全文受出版商付费墙限制，系统仅能读取公开摘要，且回顾性保险数据无法证明绝对因果关系。"
+            },
+            {
+              "cue_id": "plain-act4-h",
+              "start": 24.422,
+              "end": 25.622,
+              "text": "5. 与医生沟通的问题"
+            },
+            {
+              "cue_id": "plain-act4-p0",
+              "start": 25.922,
+              "end": 27.122,
+              "text": "请先继续按医嘱服用当前降糖药，与医生核对有哪些随机临床试验证据适合您。"
+            }
+          ]
+        },
+        "easy_read": {
+          "vtt_file": "audio/zh-Hans_easy_read.vtt",
+          "audio_file": null,
+          "cue_count": 17,
+          "cues": [
+            {
+              "cue_id": "easy_read-title",
+              "start": 0.0,
+              "end": 1.2,
+              "text": "对比替尔泊肽新闻标题与真实研究"
+            },
+            {
+              "cue_id": "easy_read-act0-h",
+              "start": 1.5,
+              "end": 2.7,
+              "text": "1. 新闻标题与研究事实"
+            },
+            {
+              "cue_id": "easy_read-act0-p0",
+              "start": 3.0,
+              "end": 4.2,
+              "text": "这项研究检查过往病历。"
+            },
+            {
+              "cue_id": "easy_read-act0-p1",
+              "start": 4.5,
+              "end": 5.7,
+              "text": "医生没有随机分组给药。"
+            },
+            {
+              "cue_id": "easy_read-act1-h",
+              "start": 6.0,
+              "end": 7.2,
+              "text": "2. 本研究的人群范围"
+            },
+            {
+              "cue_id": "easy_read-act1-p0",
+              "start": 7.5,
+              "end": 8.833,
+              "text": "所有受试者年满 40 岁。"
+            },
+            {
+              "cue_id": "easy_read-act1-p1",
+              "start": 9.133,
+              "end": 10.333,
+              "text": "人人患有糖尿病与动脉病。"
+            },
+            {
+              "cue_id": "easy_read-act2-h",
+              "start": 10.633,
+              "end": 12.855,
+              "text": "3. 1 年内每 100 人结果"
+            },
+            {
+              "cue_id": "easy_read-act2-p0",
+              "start": 13.155,
+              "end": 15.377,
+              "text": "对照药每 100 人 4 例出事。"
+            },
+            {
+              "cue_id": "easy_read-act2-p1",
+              "start": 15.677,
+              "end": 17.899,
+              "text": "替尔泊肽每 100 人 3 例出事。"
+            },
+            {
+              "cue_id": "easy_read-act2-p2",
+              "start": 18.199,
+              "end": 20.866,
+              "text": "1 年每 100 人少 1 例。"
+            },
+            {
+              "cue_id": "easy_read-act3-h",
+              "start": 21.166,
+              "end": 22.366,
+              "text": "4. 本项研究的局限"
+            },
+            {
+              "cue_id": "easy_read-act3-p0",
+              "start": 22.666,
+              "end": 23.866,
+              "text": "原文全文目前处于付费墙后。"
+            },
+            {
+              "cue_id": "easy_read-act3-p1",
+              "start": 24.166,
+              "end": 25.366,
+              "text": "过往病历无法证明直接因果。"
+            },
+            {
+              "cue_id": "easy_read-act4-h",
+              "start": 25.666,
+              "end": 26.866,
+              "text": "5. 就诊时询问医生"
+            },
+            {
+              "cue_id": "easy_read-act4-p0",
+              "start": 27.166,
+              "end": 28.366,
+              "text": "换降糖药前先问您的医生。"
+            },
+            {
+              "cue_id": "easy_read-act4-p1",
+              "start": 28.666,
+              "end": 29.866,
+              "text": "询问适合您心脏的真实证据。"
+            }
+          ]
+        }
+      }
+    },
+    "ms": {
+      "locale": "ms",
+      "engine_requested": "webspeech",
+      "engine_active": "webspeech",
+      "tracks": {
+        "plain": {
+          "vtt_file": "audio/ms_plain.vtt",
+          "audio_file": null,
+          "cue_count": 12,
+          "cues": [
+            {
+              "cue_id": "plain-title",
+              "start": 0.0,
+              "end": 4.444,
+              "text": "Semakan Realiti: Tajuk Berita Mounjaro (Tirzepatide) vs Kajian Sebenar BMJ"
+            },
+            {
+              "cue_id": "plain-act0-h",
+              "start": 4.744,
+              "end": 8.3,
+              "text": "1. Jurang Antara Tajuk Berita dan Fakta Kajian"
+            },
+            {
+              "cue_id": "plain-act0-p0",
+              "start": 8.6,
+              "end": 16.6,
+              "text": "Tajuk berita menonjolkan penurunan relatif 60%, tetapi kajian ini hanya menyemak rekod insurans lepas dan bukan ujian rawak."
+            },
+            {
+              "cue_id": "plain-act0-p1",
+              "start": 16.9,
+              "end": 22.678,
+              "text": "Penurunan mutlak sebenar kematian akibat jangkitan hanyalah kira-kira 0.5% (1 dalam 200 orang)."
+            },
+            {
+              "cue_id": "plain-act1-h",
+              "start": 22.978,
+              "end": 26.534,
+              "text": "2. Siapa Yang Ada dalam Kajian Rekod Ini?"
+            },
+            {
+              "cue_id": "plain-act1-p0",
+              "start": 26.834,
+              "end": 35.723,
+              "text": "Pangkalan data merangkumi 52971 orang dewasa AS berumur 40 tahun ke atas yang menghidap diabetes jenis 2 dan penyakit arteri."
+            },
+            {
+              "cue_id": "plain-act2-h",
+              "start": 36.023,
+              "end": 39.134,
+              "text": "3. Keputusan Sebenar dalam 100 Orang Setahun"
+            },
+            {
+              "cue_id": "plain-act2-p0",
+              "start": 39.434,
+              "end": 49.656,
+              "text": "Dengan sitagliptin, 4 dalam 100 mengalami komplikasi jantung utama berbanding 3 dalam 100 dengan tirzepatide (menyelamatkan 1 dalam 100 setahun; NNT kira-kira 70)."
+            },
+            {
+              "cue_id": "plain-act3-h",
+              "start": 49.956,
+              "end": 52.623,
+              "text": "4. Had Abstrak Sahaja & Kepastian"
+            },
+            {
+              "cue_id": "plain-act3-p0",
+              "start": 52.923,
+              "end": 61.812,
+              "text": "Artikel penuh tidak dapat dibaca secara terbuka di sebalik paywall penerbit, dan rekod lepas tidak dapat membuktikan sebab dan akibat."
+            },
+            {
+              "cue_id": "plain-act4-h",
+              "start": 62.112,
+              "end": 64.334,
+              "text": "5. Bincang Dengan Doktor Anda"
+            },
+            {
+              "cue_id": "plain-act4-p0",
+              "start": 64.634,
+              "end": 71.301,
+              "text": "Teruskan ubat diabetes sedia ada sehingga doktor menyemak bukti ujian rawak yang sesuai untuk anda."
+            }
+          ]
+        },
+        "easy_read": {
+          "vtt_file": "audio/ms_easy_read.vtt",
+          "audio_file": null,
+          "cue_count": 17,
+          "cues": [
+            {
+              "cue_id": "easy_read-title",
+              "start": 0.0,
+              "end": 3.111,
+              "text": "Fakta Tajuk Berita Tirzepatide Berbanding Kajian Rekod"
+            },
+            {
+              "cue_id": "easy_read-act0-h",
+              "start": 3.411,
+              "end": 6.078,
+              "text": "1. Tajuk Berita vs Fakta Kajian"
+            },
+            {
+              "cue_id": "easy_read-act0-p0",
+              "start": 6.378,
+              "end": 9.045,
+              "text": "Kajian ini menyemak rekod kesihatan lalu."
+            },
+            {
+              "cue_id": "easy_read-act0-p1",
+              "start": 9.345,
+              "end": 12.012,
+              "text": "Doktor tidak membahagikan pil secara rawak."
+            },
+            {
+              "cue_id": "easy_read-act1-h",
+              "start": 12.312,
+              "end": 14.534,
+              "text": "2. Peserta dalam Kajian Ini"
+            },
+            {
+              "cue_id": "easy_read-act1-p0",
+              "start": 14.834,
+              "end": 17.945,
+              "text": "Semua peserta berumur 40 tahun ke atas."
+            },
+            {
+              "cue_id": "easy_read-act1-p1",
+              "start": 18.245,
+              "end": 20.912,
+              "text": "Semua menghidap diabetes dan sakit arteri."
+            },
+            {
+              "cue_id": "easy_read-act2-h",
+              "start": 21.212,
+              "end": 24.323,
+              "text": "3. Dalam 100 Orang Selama 1 Tahun"
+            },
+            {
+              "cue_id": "easy_read-act2-p0",
+              "start": 24.623,
+              "end": 28.179,
+              "text": "Dengan sitagliptin, 4 dalam 100 alami masalah jantung."
+            },
+            {
+              "cue_id": "easy_read-act2-p1",
+              "start": 28.479,
+              "end": 31.59,
+              "text": "Dengan tirzepatide, 3 dalam 100 alami masalah."
+            },
+            {
+              "cue_id": "easy_read-act2-p2",
+              "start": 31.89,
+              "end": 35.446,
+              "text": "Menyelamatkan 1 dalam 100 orang dalam 1 tahun."
+            },
+            {
+              "cue_id": "easy_read-act3-h",
+              "start": 35.746,
+              "end": 37.524,
+              "text": "4. Had Kajian Ini"
+            },
+            {
+              "cue_id": "easy_read-act3-p0",
+              "start": 37.824,
+              "end": 40.491,
+              "text": "Kertas penuh berada di sebalik paywall."
+            },
+            {
+              "cue_id": "easy_read-act3-p1",
+              "start": 40.791,
+              "end": 43.902,
+              "text": "Rekod lalu tidak membuktikan sebab dan akibat."
+            },
+            {
+              "cue_id": "easy_read-act4-h",
+              "start": 44.202,
+              "end": 45.98,
+              "text": "5. Tanya Doktor Anda"
+            },
+            {
+              "cue_id": "easy_read-act4-p0",
+              "start": 46.28,
+              "end": 48.947,
+              "text": "Tanya doktor sebelum menukar pil diabetes."
+            },
+            {
+              "cue_id": "easy_read-act4-p1",
+              "start": 49.247,
+              "end": 52.358,
+              "text": "Tanya bukti jantung yang sesuai untuk anda."
+            }
+          ]
+        }
+      }
+    },
+    "ar": {
+      "locale": "ar",
+      "engine_requested": "webspeech",
+      "engine_active": "webspeech",
+      "tracks": {
+        "plain": {
+          "vtt_file": "audio/ar_plain.vtt",
+          "audio_file": null,
+          "cue_count": 12,
+          "cues": [
+            {
+              "cue_id": "plain-title",
+              "start": 0.0,
+              "end": 4.444,
+              "text": "تدقيق الأخبار: عناوين الصحف حول تيرزيباتيد مقابل دراسة BMJ الواقعية"
+            },
+            {
+              "cue_id": "plain-act0-h",
+              "start": 4.744,
+              "end": 7.855,
+              "text": "1. الفارق بين عنوان الخبر وحقيقة الدراسة"
+            },
+            {
+              "cue_id": "plain-act0-p0",
+              "start": 8.155,
+              "end": 13.933,
+              "text": "أبرز الخبر انخفاضاً نسبياً بنسبة 60%، ما قد يوحي بفائدة ضخمة لمعظم المرضى."
+            },
+            {
+              "cue_id": "plain-act0-p1",
+              "start": 14.233,
+              "end": 20.011,
+              "text": "في الواقع، اعتمدت الدراسة على مراجعة سجلات تأمين سابقة ولم توزع المرضى عشوائياً."
+            },
+            {
+              "cue_id": "plain-act1-h",
+              "start": 20.311,
+              "end": 22.533,
+              "text": "2. من شملتهم دراسة السجلات"
+            },
+            {
+              "cue_id": "plain-act1-p0",
+              "start": 22.833,
+              "end": 29.944,
+              "text": "تضمنت السجلات 52971 بالغاً أمريكياً بعمر 40 عاماً فأكثر مصابين بالسكري من النوع الثاني وأمراض الشرايين."
+            },
+            {
+              "cue_id": "plain-act2-h",
+              "start": 30.244,
+              "end": 34.688,
+              "text": "3. النتيجة المطلقة من كل 100 شخص خلال سنة 1"
+            },
+            {
+              "cue_id": "plain-act2-p0",
+              "start": 34.988,
+              "end": 46.544,
+              "text": "مع سيتاغليبتين حدثت نوبة قلبية كبرى لدى 4 من كل 100 مقابل 3 من كل 100 مع تيرزيباتيد (فارق 1 من كل 100؛ NNT قرابة 70)."
+            },
+            {
+              "cue_id": "plain-act3-h",
+              "start": 46.844,
+              "end": 49.511,
+              "text": "4. قيود الملخص فقط ودرجة الثقة"
+            },
+            {
+              "cue_id": "plain-act3-p0",
+              "start": 49.811,
+              "end": 55.589,
+              "text": "النص الكامل للورقة خلف جدار دفع، والسجلات السابقة لا تثبت العلاقة السببية وحدها."
+            },
+            {
+              "cue_id": "plain-act4-h",
+              "start": 55.889,
+              "end": 58.111,
+              "text": "5. ناقش الأمر مع طبيبك"
+            },
+            {
+              "cue_id": "plain-act4-p0",
+              "start": 58.411,
+              "end": 63.3,
+              "text": "واصل دواء السكري الحالي حتى يراجع طبيبك التجارب العشوائية المتاحة لحالتك."
+            }
+          ]
+        },
+        "easy_read": {
+          "vtt_file": "audio/ar_easy_read.vtt",
+          "audio_file": null,
+          "cue_count": 17,
+          "cues": [
+            {
+              "cue_id": "easy_read-title",
+              "start": 0.0,
+              "end": 2.222,
+              "text": "مقارنة عنوان الخبر بالدراسة الفعلية"
+            },
+            {
+              "cue_id": "easy_read-act0-h",
+              "start": 2.522,
+              "end": 4.744,
+              "text": "1. عنوان الخبر مقابل الحقائق"
+            },
+            {
+              "cue_id": "easy_read-act0-p0",
+              "start": 5.044,
+              "end": 7.266,
+              "text": "راجعت الدراسة سجلات طبية سابقة."
+            },
+            {
+              "cue_id": "easy_read-act0-p1",
+              "start": 7.566,
+              "end": 9.788,
+              "text": "لم يوزع الأطباء الأدوية عشوائياً."
+            },
+            {
+              "cue_id": "easy_read-act1-h",
+              "start": 10.088,
+              "end": 11.866,
+              "text": "2. المشاركون في الدراسة"
+            },
+            {
+              "cue_id": "easy_read-act1-p0",
+              "start": 12.166,
+              "end": 14.833,
+              "text": "كانت أعمار الجميع 40 عاماً فأكثر."
+            },
+            {
+              "cue_id": "easy_read-act1-p1",
+              "start": 15.133,
+              "end": 17.355,
+              "text": "أُصيب الجميع بالسكري وأمراض القلب."
+            },
+            {
+              "cue_id": "easy_read-act2-h",
+              "start": 17.655,
+              "end": 20.766,
+              "text": "3. من كل 100 خلال سنة 1"
+            },
+            {
+              "cue_id": "easy_read-act2-p0",
+              "start": 21.066,
+              "end": 23.733,
+              "text": "مع سيتاغليبتين أصيب 4 من 100."
+            },
+            {
+              "cue_id": "easy_read-act2-p1",
+              "start": 24.033,
+              "end": 26.7,
+              "text": "مع تيرزيباتيد أصيب 3 من 100."
+            },
+            {
+              "cue_id": "easy_read-act2-p2",
+              "start": 27.0,
+              "end": 30.556,
+              "text": "ذلك يوفر شخصاً 1 في 100 خلال سنة."
+            },
+            {
+              "cue_id": "easy_read-act3-h",
+              "start": 30.856,
+              "end": 32.634,
+              "text": "4. قيود الدراسة الحالية"
+            },
+            {
+              "cue_id": "easy_read-act3-p0",
+              "start": 32.934,
+              "end": 35.156,
+              "text": "الورقة الكاملة خلف جدار الدفع."
+            },
+            {
+              "cue_id": "easy_read-act3-p1",
+              "start": 35.456,
+              "end": 38.123,
+              "text": "السجلات السابقة لا تثبت السببية وحدها."
+            },
+            {
+              "cue_id": "easy_read-act4-h",
+              "start": 38.423,
+              "end": 39.756,
+              "text": "5. استشر طبيبك"
+            },
+            {
+              "cue_id": "easy_read-act4-p0",
+              "start": 40.056,
+              "end": 42.723,
+              "text": "اسأل طبيبك قبل تغيير أدوية السكري."
+            },
+            {
+              "cue_id": "easy_read-act4-p1",
+              "start": 43.023,
+              "end": 45.69,
+              "text": "استفسر عن الأدلة القلبية الخاصة بك."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "handout_files": {
+    "en": "handout.html",
+    "zh-Hans": "handout_zh-Hans.html",
+    "ms": "handout_ms.html",
+    "ar": "handout_ar.html"
+  },
+  "video_files": {},
+  "video_vtt_files": {},
+  "pictograms": {
+    "take_daily": {
+      "category": "instruction",
+      "label": "Take medicine as scheduled",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"10\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-accent)\" stroke-width=\"3.5\"/><rect x=\"18\" y=\"24\" width=\"28\" height=\"16\" rx=\"8\" fill=\"var(--ms-accent)\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"2\"/><line x1=\"32\" y1=\"24\" x2=\"32\" y2=\"40\" stroke=\"var(--ms-surface)\" stroke-width=\"2.5\"/><circle cx=\"48\" cy=\"16\" r=\"5\" fill=\"var(--ms-prevented)\"/></svg>"
+    },
+    "take_with_water": {
+      "category": "instruction",
+      "label": "Drink a full glass of water",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"10\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-accent)\" stroke-width=\"3.5\"/><polygon points=\"20,16 44,16 40,50 24,50\" fill=\"none\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\"/><polygon points=\"22,30 42,30 40,48 24,48\" fill=\"var(--ms-accent)\" opacity=\"0.75\"/></svg>"
+    },
+    "take_before_food": {
+      "category": "instruction",
+      "label": "Take 1 hour before food",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"10\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-accent)\" stroke-width=\"3.5\"/><circle cx=\"24\" cy=\"32\" r=\"12\" fill=\"none\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\"/><line x1=\"24\" y1=\"32\" x2=\"24\" y2=\"24\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"2.5\"/><line x1=\"24\" y1=\"32\" x2=\"30\" y2=\"32\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"2.5\"/><circle cx=\"46\" cy=\"32\" r=\"8\" fill=\"none\" stroke=\"var(--ms-accent)\" stroke-width=\"3\"/></svg>"
+    },
+    "talk_to_doctor": {
+      "category": "instruction",
+      "label": "Talk with your doctor or pharmacist",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"10\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-accent)\" stroke-width=\"3.5\"/><circle cx=\"24\" cy=\"24\" r=\"7\" fill=\"var(--ms-accent)\"/><path d=\"M13,48 C13,38 35,38 35,48\" fill=\"var(--ms-accent)\"/><rect x=\"36\" y=\"16\" width=\"16\" height=\"14\" rx=\"4\" fill=\"var(--ms-prevented)\"/><line x1=\"44\" y1=\"19\" x2=\"44\" y2=\"27\" stroke=\"#ffffff\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"23\" x2=\"48\" y2=\"23\" stroke=\"#ffffff\" stroke-width=\"2.5\"/></svg>"
+    },
+    "watch_dehydration": {
+      "category": "precaution",
+      "label": "Precaution: watch for dehydration or dizziness",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><polygon points=\"32,6 60,56 4,56\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-adverse)\" stroke-width=\"4\"/><path d=\"M32,21 C26,31 24,36 24,41 C24,46 27.5,49 32,49 C36.5,49 40,46 40,41 C40,36 38,31 32,21 Z\" fill=\"var(--ms-adverse)\"/></svg>"
+    },
+    "side_effect_caution": {
+      "category": "precaution",
+      "label": "Precaution: watch for side effects",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><polygon points=\"32,6 60,56 4,56\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-adverse)\" stroke-width=\"4\"/><line x1=\"32\" y1=\"24\" x2=\"32\" y2=\"40\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"48\" r=\"3\" fill=\"var(--ms-stroke-strong)\"/></svg>"
+    },
+    "check_blood_sugar": {
+      "category": "precaution",
+      "label": "Precaution: check blood sugar or lab levels",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><polygon points=\"32,6 60,56 4,56\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-adverse)\" stroke-width=\"4\"/><rect x=\"24\" y=\"28\" width=\"16\" height=\"20\" rx=\"3\" fill=\"var(--ms-accent)\"/><rect x=\"27\" y=\"31\" width=\"10\" height=\"7\" fill=\"var(--ms-surface)\"/></svg>"
+    },
+    "do_not_stop_abruptly": {
+      "category": "do_not",
+      "label": "Do not stop medicine suddenly without medical advice",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"26\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-still-occurs)\" stroke-width=\"4.5\"/><rect x=\"20\" y=\"26\" width=\"24\" height=\"12\" rx=\"6\" fill=\"var(--ms-stroke-strong)\"/><line x1=\"14\" y1=\"14\" x2=\"50\" y2=\"50\" stroke=\"var(--ms-still-occurs)\" stroke-width=\"5\"/></svg>"
+    },
+    "do_not_drive": {
+      "category": "do_not",
+      "label": "Do not drive if drowsy or dizzy",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"26\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-still-occurs)\" stroke-width=\"4.5\"/><rect x=\"18\" y=\"30\" width=\"28\" height=\"11\" rx=\"3\" fill=\"var(--ms-stroke-strong)\"/><circle cx=\"24\" cy=\"43\" r=\"3.5\" fill=\"var(--ms-stroke-strong)\"/><circle cx=\"40\" cy=\"43\" r=\"3.5\" fill=\"var(--ms-stroke-strong)\"/><line x1=\"14\" y1=\"14\" x2=\"50\" y2=\"50\" stroke=\"var(--ms-still-occurs)\" stroke-width=\"5\"/></svg>"
+    },
+    "seek_urgent_care": {
+      "category": "urgent",
+      "label": "Get urgent medical help right away",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"10\" fill=\"var(--ms-still-occurs)\" stroke=\"var(--ms-stroke-strong)\" stroke-width=\"3\"/><line x1=\"32\" y1=\"16\" x2=\"32\" y2=\"48\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"32\" x2=\"48\" y2=\"32\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>"
+    },
+    "general_instruction": {
+      "category": "instruction",
+      "label": "Key health step",
+      "svg": "<svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"10\" fill=\"var(--ms-surface)\" stroke=\"var(--ms-accent)\" stroke-width=\"3.5\"/><polyline points=\"18,33 28,43 46,21\" fill=\"none\" stroke=\"var(--ms-prevented)\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+    }
+  }
+}
