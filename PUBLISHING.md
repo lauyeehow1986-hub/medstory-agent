@@ -30,7 +30,13 @@
 
 ## 3. Publish to the Official MCP Registry (`registry.modelcontextprotocol.io`)
 1. Confirm `README.md` includes `<!-- mcp-name: io.github.lauyeehow1986-hub/medstory-mcp -->` matching `server.json`.
-2. Install `mcp-publisher` (`brew install mcp-publisher` or release binary), then validate and publish:
+2. **Automated GitHub OIDC (recommended, zero static tokens):** `.github/workflows/publish-mcp-registry.yml` and `.github/workflows/release.yml` install `mcp-publisher` (`v1.8.31`) and run:
+   ```bash
+   ./mcp-publisher validate
+   ./mcp-publisher login github-oidc
+   ./mcp-publisher publish
+   ```
+3. **Manual local CLI (optional):** Install `mcp-publisher` (`brew install mcp-publisher` or GitHub release binary), then validate and publish:
    ```bash
    mcp-publisher validate
    mcp-publisher login github

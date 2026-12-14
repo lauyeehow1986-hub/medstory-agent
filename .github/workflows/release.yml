@@ -81,9 +81,12 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
 
   validate-mcp-registry:
-    name: Validate Official MCP Registry server.json
+    name: Validate & Publish to Official MCP Registry (OIDC)
     needs: pypi-publish
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -100,4 +103,11 @@ jobs:
           assert marker in readme, f"README.md missing PyPI ownership marker: {marker}"
           print("MCP Registry server.json & README ownership marker verified:", srv["name"])
           EOF
-          echo "Next step: run 'mcp-publisher validate && mcp-publisher login github && mcp-publisher publish'"
+
+      - name: Install mcp-publisher v1.8.31 and publish via GitHub OIDC
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.31/mcp-publisher_linux_amd64.tar.gz" | tar -xz mcp-publisher
+          chmod +x ./mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
