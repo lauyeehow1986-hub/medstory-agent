@@ -198,6 +198,11 @@
     {% endif %}
 
     <footer class="footer">
+      {% if clinician_signoff %}
+      <p id="handout-signoff-line" style="margin:0 0 4px 0;font-weight:700;color:#0b4f8c;">
+        Verified by {{ clinician_signoff.reviewer_name }}, {{ clinician_signoff.credentials }}{% if clinician_signoff.institution %} ({{ clinician_signoff.institution }}){% endif %} · {{ clinician_signoff.reviewed_at_utc[:10] }} · sha256:{{ clinician_signoff.content_sha256[:12] }}
+      </p>
+      {% endif %}
       <p style="margin:0 0 4px 0;">{{ medical_disclaimer }}</p>
       <p style="margin:0;">{{ ui.interactive_story_label }} {{ public_url }} | {{ ui.study_source_label }} {{ clinical_ir.source_url }}</p>
     </footer>

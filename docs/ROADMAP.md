@@ -12,7 +12,7 @@ This roadmap tracks the evolution of **MedStory (`medstory-agent`)** from a veri
 - [x] Synchronize `.github/workflows/ci.yml` and `.github/workflows/release.yml` with the 14-case safety eval, `medstory-preflight`, `docs/` WCAG 2.2 AA Playwright audit, `handout.js`, and all 6 bundled Agent Skills.
 - [x] Upgrade `README.md` with clear clinical positioning, CI/eval/WCAG badges, live storyboard & handout preview screenshots, and `uvx` quickstart.
 - [x] Verify wheel/sdist packaging (`uv build`) and push annotated release tag `v0.6.1`.
-- [ ] Complete one-time PyPI OIDC Trusted Publisher binding & `mcp-publisher publish` on the Official MCP Registry.
+- [x] Complete one-time PyPI OIDC Trusted Publisher binding & automated `mcp-publisher publish` on the Official MCP Registry (`io.github.lauyeehow1986-hub/medstory-mcp`).
 
 ---
 
@@ -28,13 +28,13 @@ This roadmap tracks the evolution of **MedStory (`medstory-agent`)** from a veri
 
 ---
 
-## Phase 3 — First-Class Clinical Governance & Tamper-Evident Sign-Off
+## Phase 3 — First-Class Clinical Governance & Tamper-Evident Sign-Off *(Completed)*
 **Goal:** Make human clinical oversight auditable and cryptographically bound to the compiled bundle rather than relying solely on draft banners.
 
-- **3-Tier Review Ladder (`clinical_ir.py`):** Upgrade `ReviewStatusType` to `ai_draft` → `clinician_reviewed` → `approved_for_patient_use`.
-- **Tamper-Evident `ClinicianSignOff` Schema:** Store reviewer name/credentials, institution, UTC timestamp, completed review checklist items, notes, and a deterministic `content_sha256` over numeric outcomes, acts, and `PanelBeat`s.
-- **Integrity Enforcement (`verify_gate.py`):** Recompute `content_sha256` during compilation and verification; automatically downgrade display status back to `ai_draft` (and fail strict approval gates) if any clinical figure or copy changed after sign-off.
-- **Human-in-the-Loop Tooling:** Ship `CLINICIAN_REVIEW_SOP.md` plus a local verification helper emitting a 1-page clinician audit summary (absolute numbers, harms, GRADE, back-translation diffs, funding/COI).
+- [x] **3-Tier Review Ladder (`clinical_ir.py`):** Upgraded `ReviewStatusType` to `ai_draft` | `clinician_reviewed` | `approved_for_patient_use` (plus legacy `clinician_verified`).
+- [x] **Tamper-Evident `ClinicianSignOff` Schema:** Stores reviewer name, credentials, institution, UTC timestamp, 5-point safety checklist booleans, notes, and canonical `content_sha256` across outcomes, acts, `PanelBeat`s, actions, and doctor questions.
+- [x] **Integrity Enforcement (`compiler.py` + `verify_gate.py`):** Recomputes `content_sha256` during compilation and WCAG/fidelity gating; automatically downgrades tampered or unsigned non-draft bundles back to `ai_draft` across web and A4 handouts (`clinician_signoff_integrity`).
+- [x] **Human-in-the-Loop Tooling (`medstory-review` + `docs/CLINICIAN_REVIEW_SOP.md`):** Added `medstory-review inspect | sign | verify` CLI emitting a 1-page audit dossier and recompiling verified bundles, plus `test_wave6_clinician_governance.py`.
 
 ---
 

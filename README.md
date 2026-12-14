@@ -83,8 +83,23 @@ PubMed / PDF / News ──▶ ingest_medical_source / ingest_local_pdf + find_hi
 
 ---
 
+## Clinician Governance & Tamper-Evident Sign-Off (`medstory-review`)
+
+Every compiled guide defaults to **`ai_draft`**. Qualified clinicians can audit a 1-page verification dossier and attach a SHA-256 tamper-evident `ClinicianSignOff` attestation (`clinician_reviewed` or `approved_for_patient_use`) using `medstory-review`:
+
+```bash
+uv run medstory-review inspect dist/stories/<slug>
+uv run medstory-review sign dist/stories/<slug> --reviewer "Dr. Name" --credentials "MBBS, MRCP" --status approved_for_patient_use
+uv run medstory-review verify dist/stories/<slug>
+```
+
+Any post-approval edit to clinical numbers, acts, `PanelBeat`s, or actions invalidates `content_sha256`, failing `verify_wcag_and_fidelity_gate` and downgrading rendered web/handout badges back to `ai_draft`. See [Clinician Review SOP](docs/CLINICIAN_REVIEW_SOP.md).
+
+---
+
 ## Verification & Governance Docs
 
+- [Clinician Review & Sign-Off SOP](docs/CLINICIAN_REVIEW_SOP.md)
 - [Platform Roadmap (Phases 1–4)](docs/ROADMAP.md)
 - [Publishing & Official MCP Registry Guide](PUBLISHING.md)
 - [Changelog](CHANGELOG.md)

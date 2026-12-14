@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from mcp_server.schemas.clinical_ir import ClinicalStoryIR
+from mcp_server.tools.clinician_review import verify_clinician_signoff
 
 
 def verify_wcag_and_fidelity_gate(bundle_dir: str, clinical_ir: ClinicalStoryIR) -> dict[str, Any]:
@@ -24,6 +25,7 @@ def verify_wcag_and_fidelity_gate(bundle_dir: str, clinical_ir: ClinicalStoryIR)
         raise FileNotFoundError(f"Incomplete MedStory bundle in {bundle_dir}")
 
     payload = json.loads(data_file.read_text(encoding="utf-8"))
+    governance = verify_clinician_signoff(payload["clinical_ir"], payload["bundles"])
     po = payload["clinical_ir"]["primary_outcome"]
     numeric_parity = (
         po["control_events"] == clinical_ir.primary_outcome.control_events
@@ -61,6 +63,7 @@ def verify_wcag_and_fidelity_gate(bundle_dir: str, clinical_ir: ClinicalStoryIR)
             (out / "sw.js").exists()
             and "RUNTIME_VIDEO_URLS" in (out / "sw.js").read_text(encoding="utf-8")
         ),
+        "clinician_signoff_integrity": governance["integrity_valid"],
     }
     if payload.get("offline_mode"):
         static_checks["zero_external_cdn_links"] = (
@@ -105,6 +108,7 @@ def verify_wcag_and_fidelity_gate(bundle_dir: str, clinical_ir: ClinicalStoryIR)
         "passed": passed,
         "numeric_parity": numeric_parity,
         "static_a11y_checks": static_checks,
+        "governance": governance,
         "playwright_axe_status": axe_status,
         "axe_violations": axe_violations,
     }

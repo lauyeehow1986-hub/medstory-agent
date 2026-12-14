@@ -39,7 +39,12 @@ UnitType = Literal[
 
 GradeCertainty = Literal["high", "moderate", "low", "very_low"]
 EffectMeasureType = Literal["raw_counts", "hazard_ratio", "odds_ratio", "risk_ratio"]
-ReviewStatusType = Literal["ai_draft", "clinician_verified"]
+ReviewStatusType = Literal[
+    "ai_draft",
+    "clinician_reviewed",
+    "approved_for_patient_use",
+    "clinician_verified",
+]
 EvidenceCompletenessType = Literal["full_text", "abstract_only", "local_pdf"]
 
 StudyDesignType = Literal[
@@ -57,6 +62,27 @@ class RetractionInfo(BaseModel):
     status: Literal["clean", "corrected", "expression_of_concern", "retracted", "unknown"] = "unknown"
     sources_checked: list[str] = Field(default_factory=list)
     notices: list[str] = Field(default_factory=list)
+
+
+class ClinicianSignOff(BaseModel):
+    """Tamper-evident clinical governance attestation bound to deterministic content_sha256."""
+
+    reviewer_name: str = Field(..., min_length=2)
+    credentials: str = Field(..., min_length=2, description="e.g. 'MBBS, MRCP' or 'PharmD'")
+    institution: str = ""
+    reviewed_at_utc: str = Field(..., description="ISO-8601 UTC timestamp, e.g. 2026-12-15T01:00:00Z")
+    approved_status: Literal["clinician_reviewed", "approved_for_patient_use"] = "clinician_reviewed"
+    checklist_items: dict[str, bool] = Field(
+        default_factory=lambda: {
+            "absolute_risk_numbers_verified": True,
+            "harms_and_exclusions_verified": True,
+            "grade_certainty_verified": True,
+            "backtranslation_safety_verified": True,
+            "patient_actions_safe": True,
+        }
+    )
+    content_sha256: str = Field(..., min_length=64, max_length=64)
+    notes: str = ""
 
 
 class FundingAndCOI(BaseModel):
@@ -253,6 +279,7 @@ class ClinicalStoryIR(BaseModel):
     grade_plain_reason: str
     retraction: RetractionInfo = Field(default_factory=RetractionInfo)
     review_status: ReviewStatusType = "ai_draft"
+    clinician_signoff: ClinicianSignOff | None = None
     news_hype_delta: str | None = Field(
         default=None,
         description="Plain-language correction when a news headline exaggerates the underlying paper",

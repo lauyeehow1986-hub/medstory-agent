@@ -10,6 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from mcp_server.schemas.clinical_ir import ClinicalStoryIR
 from mcp_server.schemas.storyboard import LocalizedStoryboardBundle
 from mcp_server.tools.clinic_handout import generate_clinic_handout
+from mcp_server.tools.clinician_review import verify_clinician_signoff
 from mcp_server.tools.pictograms import get_pictogram_catalog
 from mcp_server.tools.video_bridge import export_remotion_video_spec
 
@@ -131,9 +132,16 @@ def compile_medstory_bundle(
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
 
+    governance = verify_clinician_signoff(clinical_ir, localized_bundles)
+    effective_ir = (
+        clinical_ir.model_copy(update={"review_status": "ai_draft", "clinician_signoff": None})
+        if governance["tampered"]
+        else clinical_ir
+    )
+
     default_bundle = localized_bundles[0]
     handout_info = generate_clinic_handout(
-        clinical_ir=clinical_ir,
+        clinical_ir=effective_ir,
         bundle=default_bundle,
         output_dir=str(out),
         public_story_url=public_story_url,
@@ -144,7 +152,7 @@ def compile_medstory_bundle(
     for extra_bundle in localized_bundles[1:]:
         extra_name = f"handout_{extra_bundle.locale}.html"
         generate_clinic_handout(
-            clinical_ir=clinical_ir,
+            clinical_ir=effective_ir,
             bundle=extra_bundle,
             output_dir=str(out),
             public_story_url=public_story_url,
@@ -154,7 +162,7 @@ def compile_medstory_bundle(
         extra_handout_names.append(extra_name)
 
     video_info = export_remotion_video_spec(
-        clinical_ir=clinical_ir,
+        clinical_ir=effective_ir,
         storyboard=default_bundle.storyboard,
         output_dir=str(out),
         audio_manifest=(audio_manifests or {}).get(default_bundle.locale),
@@ -164,7 +172,8 @@ def compile_medstory_bundle(
         "default_locale": default_bundle.locale,
         "offline_mode": offline_mode,
         "public_story_url": handout_info["qr_target_url"],
-        "clinical_ir": clinical_ir.model_dump(mode="json"),
+        "clinical_ir": effective_ir.model_dump(mode="json"),
+        "governance": governance,
         "bundles": {b.locale: b.model_dump(mode="json") for b in localized_bundles},
         "audio_manifests": audio_manifests or {},
         "handout_files": handout_files,
@@ -182,7 +191,8 @@ def compile_medstory_bundle(
         default_locale=default_bundle.locale,
         default_direction=default_bundle.direction,
         locales=[b.locale for b in localized_bundles],
-        clinical_ir=clinical_ir,
+        clinical_ir=effective_ir,
+        governance=governance,
         offline_mode=offline_mode,
         clinic_qr_svg=handout_info["qr_svg"],
         public_story_url=handout_info["qr_target_url"],
@@ -260,6 +270,7 @@ def compile_medstory_bundle(
         "time_horizons_count": len(clinical_ir.primary_outcome.time_horizons),
         "secondary_outcomes_count": len(clinical_ir.secondary_outcomes),
         "higher_evidence_count": len(clinical_ir.higher_level_evidence),
+        "governance": governance,
         "handout_path": handout_info["handout_path"],
         "video_spec_path": video_info["spec_path"],
     }

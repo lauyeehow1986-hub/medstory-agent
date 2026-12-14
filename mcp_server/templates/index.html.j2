@@ -121,6 +121,12 @@
         <li><strong id="lbl-review-status">Review status:</strong> <span id="val-review-status" class="review-badge notranslate" translate="no">{{ clinical_ir.review_status | replace("_", " ") }}</span></li>
       </ul>
 
+      {% if clinical_ir.clinician_signoff %}
+      <p id="clinician-signoff-note" class="prose-measure" style="font-size:0.92rem;color:var(--ms-accent);font-weight:600;margin-block:0.4rem 0.85rem;">
+        Verified by {{ clinical_ir.clinician_signoff.reviewer_name }}, {{ clinical_ir.clinician_signoff.credentials }}{% if clinical_ir.clinician_signoff.institution %} ({{ clinical_ir.clinician_signoff.institution }}){% endif %} · {{ clinical_ir.clinician_signoff.reviewed_at_utc[:10] }} · sha256:{{ clinical_ir.clinician_signoff.content_sha256[:12] }}
+      </p>
+      {% endif %}
+
       {% if clinical_ir.news_hype_delta %}
       <aside id="hype-callout" class="hype-callout prose-measure" aria-label="Headline versus study reality check">
         <strong id="lbl-hype-check">Headline vs. Study Reality Check:</strong> <span id="val-hype-check">{{ clinical_ir.news_hype_delta }}</span>

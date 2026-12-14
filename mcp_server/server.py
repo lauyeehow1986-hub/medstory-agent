@@ -321,7 +321,7 @@ def compile_medstory_bundle(
 
 @mcp.tool(tags={"verify", "wcag"})
 def verify_wcag_and_fidelity_gate(bundle_dir: str, clinical_ir: ClinicalStoryIR) -> dict[str, Any]:
-    """Run automated WCAG 2.2 AA audit, zero-CDN offline verification, Kinetic Storyboard & collapsed MP4 drawer hooks, lazy SW video cache, CSP-safe QR handout checks, and numeric parity checks."""
+    """Run automated WCAG 2.2 AA audit, zero-CDN offline verification, Kinetic Storyboard & collapsed MP4 drawer hooks, lazy SW video cache, CSP-safe QR handout checks, numeric parity, and tamper-evident ClinicianSignOff SHA-256 integrity."""
     return _verify_wcag_and_fidelity_gate(bundle_dir=bundle_dir, clinical_ir=clinical_ir)
 
 

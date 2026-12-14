@@ -269,7 +269,7 @@
       hype_check_label: "Headline vs. Study Reality Check:",
       study_design_labels: { rct: "randomized clinical trial", cohort: "cohort study", case_control: "case-control study", systematic_review: "systematic review", meta_analysis: "meta-analysis", preclinical_animal_or_cell: "preclinical animal or cell", other: "clinical study" },
       grade_labels: { high: "High", moderate: "Moderate", low: "Low", very_low: "Very Low" },
-      status_labels: { ai_draft: "Ai Draft", clinician_reviewed: "Clinician Reviewed" },
+      status_labels: { ai_draft: "AI Draft", clinician_reviewed: "Clinician Reviewed", approved_for_patient_use: "Approved for Patient Use", clinician_verified: "Clinician Reviewed" },
       key_takeaways_heading: "Key Takeaways",
       video_heading: "Step-by-Step Visual Storyboard",
       video_intro: "Walk through each concept at your own pace with animated diagrams, large labels, and optional audio captions.",
@@ -407,7 +407,7 @@
       hype_check_label: "新闻标题与研究事实核查：",
       study_design_labels: { rct: "随机对照临床试验", cohort: "队列研究", case_control: "病例对照研究", systematic_review: "系统综述", meta_analysis: "荟萃分析", preclinical_animal_or_cell: "临床前动物或细胞研究", other: "临床研究" },
       grade_labels: { high: "高", moderate: "中等", low: "低", very_low: "极低" },
-      status_labels: { ai_draft: "AI 初稿", clinician_reviewed: "临床医生已审核" },
+      status_labels: { ai_draft: "AI 初稿", clinician_reviewed: "临床医生已审核", approved_for_patient_use: "已获临床批准用于患者", clinician_verified: "临床医生已审核" },
       key_takeaways_heading: "核心要点",
       video_heading: "分步视觉故事板（含视频讲解）",
       video_intro: "按自己的节奏浏览每一步动态机制图、清晰要点与可开关字幕，更适合护眼与慢读体验。",
@@ -545,7 +545,7 @@
       hype_check_label: "Semakan Tajuk Berita vs. Realiti Kajian:",
       study_design_labels: { rct: "ujian klinikal rawak", cohort: "kajian kohort", case_control: "kajian kes-kawalan", systematic_review: "ulasan sistematik", meta_analysis: "meta-analisis", preclinical_animal_or_cell: "kajian makmal haiwan atau sel", other: "kajian klinikal" },
       grade_labels: { high: "Tinggi", moderate: "Sederhana", low: "Rendah", very_low: "Sangat Rendah" },
-      status_labels: { ai_draft: "Draf AI", clinician_reviewed: "Disemak Pakar Klinikal" },
+      status_labels: { ai_draft: "Draf AI", clinician_reviewed: "Disemak Pakar Klinikal", approved_for_patient_use: "Diluluskan untuk Pesakit", clinician_verified: "Disemak Pakar Klinikal" },
       key_takeaways_heading: "Perkara Utama",
       video_heading: "Papan Cerita Visual Langkah demi Langkah",
       video_intro: "Ikuti setiap konsep mengikut rentak sendiri dengan gambar rajah beranimasi, label ringkas dan sari kata pilihan.",
@@ -683,7 +683,7 @@
       hype_check_label: "فحص عنوان الأخبار مقابل واقع الدراسة:",
       study_design_labels: { rct: "تجربة سريرية عشوائية", cohort: "دراسة أترابية", case_control: "دراسة حالات وشواهد", systematic_review: "مراجعة منهجية", meta_analysis: "تحليل تلوي", preclinical_animal_or_cell: "دراسة مخبرية قبل سريرية", other: "دراسة سريرية" },
       grade_labels: { high: "مرتفع", moderate: "متوسط", low: "منخفض", very_low: "منخفض جدًا" },
-      status_labels: { ai_draft: "مسودة ذكاء اصطناعي", clinician_reviewed: "مراجعة سريرية" },
+      status_labels: { ai_draft: "مسودة ذكاء اصطناعي", clinician_reviewed: "مراجعة سريرية", approved_for_patient_use: "معتمد لاستخدام المرضى", clinician_verified: "مراجعة سريرية" },
       key_takeaways_heading: "النقاط الرئيسية",
       video_heading: "لوحة القصة التفاعلية خطوة بخطوة",
       video_intro: "تصفح كل خطوة بالسرعة المناسبة لك مع رسوم متحركة واضحة وعناوين موجزة وترجمة نصية اختيارية.",
@@ -821,7 +821,7 @@
       hype_check_label: "தலைப்பு vs ஆய்வு உண்மைச் சரிபார்ப்பு:",
       study_design_labels: { rct: "சீரற்ற மருத்துவ ஆய்வு", cohort: "தொகுப்பு ஆய்வு", case_control: "நோயாளி-கட்டுப்பாட்டு ஆய்வு", systematic_review: "முறையான மீளாய்வு", meta_analysis: "மெட்டா-பகுப்பாய்வு", preclinical_animal_or_cell: "முன்-மருத்துவ விலங்கு அல்லது செல் ஆய்வு", other: "மருத்துவ ஆய்வு" },
       grade_labels: { high: "உயர்", moderate: "நடுத்தர", low: "குறைவு", very_low: "மிகக் குறைவு" },
-      status_labels: { ai_draft: "AI வரைவு", clinician_reviewed: "மருத்துவர் மதிப்பாய்வு" },
+      status_labels: { ai_draft: "AI வரைவு", clinician_reviewed: "மருத்துவர் மதிப்பாய்வு", approved_for_patient_use: "நோயாளர் பயன்பாட்டிற்கு அனுமதி", clinician_verified: "மருத்துவர் மதிப்பாய்வு" },
       key_takeaways_heading: "முக்கிய குறிப்புகள்",
       video_heading: "படிப்படியான காட்சி கதைப்பலகை",
       video_intro: "தெளிவான படங்கள், எளிய லேபிள்கள் மற்றும் விருப்பத் துணைத்தலைப்புகளுடன் உங்கள் வேகத்தில் கற்கவும்.",
@@ -959,7 +959,7 @@
       hype_check_label: "Titular vs. Realidad del Estudio:",
       study_design_labels: { rct: "ensayo clínico aleatorizado", cohort: "estudio de cohortes", case_control: "estudio de casos y controles", systematic_review: "revisión sistemática", meta_analysis: "metaanálisis", preclinical_animal_or_cell: "estudio preclínico en animales o células", other: "estudio clínico" },
       grade_labels: { high: "Alta", moderate: "Moderada", low: "Baja", very_low: "Muy Baja" },
-      status_labels: { ai_draft: "Borrador de IA", clinician_reviewed: "Revisado por Clínico" },
+      status_labels: { ai_draft: "Borrador de IA", clinician_reviewed: "Revisado por Clínico", approved_for_patient_use: "Aprobado para Pacientes", clinician_verified: "Revisado por Clínico" },
       key_takeaways_heading: "Puntos Clave",
       video_heading: "Guion Gráfico Interactivo Paso a Paso",
       video_intro: "Avance a su propio ritmo con diagramas animados, etiquetas claras y subtítulos opcionales.",
@@ -2076,8 +2076,8 @@
     if (els.lblReviewStatus) els.lblReviewStatus.textContent = t.review_status_label;
     if (els.valReviewStatus) {
       els.valReviewStatus.textContent =
-        lir.review_status_label ||
         t.status_labels[cir.review_status] ||
+        lir.review_status_label ||
         String(cir.review_status || "").replace(/_/g, " ");
     }
     if (els.lblHypeCheck) els.lblHypeCheck.textContent = t.hype_check_label;

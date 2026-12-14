@@ -45,7 +45,12 @@ HANDOUT_UI_I18N: dict[str, dict[str, Any]] = {
             "other": "clinical study",
         },
         "grade_labels": {"high": "High", "moderate": "Moderate", "low": "Low", "very_low": "Very Low"},
-        "status_labels": {"ai_draft": "AI Draft", "clinician_reviewed": "Clinician Reviewed"},
+        "status_labels": {
+            "ai_draft": "AI Draft",
+            "clinician_reviewed": "Clinician Reviewed",
+            "approved_for_patient_use": "Approved for Patient Use",
+            "clinician_verified": "Clinician Reviewed",
+        },
     },
     "zh-Hans": {
         "title_suffix": "A4 门诊患者单页指南",
@@ -79,7 +84,12 @@ HANDOUT_UI_I18N: dict[str, dict[str, Any]] = {
             "other": "临床研究",
         },
         "grade_labels": {"high": "高", "moderate": "中等", "low": "低", "very_low": "极低"},
-        "status_labels": {"ai_draft": "AI 初稿", "clinician_reviewed": "临床医生已审核"},
+        "status_labels": {
+            "ai_draft": "AI 初稿",
+            "clinician_reviewed": "临床医生已审核",
+            "approved_for_patient_use": "已获临床批准用于患者",
+            "clinician_verified": "临床医生已审核",
+        },
     },
     "ms": {
         "title_suffix": "Risalah Klinik A4 Pesakit",
@@ -113,7 +123,12 @@ HANDOUT_UI_I18N: dict[str, dict[str, Any]] = {
             "other": "kajian klinikal",
         },
         "grade_labels": {"high": "Tinggi", "moderate": "Sederhana", "low": "Rendah", "very_low": "Sangat Rendah"},
-        "status_labels": {"ai_draft": "Draf AI", "clinician_reviewed": "Disemak oleh Pakar Klinikal"},
+        "status_labels": {
+            "ai_draft": "Draf AI",
+            "clinician_reviewed": "Disemak oleh Pakar Klinikal",
+            "approved_for_patient_use": "Diluluskan untuk Kegunaan Pesakit",
+            "clinician_verified": "Disemak oleh Pakar Klinikal",
+        },
     },
     "ar": {
         "title_suffix": "نشرة عيادة للمريض (A4)",
@@ -147,7 +162,12 @@ HANDOUT_UI_I18N: dict[str, dict[str, Any]] = {
             "other": "دراسة سريرية",
         },
         "grade_labels": {"high": "مرتفع", "moderate": "متوسط", "low": "منخفض", "very_low": "منخفض جدًا"},
-        "status_labels": {"ai_draft": "مسودة ذكاء اصطناعي", "clinician_reviewed": "مراجعة سريرية"},
+        "status_labels": {
+            "ai_draft": "مسودة ذكاء اصطناعي",
+            "clinician_reviewed": "مراجعة سريرية",
+            "approved_for_patient_use": "معتمد لاستخدام المرضى",
+            "clinician_verified": "مراجعة سريرية",
+        },
     },
     "ta": {
         "title_suffix": "A4 மருத்துவமனை நோயாளர் கையேடு",
@@ -181,7 +201,12 @@ HANDOUT_UI_I18N: dict[str, dict[str, Any]] = {
             "other": "மருத்துவ ஆய்வு",
         },
         "grade_labels": {"high": "உயர்", "moderate": "நடுத்தர", "low": "குறைவு", "very_low": "மிகக் குறைவு"},
-        "status_labels": {"ai_draft": "AI வரைவு", "clinician_reviewed": "மருத்துவர் மதிப்பாய்வு செய்தது"},
+        "status_labels": {
+            "ai_draft": "AI வரைவு",
+            "clinician_reviewed": "மருத்துவர் மதிப்பாய்வு செய்தது",
+            "approved_for_patient_use": "நோயாளர் பயன்பாட்டிற்கு அனுமதிக்கப்பட்டது",
+            "clinician_verified": "மருத்துவர் மதிப்பாய்வு செய்தது",
+        },
     },
     "es": {
         "title_suffix": "Folleto Clínico A4 para Pacientes",
@@ -215,7 +240,12 @@ HANDOUT_UI_I18N: dict[str, dict[str, Any]] = {
             "other": "estudio clínico",
         },
         "grade_labels": {"high": "Alta", "moderate": "Moderada", "low": "Baja", "very_low": "Muy Baja"},
-        "status_labels": {"ai_draft": "Borrador de IA", "clinician_reviewed": "Revisado por Clínico"},
+        "status_labels": {
+            "ai_draft": "Borrador de IA",
+            "clinician_reviewed": "Revisado por Clínico",
+            "approved_for_patient_use": "Aprobado para Uso del Paciente",
+            "clinician_verified": "Revisado por Clínico",
+        },
     },
 }
 
@@ -311,8 +341,9 @@ def generate_clinic_handout(
     grade_label = lir.get("grade_label") or ui["grade_labels"].get(
         clinical_ir.grade_certainty, clinical_ir.grade_certainty.replace("_", " ")
     )
-    review_status_label = lir.get("review_status_label") or ui["status_labels"].get(
-        clinical_ir.review_status, clinical_ir.review_status.replace("_", " ")
+    review_status_label = ui["status_labels"].get(
+        clinical_ir.review_status,
+        lir.get("review_status_label") or clinical_ir.review_status.replace("_", " "),
     )
     followup_window = lir.get("followup_window") or clinical_ir.followup_window
     plain_delta_sentence = lir.get("plain_delta_sentence") or arr.plain_delta_sentence
@@ -343,6 +374,7 @@ def generate_clinic_handout(
         followup_window=followup_window,
         grade_label=grade_label,
         review_status_label=review_status_label,
+        clinician_signoff=clinical_ir.clinician_signoff,
         measurements_view=measurements_view,
         plain_delta_sentence=plain_delta_sentence,
         key_harms=key_harms,
