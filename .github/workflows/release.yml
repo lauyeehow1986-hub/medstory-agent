@@ -23,7 +23,7 @@ jobs:
           enable-cache: true
           python-version: "3.12"
 
-      - name: Sync dependencies & run tests + 10-case clinical safety eval
+      - name: Sync dependencies & run tests + 14-case clinical safety eval
         run: |
           uv sync --extra dev
           uv run pytest -v
@@ -44,9 +44,11 @@ jobs:
           required = [
               "mcp_server/templates/index.html.j2",
               "mcp_server/templates/handout.html.j2",
+              "mcp_server/templates/handout.js",
               "mcp_server/templates/styles.css",
               "mcp_server/templates/app.js",
               "mcp_server/bundled_skills/medstory-orchestrator/SKILL.md",
+              "mcp_server/bundled_skills/medstory-motion-storyboard/SKILL.md",
           ]
           missing = [r for r in required if r not in names]
           assert not missing, f"Missing required files inside wheel: {missing}"

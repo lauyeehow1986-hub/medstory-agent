@@ -35,3 +35,24 @@ def test_offline_preflight_readiness_passes():
     assert report["ready_for_real_world_test"] is True
     assert report["clinical_safety_eval"]["passed_cases"] == 14
     assert all(report["manifests_and_assets"].values())
+
+
+def test_release_metadata_versions_and_roadmap_consistent():
+    srv = json.loads((REPO_ROOT / "server.json").read_text(encoding="utf-8"))
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    pyproject = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    pkg = json.loads((REPO_ROOT / "package.json").read_text(encoding="utf-8"))
+
+    assert "your-org" not in json.dumps(srv)
+    assert "your-org" not in readme
+    assert srv["version"] == srv["packages"][0]["version"] == pkg["version"] == "0.6.1"
+    assert 'version = "0.6.1"' in pyproject
+
+    for rel in (
+        "docs/ROADMAP.md",
+        "docs/assets/preview-storyboard.png",
+        "docs/assets/preview-handout.png",
+    ):
+        asset = REPO_ROOT / rel
+        assert asset.exists() and asset.stat().st_size > 0, f"Missing or empty {rel}"
+

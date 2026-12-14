@@ -8,7 +8,7 @@
    ```
 3. Inspect the FastMCP server directly over JSON-RPC via the official MCP Inspector:
    ```bash
-   npm run inspect:cli   # Lists all 18 typed tools via @modelcontextprotocol/inspector
+   npm run inspect:cli   # Lists all 20 typed tools (+ 3 resources + 6 skills) via @modelcontextprotocol/inspector
    ```
 4. Smoke-test any real PubMed URL or health-news link:
    ```bash
@@ -16,20 +16,20 @@
    ```
 
 ## 2. Publish to PyPI via OIDC Trusted Publisher (Zero Static API Keys)
-1. Replace `your-org` with your GitHub username/organization in `server.json`, `README.md` (`<!-- mcp-name: ... -->`), and `mcp_server/tools/http_client.py`.
-2. On PyPI (`https://pypi.org/manage/account/publishing/`), add a Pending Trusted Publisher pointing to your GitHub repo, workflow `release.yml`, and environment `pypi`.
+1. `server.json`, `README.md` (`<!-- mcp-name: ... -->`), and `mcp_server/tools/http_client.py` are pre-configured for `lauyeehow1986-hub` (if self-hosting from a fork, replace `lauyeehow1986-hub` with your GitHub username/organization).
+2. On PyPI (`https://pypi.org/manage/account/publishing/`), add a Pending Trusted Publisher pointing to your GitHub repo (`medstory-agent`), workflow `release.yml`, and environment `pypi`.
 3. Tag and push:
    ```bash
-   git tag v0.5.0 && git push origin v0.5.0
+   git tag -a v0.6.1 -m "MedStory v0.6.1" && git push origin v0.6.1
    ```
-   GitHub Actions runs `uv build`, checks that templates and `bundled_skills` are packed inside the wheel, and publishes via `pypa/gh-action-pypi-publish@release/v1`.
+   GitHub Actions runs `uv build`, checks that templates (`handout.js`, `.j2`, `.css`, `.js`) and all 6 `bundled_skills` are packed inside the wheel, and publishes via `pypa/gh-action-pypi-publish@release/v1`.
 4. Anyone can then launch MedStory globally with zero clone:
    ```bash
    uvx --from medstory-agent medstory-mcp
    ```
 
 ## 3. Publish to the Official MCP Registry (`registry.modelcontextprotocol.io`)
-1. Confirm `README.md` includes `<!-- mcp-name: io.github.<your-org>/medstory-mcp -->` matching `server.json`.
+1. Confirm `README.md` includes `<!-- mcp-name: io.github.lauyeehow1986-hub/medstory-mcp -->` matching `server.json`.
 2. Install `mcp-publisher` (`brew install mcp-publisher` or release binary), then validate and publish:
    ```bash
    mcp-publisher validate

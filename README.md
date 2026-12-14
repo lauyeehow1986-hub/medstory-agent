@@ -1,25 +1,87 @@
-<!-- mcp-name: io.github.your-org/medstory-mcp -->
+<!-- mcp-name: io.github.lauyeehow1986-hub/medstory-mcp -->
 
-# MedStory v0.6 (`medstory-agent`)
+# MedStory (`medstory-agent`)
 
-Open-source **Fat-MCP + Thin-Skill** medical publication data storytelling platform for **Antigravity IDE (Neon)**, **Gemini Mini**, **Gemini CLI**, **Claude Code**, **Cursor**, and **VS Code**.
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-0b4f8c.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](pyproject.toml)
+[![MCP Surface](https://img.shields.io/badge/FastMCP-20%20Tools%20%C2%B7%203%20Resources%20%C2%B7%206%20Skills-0b4f8c.svg)](mcp_server/server.py)
+[![Clinical Safety Evals](https://img.shields.io/badge/Safety%20Evals-14%2F14%20Passing-157347.svg)](evals/run_eval_harness.py)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2%20AA-0%20axe%20violations-157347.svg)](tests/playwright/a11y.spec.mjs)
 
-## What Is New in v0.6 (20 Typed MCP Tools · 3 Resources · 6 Portable Skills)
-- **Storyboard-First Dual-Output (`PanelBeat` + `scripts/render_storyboard_video.mjs`):** Unified learner-paced **Interactive Kinetic Storyboard Stage** (12–16 `PanelBeat`s bound directly to deterministic mechanism SVG/cohort/100-person icon-array/GRADE/action panels + script-scaled captions `zh-Hans <= 9 CPS`, `en`/`ms`/`ar` `<= 20 CPS`, `<bdi>` RTL numeric isolation) paired with a collapsed secondary **"Watch, Download, or Share Video"** MP4 drawer rendered from the exact same DOM/SVG frames (`--profile=gentle|reduced`, `--aspect=16:9|9:16`, FFmpeg `loudnorm` CRF 26, lazy SW `RUNTIME_VIDEO_URLS` `206` Range caching). Also includes `medstory-motion-storyboard` skill and `medstory://schemas/panel-beat-spec` MCP resource.
-- **Paywalled Abstract-Only Banner + Local PDF Ingest (`ingest_local_pdf` via `pypdf`):** Automatically detects `abstract_only` vs. `full_text` from Europe PMC, displays a CONSORT Harms paywall disclosure banner when full side-effect tables were unavailable, and supports local PDF extraction for clinician-supplied papers.
-- **Who Paid for This Study? (`FundingAndCOI`):** Deterministically parses PubMed XML `<GrantList>` & `<CoiStatement>` plus Crossref REST `funder` metadata and ClinicalTrials.gov v2 lead sponsors.
-- **Structured "Were People Like Me Included?" Card (`CohortDemographics`):** Highlights age range, sex split, regional/Asian representation, and key exclusion criteria (e.g., pregnancy, severe kidney disease).
-- **Continuous-Outcome & MCID Gauge (`evaluate_continuous_outcome_mcid`):** Compares continuous changes (HbA1c, blood pressure, pain, weight) against Minimal Clinically Important Difference (MCID) thresholds with an accessible before-vs.-after SVG number line.
-- **Locale-Aware CJK & Multilingual Readability Linter (`readability.py`) + CSP-Safe Multi-Locale Handouts:** Enforces <=30 CJK characters per Easy Read sentence (`zh-Hans`/`zh-Hant`/`ja`), catches locale-specific clinical mistranslation traps, and compiles CSP-safe `handout.js` + per-locale A4 QR `handout_{locale}.html`.
-- **Complete Open-Source Repo Hygiene:** Ships `LICENSE` (Apache-2.0), `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, and a **14-case Clinical Safety Eval Harness**.
+**Turn any PubMed URL, DOI, local clinical PDF, or mainstream health-news article into a zero-CDN, multilingual, dyslexia-friendly patient data story, Interactive Kinetic Storyboard, narrated MP4 explainer, and A4 clinic QR handout.**
 
-## Quick Install & Stress-Test Launch
+**[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/medstory-agent/)** · **[Platform Roadmap →](docs/ROADMAP.md)** · **[Publishing Guide →](PUBLISHING.md)**
+
+---
+
+## Why MedStory Exists
+
+Patients and caregivers routinely encounter paywalled journal jargon, misleading health headlines, relative-risk exaggeration, and mixed lab unit standards (`mg/dL` vs. `mmol/L`), while clinicians have little time to re-author patient handouts in multiple languages. Letting a raw LLM summarize a paper from scratch risks silent arithmetic errors, dropped side-effect context, unreadable walls of text, and dangerous `STOP` ↔ `CONTINUE` translation flips.
+
+MedStory applies a strict **Fat-MCP + Thin-Skill** contract: **AI handles narrative clarity, never arithmetic or raw layout HTML**. Every ARR/RRR/NNT calculation, Hazard Ratio/Odds Ratio-to-absolute-risk conversion, Year 1/3/5 projection, 14-analyte lab conversion, MCID gauge, USP pictogram SVG, ISO QR code, readability gate, and blind back-translation polarity check executes deterministically inside typed `medstory-mcp` tools (`v0.6.1`).
+
+---
+
+## Live Preview (`PMID 43165685`)
+
+| Interactive Kinetic Storyboard (`PanelBeat`) | Printable A4 Clinic QR Handout |
+|---|---|
+| ![Interactive Kinetic Storyboard](docs/assets/preview-storyboard.png) | ![A4 Printable Clinic QR Handout](docs/assets/preview-handout.png) |
+
+---
+
+## Key Capabilities (v0.6.1)
+
+- **Storyboard-First Dual-Output (`PanelBeat` + `scripts/render_storyboard_video.mjs`):** Unified learner-paced **Interactive Kinetic Storyboard Stage** (12–16 `PanelBeat`s bound to `ClinicalStoryIR` mechanism SVGs, cohort spotlights, 100-person icon arrays, harms/GRADE meters, and action panels; script-scaled captions `zh-Hans <= 9 CPS`, `en`/`ms`/`ar` `<= 20 CPS`; `<bdi>` RTL numeric isolation) paired with a collapsed secondary **"Watch, Download, or Share Video"** MP4 drawer compiled from the exact same DOM/SVG frames (`--profile=gentle|reduced`, `--aspect=16:9|9:16`, FFmpeg `loudnorm` CRF 26, lazy SW `RUNTIME_VIDEO_URLS` `206` Range caching).
+- **Zero-CDN Offline PWA & Multi-Locale QR Handouts:** Strict air-gapped Content Security Policy (`default-src 'self'`), lean `<300 KB` Service Worker core precache (`sw.js`), pure-Python ISO/IEC 18004 QR SVG encoder, CSP-safe `handout.js`, and per-locale `handout_{locale}.html`.
+- **Clinical Evidence & Bias Guardrails:** Automatic `abstract_only` vs. `full_text` disclosure banners, `ingest_local_pdf` (`pypdf`), PubMed `<GrantList>`/`<CoiStatement>` + Crossref `FundingAndCOI`, Cochrane `systematic[sb]` / OpenAlex systematic review context, Crossref Retraction Watch checks, and `CohortDemographics` (*"Were People Like Me Included?"*).
+- **Clinical Safety & Multilingual Gatekeeping:** 14-analyte SI/conventional unit converter (`mmol/L`, `µmol/L`, `mmol/mol`), Continuous-Outcome MCID SVG gauge, Grade 6–8 English Plain Track + Easy Read (`<=15` words / `<=30` CJK chars), 6-locale UI/ARIA chrome (`en`, `zh-Hans`, `ms`, `ar` RTL, `ta`, `es`), and mandatory blind back-translation numeric parity + `STOP`/`CONTINUE` polarity lock (`14/14` safety evals).
+
+---
+
+## 30-Second Quickstart
+
+### Option A — Run Anywhere via `uvx` (No Clone Required)
 ```bash
-unzip medstory-antigravity-kit-v0.6.zip
+uvx --from medstory-agent medstory-mcp
+```
+Ready-to-use client configs are included for Antigravity IDE (`.agents/mcp.json`), Gemini CLI (`.gemini/settings.json`), Claude Code (`.mcp.json`), Cursor (`.cursor/mcp.json`), VS Code (`.vscode/mcp.json`), and FastMCP CLI (`fastmcp.json`).
+
+### Option B — Local Workspace, 6 Agent Skills & Pre-Flight
+```bash
+git clone https://github.com/lauyeehow1986-hub/medstory-agent.git
 cd medstory-agent
-cp .env.example .env
-chmod +x install.sh && ./install.sh            # Windows PowerShell: .\install.ps1
-uv run medstory-preflight --live-network       # Probe all 6 live biomedical APIs
+cp .env.example .env                             # Add optional NCBI/OpenAlex keys + contact email
+./install.sh                                     # Windows PowerShell: .\install.ps1 (installs all 6 skills)
+uv run medstory-preflight --live-network         # Probe runtime, manifests, 14 safety evals & 6 biomedical APIs
+npm run inspect:cli                              # Enumerate all 20 typed MCP tools over stdio JSON-RPC
 uv run python scripts/real_world_smoke.py https://pubmed.ncbi.nlm.nih.gov/31535829/
 ```
-See [PUBLISHING.md](PUBLISHING.md) for PyPI Trusted Publishing (`uvx --from medstory-agent medstory-mcp`), MCP Inspector, and Official MCP Registry instructions.
+
+---
+
+## Architecture (`20` Tools · `3` Resources · `1` Prompt · `6` Skills)
+
+```text
+PubMed / PDF / News ──▶ ingest_medical_source / ingest_local_pdf + find_higher_level_evidence
+                    ──▶ convert_hr_or_to_absolute_risk / compute_clinical_risk_and_units / project_time_horizons / MCID
+                    ──▶ build_mechanism_diagram + resolve_ontology_glossary + list_clinical_pictograms
+                    ──▶ audit_readability_and_easy_read (EN/CJK) + verify_backtranslation_safety (acts + PanelBeats)
+                    ──▶ synthesize_synced_audio + export_remotion_video_spec (16:9 / 9:16 MP4 + WebVTT)
+                    ──▶ compile_medstory_bundle(offline_mode=True) ──▶ verify_wcag_and_fidelity_gate + Playwright axe-core
+```
+
+- **MCP Resources:** `medstory://schemas/unit-factors`, `medstory://catalog/pictograms`, `medstory://schemas/panel-beat-spec`
+- **MCP Prompt:** `medstory_from_url`
+- **Portable Skills (`skills/`):** `medstory-orchestrator`, `medstory-clinical-evidence`, `medstory-plain-easy-read`, `medstory-safe-localization`, `medstory-a11y-multimodal`, `medstory-motion-storyboard`
+
+---
+
+## Verification & Governance Docs
+
+- [Platform Roadmap (Phases 1–4)](docs/ROADMAP.md)
+- [Publishing & Official MCP Registry Guide](PUBLISHING.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Apache-2.0 License](LICENSE)
+
+> **Medical Disclaimer:** MedStory translates published research into accessible plain-language summaries for education and shared clinical discussion. Generated stories are **AI drafts** unless explicitly reviewed by a qualified clinician and do not constitute personal medical advice.

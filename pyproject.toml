@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "medstory-agent"
-version = "0.6.0"
-description = "Fat-MCP + Thin-Skill medical publication data storytelling platform (WCAG 2.2 AA/AAA, Zero-CDN Offline PWA, Local PDF Ingest, Funding/COI, Cohort Demographics, Continuous MCID Gauge, CJK/Multilingual Readability, Clinic QR Handout, Remotion Video)"
+version = "0.6.1"
+description = "Fat-MCP + Thin-Skill medical publication data storytelling platform (Storyboard-First PanelBeat, 20 MCP tools, 6 Agent Skills, WCAG 2.2 AA, Zero-CDN Offline PWA, Clinic QR Handout)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.12"
