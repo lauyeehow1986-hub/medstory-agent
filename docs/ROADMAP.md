@@ -38,9 +38,9 @@ This roadmap tracks the evolution of **MedStory (`medstory-agent`)** from a veri
 
 ---
 
-## Phase 4 — Standalone BYO-LLM CLI, Eval Expansion & Research Publication
+## Phase 4 — Standalone BYO-LLM CLI, Eval Expansion & Ecosystem Integration *(Completed)*
 **Goal:** Lower barriers for clinical educators outside AI coding IDEs while tightening automated safety guarantees.
 
-- **BYO-LLM CLI (`medstory generate <PMID|URL|PDF>`):** Optional CLI extra (`--provider gemini|openai|ollama`) orchestrating the same 6 skills and 20 deterministic FastMCP tools cleanly without manual IDE prompting.
-- **20-Case Clinical Safety Eval Harness:** Expand from 14 to 20+ adversarial cases covering `PanelBeat` script CPS/line-wrap bounds, Tamil (`ta`) clinical idioms/readability, tamper-evident sign-off downgrade, and `render_mp4` spec parity.
-- **Ecosystem & Methods Manuscript:** Optional upstream triage integration with forensic literature auditing and a reproducible evaluation study (*JMIR* / *JAMIA Open*) benchmarking deterministic `ClinicalStoryIR` + `PanelBeat` safety gates across multiple scripts.
+- [x] **BYO-LLM CLI (`mcp_server/cli.py` → `medstory`):** Added `medstory generate <PMID|URL|PDF|bundle> --provider dry-run|gemini|openai|ollama` plus `medstory eval`, `medstory preflight`, and `medstory review` driving the exact deterministic Fat-MCP pipeline.
+- [x] **20-Case Clinical Safety Eval Harness (`eval_harness.py`):** Expanded from 14 to **20** automated cases covering `PanelBeat` numeric drift (`E15`), `zh-Hans` CPS pacing / `16:9` props / lazy SW video caching (`E16`), Tamil `கல்வித் துறை` / Indic SVG bounds (`E17`), tamper-evident `ClinicianSignOff` mutation detection (`E18`), unsigned status downgrade (`E19`), and GRIM forensic pre-screen blocking (`E20`).
+- [x] **Forensic Pre-Screen & Manuscript Draft:** Added `forensic_bridge.py` (`check_grim_percentage_plausibility`, `screen_paper_forensic_integrity` wired into `medstory-review inspect` and `medstory generate`), Tamil `ED` trap rules in `readability.py`, and [METHODS_PAPER_DRAFT.md](METHODS_PAPER_DRAFT.md) for reproducibility and *JMIR*-style dissemination.

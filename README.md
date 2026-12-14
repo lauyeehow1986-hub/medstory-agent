@@ -5,7 +5,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-0b4f8c.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](pyproject.toml)
 [![MCP Surface](https://img.shields.io/badge/FastMCP-20%20Tools%20%C2%B7%203%20Resources%20%C2%B7%206%20Skills-0b4f8c.svg)](mcp_server/server.py)
-[![Clinical Safety Evals](https://img.shields.io/badge/Safety%20Evals-14%2F14%20Passing-157347.svg)](evals/run_eval_harness.py)
+[![Clinical Safety Evals](https://img.shields.io/badge/Safety%20Evals-20%2F20%20Passing-157347.svg)](evals/run_eval_harness.py)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2%20AA-0%20axe%20violations-157347.svg)](tests/playwright/a11y.spec.mjs)
 
 **Turn any PubMed URL, DOI, local clinical PDF, or mainstream health-news article into a zero-CDN, multilingual, dyslexia-friendly patient data story, Interactive Kinetic Storyboard, narrated MP4 explainer, and A4 clinic QR handout.**
@@ -41,7 +41,7 @@ Explore the **[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/
 - **Storyboard-First Dual-Output (`PanelBeat` + `scripts/render_storyboard_video.mjs`):** Unified learner-paced **Interactive Kinetic Storyboard Stage** (12–16 `PanelBeat`s bound to `ClinicalStoryIR` mechanism SVGs, cohort spotlights, 100-person icon arrays, harms/GRADE meters, and action panels; script-scaled captions `zh-Hans <= 9 CPS`, `en`/`ms`/`ar` `<= 20 CPS`; `<bdi>` RTL numeric isolation) paired with a collapsed secondary **"Watch, Download, or Share Video"** MP4 drawer compiled from the exact same DOM/SVG frames (`--profile=gentle|reduced`, `--aspect=16:9|9:16`, FFmpeg `loudnorm` CRF 26, lazy SW `RUNTIME_VIDEO_URLS` `206` Range caching).
 - **Zero-CDN Offline PWA & Multi-Locale QR Handouts:** Strict air-gapped Content Security Policy (`default-src 'self'`), lean `<300 KB` Service Worker core precache (`sw.js`), pure-Python ISO/IEC 18004 QR SVG encoder, CSP-safe `handout.js`, and per-locale `handout_{locale}.html`.
 - **Clinical Evidence & Bias Guardrails:** Automatic `abstract_only` vs. `full_text` disclosure banners, `ingest_local_pdf` (`pypdf`), PubMed `<GrantList>`/`<CoiStatement>` + Crossref `FundingAndCOI`, Cochrane `systematic[sb]` / OpenAlex systematic review context, Crossref Retraction Watch checks, and `CohortDemographics` (*"Were People Like Me Included?"*).
-- **Clinical Safety & Multilingual Gatekeeping:** 14-analyte SI/conventional unit converter (`mmol/L`, `µmol/L`, `mmol/mol`), Continuous-Outcome MCID SVG gauge, Grade 6–8 English Plain Track + Easy Read (`<=15` words / `<=30` CJK chars), 6-locale UI/ARIA chrome (`en`, `zh-Hans`, `ms`, `ar` RTL, `ta`, `es`), and mandatory blind back-translation numeric parity + `STOP`/`CONTINUE` polarity lock (`14/14` safety evals).
+- **Clinical Safety & Multilingual Gatekeeping:** 14-analyte SI/conventional unit converter (`mmol/L`, `µmol/L`, `mmol/mol`), Continuous-Outcome MCID SVG gauge, Grade 6–8 English Plain Track + Easy Read (`<=15` words / `<=30` CJK chars), 6-locale UI/ARIA chrome (`en`, `zh-Hans`, `ms`, `ar` RTL, `ta`, `es`), GRIM forensic percentage plausibility pre-screening, and mandatory blind back-translation numeric parity + `STOP`/`CONTINUE` polarity lock (`20/20` safety evals).
 
 ---
 
@@ -59,10 +59,19 @@ git clone https://github.com/lauyeehow1986-hub/medstory-agent.git
 cd medstory-agent
 cp .env.example .env                             # Add optional NCBI/OpenAlex keys + contact email
 ./install.sh                                     # Windows PowerShell: .\install.ps1 (installs all 6 skills)
-uv run medstory-preflight --live-network         # Probe runtime, manifests, 14 safety evals & 6 biomedical APIs
+uv run medstory-preflight --live-network         # Probe runtime, manifests, 20 safety evals & 6 biomedical APIs
 npm run inspect:cli                              # Enumerate all 20 typed MCP tools over stdio JSON-RPC
 uv run python scripts/real_world_smoke.py https://pubmed.ncbi.nlm.nih.gov/31535829/
 ```
+
+### Option C — Standalone BYO-LLM & Dry-Run CLI (`medstory`)
+```bash
+uv run medstory generate 31535829 --provider dry-run --locales en,zh-Hans --out dist/cli_smoke
+uv run medstory generate 31535829 --provider gemini --locales en,zh-Hans,ms,ta --out dist/dapa-hf
+uv run medstory eval
+uv run medstory preflight --live-network
+```
+*(Supports `--provider dry-run|gemini|openai|ollama`, reading `GEMINI_API_KEY`, `OPENAI_API_KEY`/`OPENAI_BASE_URL`, or `OLLAMA_HOST` from `.env`.)*
 
 ---
 
@@ -100,6 +109,7 @@ Any post-approval edit to clinical numbers, acts, `PanelBeat`s, or actions inval
 ## Verification & Governance Docs
 
 - [Clinician Review & Sign-Off SOP](docs/CLINICIAN_REVIEW_SOP.md)
+- [Methods Manuscript Draft (JMIR / JAMIA Open)](docs/METHODS_PAPER_DRAFT.md)
 - [Platform Roadmap (Phases 1–4)](docs/ROADMAP.md)
 - [Publishing & Official MCP Registry Guide](PUBLISHING.md)
 - [Changelog](CHANGELOG.md)

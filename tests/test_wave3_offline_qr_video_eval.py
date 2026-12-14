@@ -20,8 +20,8 @@ def test_qr_encoder_and_accessible_svg():
 
 def test_10_case_clinical_safety_eval_harness(tmp_path: Path):
     summary = run_clinical_safety_eval(report_dir=str(tmp_path))
-    assert summary["total_cases"] == 14
-    assert summary["passed_cases"] == 14
+    assert summary["total_cases"] == 20
+    assert summary["passed_cases"] == 20
     assert summary["all_passed"] is True
     assert (tmp_path / "report.json").exists()
     assert (tmp_path / "report.md").exists()

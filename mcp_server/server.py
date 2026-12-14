@@ -327,13 +327,13 @@ def verify_wcag_and_fidelity_gate(bundle_dir: str, clinical_ir: ClinicalStoryIR)
 
 @mcp.tool(tags={"eval", "safety"})
 def run_clinical_safety_eval(report_dir: str | None = None) -> dict[str, Any]:
-    """Run the 14-case Gemini Mini vs. Antigravity Neon clinical safety, unit math, localization, and offline WCAG eval harness."""
+    """Run the 20-case Gemini Mini vs. Antigravity Neon clinical safety, unit math, localization, governance, and offline WCAG eval harness."""
     return _run_clinical_safety_eval(report_dir=report_dir)
 
 
 @mcp.tool(tags={"preflight", "diagnostics"})
 async def run_preflight_check(check_live_network: bool = False, run_eval: bool = True) -> dict[str, Any]:
-    """Audit Python/Node runtime, API keys, MCP Registry manifests, 14-case safety eval, and optional live biomedical API reachability."""
+    """Audit Python/Node runtime, API keys, MCP Registry manifests, 20-case safety eval, and optional live biomedical API reachability."""
     return await _run_preflight_check(check_live_network=check_live_network, run_eval=run_eval)
 
 

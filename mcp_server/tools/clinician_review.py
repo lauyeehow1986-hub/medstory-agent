@@ -10,6 +10,7 @@ from typing import Any, Literal
 
 from mcp_server.schemas.clinical_ir import ClinicalStoryIR, ClinicianSignOff
 from mcp_server.schemas.storyboard import LocalizedStoryboardBundle
+from mcp_server.tools.forensic_bridge import screen_paper_forensic_integrity
 
 REQUIRED_CHECKLIST_KEYS: tuple[str, ...] = (
     "absolute_risk_numbers_verified",
@@ -215,6 +216,7 @@ def inspect_bundle_for_review(bundle_dir: str) -> dict[str, Any]:
     po = ir["primary_outcome"]
     arr = po["icon_array_100"]
     governance = verify_clinician_signoff(ir, bundles)
+    forensic_prescreen = screen_paper_forensic_integrity(ir)
 
     locale_audits = {
         loc: {
@@ -258,6 +260,7 @@ def inspect_bundle_for_review(bundle_dir: str) -> dict[str, Any]:
         "funding_summary": (ir.get("funding_and_coi") or {}).get("plain_funding_summary"),
         "news_hype_delta": ir.get("news_hype_delta"),
         "locale_audits": locale_audits,
+        "forensic_prescreen": forensic_prescreen,
         "governance": governance,
     }
 
@@ -366,6 +369,8 @@ def cli_main() -> None:
             print(f"Harms: {dossier['key_harms']}")
             print(f"Funding: {dossier['funding_summary']}")
             print(f"Locales: {list(dossier['locale_audits'].keys())}")
+            fp = dossier["forensic_prescreen"]
+            print(f"Forensic Pre-Screen: tier={fp['integrity_tier']} | flags={len(fp['flags'])}")
             print(
                 f"Governance: status={gov['effective_review_status']} | "
                 f"integrity_valid={gov['integrity_valid']} | sha256={gov['content_sha256'][:12]}"

@@ -2,6 +2,11 @@
 
 All notable changes to `medstory-agent` are documented in this file.
 
+## [Unreleased] — Platform Roadmap Phases 2–4 (Evidence Library, Governance & CLI)
+- **4-Archetype Evidence Library & Filterable Portal (`docs/index.html`):** Published *DAPA-TAVI* (5 locales incl. Tamil `ta`), *PREVIEW HbA1c MCID*, *Tirzepatide News Reality Check*, alongside *Prostate Ferroptosis* MP4s, CSP-safe `docs/library.js`, and `.github/ISSUE_TEMPLATE/request-guide.yml`.
+- **3-Tier Clinical Governance & Tamper-Evident Sign-Off (`medstory-review`):** Upgraded `ReviewStatusType`, added canonical `content_sha256`-bound `ClinicianSignOff` verification across `compiler.py`, `verify_gate.py`, UI/handout templates, and `docs/CLINICIAN_REVIEW_SOP.md`.
+- **Standalone BYO-LLM CLI (`medstory`), Forensic Pre-Screen & 20-Case Eval Harness:** Added `mcp_server/cli.py` (`generate --provider dry-run|gemini|openai|ollama`, `eval`, `preflight`, `review`), `mcp_server/tools/forensic_bridge.py` (`check_grim_percentage_plausibility`, `screen_paper_forensic_integrity`), Tamil `கல்வித் துறை` / `ED` trap rules, expanded evals from `14` to **`20`** cases, and drafted `docs/METHODS_PAPER_DRAFT.md`.
+
 ## [0.6.1] — Storyboard-First Dual-Output (`PanelBeat`), MCP & 6-Skill Upgrade
 - **Unified Interactive Kinetic Storyboard (`PanelBeat`) + Collapsed MP4 Drawer:** Replaced generic vertical slideshow + stacked video duplication with a single learner-paced Kinetic Storyboard Stage (`12–16` `PanelBeat`s bound to `ClinicalStoryIR` mechanism SVGs, cohort spotlights, 100-person icon arrays, harms/GRADE meters, and action panels) plus a secondary collapsed `<details id="video-mp4-drawer">` (`16:9` / `9:16` MP4 + 12-cue WebVTT).
 - **Zero-New-Deps Shared-DOM Video Renderer (`scripts/render_storyboard_video.mjs`):** Captures `window.__medstorySeek(p)` across the live PWA canvas and compiles `loudnorm` / CRF 26 MP4s (`--profile=gentle|reduced`, `--aspect=16:9|9:16`), wired directly into `export_remotion_video_spec(..., motion_profile=..., aspect_ratio=..., render_mp4=...)`.

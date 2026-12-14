@@ -33,7 +33,7 @@ def test_fastmcp_and_multi_agent_configs_valid_json():
 def test_offline_preflight_readiness_passes():
     report = asyncio.run(run_preflight_check(check_live_network=False, run_eval=True))
     assert report["ready_for_real_world_test"] is True
-    assert report["clinical_safety_eval"]["passed_cases"] == 14
+    assert report["clinical_safety_eval"]["passed_cases"] == 20
     assert all(report["manifests_and_assets"].values())
 
 

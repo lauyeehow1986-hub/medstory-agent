@@ -1,4 +1,4 @@
-"""CLI runner for the 10-case MedStory Clinical Safety & Accessibility Evaluation Harness."""
+"""CLI runner for the 20-case MedStory Clinical Safety & Accessibility Evaluation Harness."""
 import sys
 
 from mcp_server.tools.eval_harness import run_clinical_safety_eval

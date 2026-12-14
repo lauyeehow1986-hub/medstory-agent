@@ -34,6 +34,7 @@ dev = [
 ]
 
 [project.scripts]
+medstory = "mcp_server.cli:cli_main"
 medstory-mcp = "mcp_server.server:main"
 medstory-preflight = "mcp_server.tools.preflight:cli_main"
 medstory-review = "mcp_server.tools.clinician_review:cli_main"

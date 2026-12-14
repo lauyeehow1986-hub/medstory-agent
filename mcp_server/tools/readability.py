@@ -30,6 +30,7 @@ LOCALE_BANNED_PATTERNS: dict[str, dict[str, str]] = {
     },
     "ta": {
         r"\b(?:BID|QID|PRN|ED)\b": "Unexpanded clinical abbreviation in Tamil text; write full Tamil phrase.",
+        r"கல்வித்\s*துறை": "Mistranslated 'ED' as 'கல்வித் துறை' (education department); use 'அவசர சிகிச்சைப் பிரிவு' (emergency room).",
     },
     "es": {
         r"si\s+pasa\s+afuera": "Mistranslated 'pass out' as 'si pasa afuera'; use 'si se desmaya'.",

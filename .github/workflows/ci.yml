@@ -1,4 +1,4 @@
-name: MedStory v0.6 CI, 14-Case Clinical Safety Eval & WCAG 2.2 Gate
+name: MedStory v0.6 CI, 20-Case Clinical Safety Eval & WCAG 2.2 Gate
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   test-and-a11y:
-    name: Python Tests, 14-Case Clinical Safety Eval & Playwright WCAG 2.2 AA Gate
+    name: Python Tests, 20-Case Clinical Safety Eval & Playwright WCAG 2.2 AA Gate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -33,7 +33,7 @@ jobs:
       - name: Run Python unit & safety-gate tests
         run: uv run pytest -v
 
-      - name: Run 14-Case Clinical Safety Eval Harness
+      - name: Run 20-Case Clinical Safety Eval Harness
         run: uv run python evals/run_eval_harness.py
 
       - name: Run MedStory Pre-Flight Readiness Audit

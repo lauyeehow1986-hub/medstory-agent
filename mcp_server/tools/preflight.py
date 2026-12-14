@@ -126,7 +126,7 @@ async def run_preflight_check(
       - Runtime & optional tooling (Python 3.12+, uv, node, npx, httpx, fastmcp, trafilatura, textstat, kokoro, piper)
       - Environment keys (MEDSTORY_CONTACT_EMAIL, NCBI_API_KEY, OPENALEX_API_KEY)
       - Templates, server.json (<=100 char desc + README mcp-name marker), fastmcp.json
-      - 14-case Clinical Safety & Accessibility Eval Harness
+      - 20-case Clinical Safety, Storyboard & Governance Eval Harness
       - Optional live latency/HTTP reachability probe across all 6 biomedical APIs
     """
     env_status = {
@@ -191,7 +191,7 @@ def cli_main() -> None:
         print(f"Python: {report['runtime']['python_version']} | uv: {report['runtime']['uv_cli']} | node: {report['runtime']['node_cli']}")
         print(f"Env: {report['environment']}")
         print(f"Manifests/Assets: {report['manifests_and_assets']}")
-        print(f"14-Case Safety Eval: {report['clinical_safety_eval']}")
+        print(f"20-Case Safety Eval: {report['clinical_safety_eval']}")
         if report["live_network_probes"]:
             print("Live Biomedical API Probes:")
             for p in report["live_network_probes"]:

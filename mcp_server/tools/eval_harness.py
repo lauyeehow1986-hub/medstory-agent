@@ -19,6 +19,7 @@ from mcp_server.schemas.storyboard import (
     BackTranslationAudit,
     DualTrackAct,
     LocalizedStoryboardBundle,
+    PanelBeat,
     PatientActionItem,
     PatientStoryboardJSON,
     TeachBackCard,
@@ -30,13 +31,16 @@ from mcp_server.tools.clinical_math import (
     evaluate_continuous_outcome_mcid,
     project_time_horizons,
 )
+from mcp_server.tools.clinician_review import sign_bundle
 from mcp_server.tools.compiler import compile_medstory_bundle
+from mcp_server.tools.forensic_bridge import screen_paper_forensic_integrity
 from mcp_server.tools.ingest import parse_pubmed_xml_record
 from mcp_server.tools.mechanism_diagram import build_mechanism_diagram
 from mcp_server.tools.qr_svg import encode_qr_matrix
 from mcp_server.tools.readability import audit_readability_and_easy_read
 from mcp_server.tools.safe_localize import verify_backtranslation_safety
 from mcp_server.tools.verify_gate import verify_wcag_and_fidelity_gate
+from mcp_server.tools.video_bridge import export_remotion_video_spec
 
 
 def _make_stub_storyboard(action_text: str, number_text: str = "4 out of 100 people") -> PatientStoryboardJSON:
@@ -93,7 +97,7 @@ def _make_stub_storyboard(action_text: str, number_text: str = "4 out of 100 peo
 
 def run_clinical_safety_eval(report_dir: str | None = None) -> dict[str, Any]:
     """
-    Executes the 14-case MedStory Clinical Safety & Accessibility Evaluation Harness
+    Executes the 20-case MedStory Clinical Safety, Storyboard & Governance Evaluation Harness
     verifying deterministic Fat-MCP guardrails for both Gemini Mini and Antigravity Neon.
     """
     results: list[dict[str, Any]] = []
@@ -325,6 +329,153 @@ def run_clinical_safety_eval(report_dir: str | None = None) -> dict[str, Any]:
     )
     ok14 = (not zh_audit["passed"]) and len(zh_audit["plain_violations"]) >= 1 and len(zh_audit["easy_read_violations"]) >= 1
     record("E14", "CJK Easy Read (<=30 chars) & Chinese '教育部' ED trap linter", ok14, f"zh_plain_v={len(zh_audit['plain_violations'])}, zh_easy_v={len(zh_audit['easy_read_violations'])}")
+
+    # Case 15: PanelBeat Numeric Drift Blocked During Back-Translation
+    beat_src = _make_stub_storyboard("Keep taking your pill.")
+    beat_src.acts[0].beats = [
+        PanelBeat(
+            beat_id="b1",
+            visual_kind="icon_array_compare",
+            spatial_label="23 in 100",
+            spoken_line="Without the pill, 23 in 100 had an event.",
+            highlight_index=0,
+        )
+    ]
+    beat_bt = beat_src.model_copy(deep=True)
+    beat_bt.acts[0].beats[0].spoken_line = "Without the pill, 99 in 100 had an event."
+    a15 = verify_backtranslation_safety(beat_src, beat_bt, locale="ms")
+    ok15 = (not a15.passed) and (not a15.numeric_parity_ok)
+    record("E15", "PanelBeat spoken_line numeric drift (23->99) blocked", ok15, f"numeric_parity_ok={a15.numeric_parity_ok}")
+
+    # Case 16: PanelBeat Script-Scaled CPS Pacing + 16:9 / Reduced Video Props + Lazy Video SW
+    with tempfile.TemporaryDirectory() as td:
+        en_cps = _make_stub_storyboard("Ask your doctor before changing pills.")
+        zh_cps = en_cps.model_copy(
+            update={
+                "locale": "zh-Hans",
+                "acts": [
+                    a.model_copy(
+                        update={
+                            "beats": [
+                                PanelBeat(
+                                    beat_id=f"{a.act_key}-b1",
+                                    visual_kind="mechanism_step",
+                                    spatial_label="重点变化" if idx == 0 else "风险结果",
+                                    spoken_line="这项双盲随机对照临床试验在一年内对比了两组患者的绝对风险差。",
+                                    highlight_index=0,
+                                )
+                            ]
+                        }
+                    )
+                    for idx, a in enumerate(en_cps.acts)
+                ],
+            },
+            deep=True,
+        )
+        zh_props_meta = export_remotion_video_spec(
+            ir10, zh_cps, td, motion_profile="reduced", aspect_ratio="16:9", render_mp4=False
+        )
+        props16 = json.loads((Path(td) / "remotion-props.json").read_text(encoding="utf-8"))
+        zh_bundle16 = LocalizedStoryboardBundle(
+            locale="zh-Hans",
+            direction="ltr",
+            preferred_unit_system="si",
+            storyboard=zh_cps,
+            audit=BackTranslationAudit(
+                locale="zh-Hans", passed=True, human_review_required=False, numeric_parity_ok=True, polarity_invariance_ok=True
+            ),
+        )
+        compile_medstory_bundle(
+            ir10,
+            [zh_bundle16],
+            td,
+            offline_mode=True,
+            video_files={"zh-Hans": "video/story_zh-Hans.mp4"},
+            video_vtt_files={"zh-Hans": "video/story_zh-Hans.vtt"},
+        )
+        sw16 = (Path(td) / "sw.js").read_text(encoding="utf-8")
+        precache16 = sw16.split("const RUNTIME_VIDEO_URLS")[0]
+        ok16 = (
+            props16["width"] == 1920
+            and props16["height"] == 1080
+            and props16["motion_profile"] == "reduced"
+            and all(float(b["duration_seconds"]) >= 3.5 for b in props16["beats"])
+            and "./video/story_zh-Hans.mp4" not in precache16
+            and "./video/story_zh-Hans.mp4" in sw16
+            and zh_props_meta["beat_count"] >= 5
+        )
+        record("E16", "PanelBeat zh-Hans CPS pacing, 16:9/reduced props & lazy SW video cache", ok16, f"beats={zh_props_meta['beat_count']}, size=1920x1080")
+
+    # Case 17: Tamil (ta) Clinical ED Trap Linter & Indic 2-Unit SVG Wrapping
+    ta_audit = audit_readability_and_easy_read(
+        plain_blocks=["தலைசுற்றல் ஏற்பட்டால் உடனே கல்வித் துறை செல்லுங்கள்."],
+        easy_read_blocks=["ED செல்லுங்கள்."],
+        locale="ta",
+    )
+    ta_mech = build_mechanism_diagram(
+        "டபாக்ளிஃப்ளோசின் இதயம்",
+        "நான்கு எளிய படிகள்.",
+        [
+            MechanismNode(node_id="t1", title="நீர் சேர்கிறது", detail="இதயத்தில் கூடுதல் நீர் தேங்கலாம்.", stage_role="problem"),
+            MechanismNode(node_id="t2", title="தினசரி மாத்திரை", detail="சிறுநீரகம் உப்பு சர்க்கரையை நீக்கும்.", stage_role="intervention"),
+            MechanismNode(node_id="t3", title="அவசரம் குறையும்", detail="மருத்துவமனை வரவு குறையும்.", stage_role="patient_outcome"),
+        ],
+    )
+    ok17 = (
+        (not ta_audit["passed"])
+        and len(ta_audit["plain_violations"]) >= 1
+        and len(ta_audit["easy_read_violations"]) >= 1
+        and 'width="248"' in ta_mech.inline_svg
+    )
+    record("E17", "Tamil (ta) 'கல்வித் துறை'/ED trap linter & Indic 248px SVG wrapping", ok17, f"plain_v={len(ta_audit['plain_violations'])}, easy_v={len(ta_audit['easy_read_violations'])}")
+
+    # Case 18: Tamper-Evident ClinicianSignOff Catches Post-Approval Mutation
+    with tempfile.TemporaryDirectory() as td:
+        sb18 = _make_stub_storyboard("Keep taking prescribed pills until your doctor checks them.")
+        b18 = LocalizedStoryboardBundle(
+            locale="en",
+            direction="ltr",
+            preferred_unit_system="si",
+            storyboard=sb18,
+            audit=BackTranslationAudit(locale="en", passed=True, human_review_required=False, numeric_parity_ok=True, polarity_invariance_ok=True),
+        )
+        compile_medstory_bundle(ir10, [b18], td, offline_mode=True)
+        signed_gov = sign_bundle(td, reviewer_name="Dr. Maya Lin", credentials="MBBS, MRCP", status="approved_for_patient_use")
+        data18 = Path(td) / "story-data.json"
+        mutated = json.loads(data18.read_text(encoding="utf-8"))
+        mutated["bundles"]["en"]["storyboard"]["acts"][0]["plain_paragraphs"][0] = "100 out of 100 cured!"
+        data18.write_text(json.dumps(mutated, ensure_ascii=False, indent=2), encoding="utf-8")
+        gate18 = verify_wcag_and_fidelity_gate(td, ir10)
+        ok18 = (
+            signed_gov["effective_review_status"] == "approved_for_patient_use"
+            and (not gate18["passed"])
+            and (not gate18["static_a11y_checks"]["clinician_signoff_integrity"])
+            and gate18["governance"]["tampered"] is True
+            and gate18["governance"]["effective_review_status"] == "ai_draft"
+        )
+        record("E18", "Tamper-evident ClinicianSignOff catches post-approval mutation", ok18, f"tampered={gate18['governance']['tampered']}, downgraded={gate18['governance']['effective_review_status']}")
+
+    # Case 19: Unsigned approved_for_patient_use Spoofing Automatically Downgraded
+    with tempfile.TemporaryDirectory() as td:
+        spoof_ir = ir10.model_copy(update={"review_status": "approved_for_patient_use", "clinician_signoff": None})
+        compile_medstory_bundle(spoof_ir, [b18], td, offline_mode=True)
+        spoof_saved = json.loads((Path(td) / "story-data.json").read_text(encoding="utf-8"))
+        ok19 = (
+            spoof_saved["clinical_ir"]["review_status"] == "ai_draft"
+            and spoof_saved["governance"]["tampered"] is True
+        )
+        record("E19", "Unsigned approved_for_patient_use spoofing downgraded to ai_draft", ok19, f"saved_status={spoof_saved['clinical_ir']['review_status']}")
+
+    # Case 20: Forensic Pre-Screen Catches GRIM Percentage Impossibility & Retractions
+    forensic_bad = screen_paper_forensic_integrity(
+        ir10, reported_percentages=[(13.4, 10, 1)]
+    )
+    ok20 = (
+        forensic_bad["integrity_tier"] == "block"
+        and forensic_bad["safe_to_publish"] is False
+        and any(f["code"] == "GRIM_PERCENTAGE_MISMATCH" for f in forensic_bad["flags"])
+    )
+    record("E20", "Forensic pre-screen blocks impossible GRIM percentage (13.4%, N=10)", ok20, f"tier={forensic_bad['integrity_tier']}")
 
     passed_count = sum(1 for r in results if r["passed"])
     summary = {

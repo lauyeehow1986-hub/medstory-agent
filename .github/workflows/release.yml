@@ -23,7 +23,7 @@ jobs:
           enable-cache: true
           python-version: "3.12"
 
-      - name: Sync dependencies & run tests + 14-case clinical safety eval
+      - name: Sync dependencies & run tests + 20-case clinical safety eval
         run: |
           uv sync --extra dev
           uv run pytest -v
