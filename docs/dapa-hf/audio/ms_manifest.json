@@ -1,0 +1,183 @@
+{
+  "locale": "ms",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/ms_plain.vtt",
+      "audio_file": null,
+      "cue_count": 11,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 3.556,
+          "text": "Bolehkah Pil Dapagliflozin Melindungi Jantung Lemah (Kajian DAPA-HF)?"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 3.856,
+          "end": 6.967,
+          "text": "1. Cara Ubat Ini Berfungsi dalam Badan"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 7.267,
+          "end": 17.489,
+          "text": "Doktor menambah 10 mg dapagliflozin harian kepada rawatan standard untuk membuang lebihan garam dan air bagi jantung dengan kekuatan pam 40% atau kurang."
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 17.789,
+          "end": 20.456,
+          "text": "2. Siapa Yang Menyertai Kajian Ini"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 20.756,
+          "end": 31.423,
+          "text": "Kajian global ini melibatkan 4744 dewasa dengan kekuatan pam 40% atau kurang, purata umur 66 tahun, 23% wanita, dan 23.5% peserta Asia (1116 orang)."
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 31.723,
+          "end": 35.279,
+          "text": "3. Keputusan dalam 100 Orang Sepanjang 18.2 Bulan"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 35.579,
+          "end": 44.468,
+          "text": "Sepanjang 18.2 bulan, 21 dalam 100 kumpulan plasebo mengalami kejadian berbanding 16 dalam 100 dengan dapagliflozin, mencegah 5 dalam 100."
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 44.768,
+          "end": 47.879,
+          "text": "4. Kesan Sampingan, Penaja dan Kepastian Bukti"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 48.179,
+          "end": 60.179,
+          "text": "Kekurangan air dan masalah buah pinggang adalah hampir sama. Skor gejala naik 2.8 mata, kurang daripada had 5 mata. Kajian ditaja AstraZeneca, abstrak sahaja dibaca, kepastian sederhana."
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 60.479,
+          "end": 64.035,
+          "text": "5. Langkah Hari Ini dan Soalan untuk Doktor"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 64.335,
+          "end": 74.557,
+          "text": "Teruskan ubat jantung dan tekanan darah yang ditetapkan sehingga doktor menyemak pelan anda. Tanya sama ada pil 10 mg harian sesuai untuk anda."
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/ms_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 16,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 2.222,
+          "text": "Pil Jantung Harian 10 mg"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 2.522,
+          "end": 4.744,
+          "text": "1. Cara Pil Ini Membantu"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 5.044,
+          "end": 9.044,
+          "text": "Pil harian 10 mg bantu buah pinggang buang garam."
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 9.344,
+          "end": 12.455,
+          "text": "Beban jantung turun walaupun tiada kencing manis."
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 12.755,
+          "end": 14.088,
+          "text": "2. Peserta Kajian"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 14.388,
+          "end": 17.055,
+          "text": "Seramai 4744 dewasa menyertai kajian ini."
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 17.355,
+          "end": 20.466,
+          "text": "Peserta Asia merangkumi 23.5% atau 1116 orang."
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 20.766,
+          "end": 22.544,
+          "text": "3. Dalam 100 Orang"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 22.844,
+          "end": 25.955,
+          "text": "Tanpa pil: 21 dalam 100 mengalami kejadian."
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 26.255,
+          "end": 29.811,
+          "text": "Dengan pil: 16 dalam 100, mencegah 5 kes."
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 30.111,
+          "end": 31.889,
+          "text": "4. Risiko dan Kepastian"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 32.189,
+          "end": 34.856,
+          "text": "Kesan dehidrasi kekal sama antara kumpulan."
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 35.156,
+          "end": 39.156,
+          "text": "Skor gejala naik 2.8 mata, bawah had 5 mata."
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 39.456,
+          "end": 41.234,
+          "text": "5. Langkah dan Soalan"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 41.534,
+          "end": 44.201,
+          "text": "Teruskan pil jantung sedia ada dahulu."
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 44.501,
+          "end": 47.612,
+          "text": "Tanya doktor jika pil 10 mg sesuai."
+        }
+      ]
+    }
+  }
+}

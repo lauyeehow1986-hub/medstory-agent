@@ -1,0 +1,215 @@
+{
+  "composition_id": "MedStoryLandscape",
+  "width": 1920,
+  "height": 1080,
+  "aspect_ratio": "16:9",
+  "motion_profile": "gentle",
+  "fps": 30,
+  "duration_in_frames": 1300,
+  "locale": "en",
+  "direction": "ltr",
+  "title": "Once-Daily 10 mg Heart Pill",
+  "grade_certainty": "moderate",
+  "review_status": "ai_draft",
+  "icon_array_100": {
+    "denominator": 100,
+    "control_events_per_denom": 21,
+    "treatment_events_per_denom": 16,
+    "events_prevented_per_denom": 5,
+    "no_event_either_way": 79,
+    "adverse_events_per_denom": 0,
+    "natural_frequency_control": "21 out of 100 people",
+    "natural_frequency_treatment": "16 out of 100 people",
+    "plain_delta_sentence": "Over 18.2 months, acting prevents 5 worsening heart failure or cardiovascular death out of every 100 people (16 in 100 instead of 21 in 100)."
+  },
+  "disclaimer": "This story explains one medical study in plain language. It is not personal medical advice. Always talk with your doctor or pharmacist before starting, stopping, or changing any medicine.",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/31535829/",
+  "audio_file": null,
+  "vtt_file": "audio/en_easy_read.vtt",
+  "scenes": [
+    {
+      "scene_index": 0,
+      "act_key": "what_happens_in_body",
+      "heading": "1. How the Pill Helps",
+      "caption": "Daily 10 mg pill clears extra salt and sugar.",
+      "start_frame": 0,
+      "duration_frames": 388,
+      "visual_type": "mechanism_diagram",
+      "highlight_stat": "97.2 µmol/L (1.10 mg/dL)"
+    },
+    {
+      "scene_index": 1,
+      "act_key": "people_like_me",
+      "heading": "2. Who Joined",
+      "caption": "Researchers followed 4744 adults globally.",
+      "start_frame": 388,
+      "duration_frames": 189,
+      "visual_type": "cohort_card",
+      "highlight_stat": "97.2 µmol/L (1.10 mg/dL)"
+    },
+    {
+      "scene_index": 2,
+      "act_key": "act_vs_wait_100_people",
+      "heading": "3. Results in 100 People",
+      "caption": "Placebo had 21 events per 100 people.",
+      "start_frame": 577,
+      "duration_frames": 324,
+      "visual_type": "icon_array_100",
+      "highlight_stat": "16 vs 21 in 100"
+    },
+    {
+      "scene_index": 3,
+      "act_key": "harms_and_certainty",
+      "heading": "4. Risks and Certainty",
+      "caption": "Low fluid and kidney events stayed similar.",
+      "start_frame": 901,
+      "duration_frames": 219,
+      "visual_type": "harms_grade_meter",
+      "highlight_stat": "97.2 µmol/L (1.10 mg/dL)"
+    },
+    {
+      "scene_index": 4,
+      "act_key": "today_actions_and_doctor_questions",
+      "heading": "5. Actions and Questions",
+      "caption": "Keep taking current heart pills before visiting.",
+      "start_frame": 1120,
+      "duration_frames": 180,
+      "visual_type": "action_checklist",
+      "highlight_stat": "97.2 µmol/L (1.10 mg/dL)"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "m-b1",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Weak heart pumping",
+      "spoken_line": "When pumping falls to 40% or less, fluid builds up.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.19,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b2",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Daily 10 mg pill",
+      "spoken_line": "Daily 10 mg pill helps kidneys clear salt and sugar.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.25,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b3",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Lower heart strain",
+      "spoken_line": "Less fluid drops pressure inside weak heart chambers.",
+      "highlight_index": 2,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.31,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "m-b4",
+      "visual_kind": "mechanism_step",
+      "spatial_label": "Fewer urgent visits",
+      "spoken_line": "Over 18.2 months, 5 in 100 avoided heart worsening.",
+      "highlight_index": 3,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.19,
+      "act_index": 0,
+      "act_key": "what_happens_in_body"
+    },
+    {
+      "beat_id": "c-b1",
+      "visual_kind": "cohort_spotlight",
+      "spatial_label": "4744 adult patients",
+      "spoken_line": "Trial tracked 4744 adults with pumping strength 40% or less.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 3.75,
+      "act_index": 1,
+      "act_key": "people_like_me"
+    },
+    {
+      "beat_id": "c-b2",
+      "visual_kind": "cohort_spotlight",
+      "spatial_label": "23.5% Asian cohort",
+      "spoken_line": "Included 1116 Asian adults and 23% women.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 2.56,
+      "act_index": 1,
+      "act_key": "people_like_me"
+    },
+    {
+      "beat_id": "a-b1",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "Placebo: 21 / 100",
+      "spoken_line": "Without the pill, 21 in 100 had heart worsening over 18.2 months.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "general_instruction",
+      "duration_seconds": 4.06,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "a-b2",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "With pill: 16 / 100",
+      "spoken_line": "Adding dapagliflozin dropped events to 16 in 100.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.06,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "a-b3",
+      "visual_kind": "icon_array_compare",
+      "spatial_label": "5 in 100 prevented",
+      "spoken_line": "Over 18.2 months, 5 in 100 avoided serious heart worsening.",
+      "highlight_index": 2,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.69,
+      "act_index": 2,
+      "act_key": "act_vs_wait_100_people"
+    },
+    {
+      "beat_id": "h-b1",
+      "visual_kind": "harms_grade_meter",
+      "spatial_label": "Similar side effects",
+      "spoken_line": "Dehydration, kidney, and low sugar rates stayed similar.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "watch_dehydration",
+      "duration_seconds": 3.5,
+      "act_index": 3,
+      "act_key": "harms_and_certainty"
+    },
+    {
+      "beat_id": "h-b2",
+      "visual_kind": "harms_grade_meter",
+      "spatial_label": "Abstract and funding",
+      "spoken_line": "AstraZeneca funded abstract summary rated moderate certainty.",
+      "highlight_index": 1,
+      "usp_pictogram_id": "side_effect_caution",
+      "duration_seconds": 3.81,
+      "act_index": 3,
+      "act_key": "harms_and_certainty"
+    },
+    {
+      "beat_id": "act-b1",
+      "visual_kind": "action_panel",
+      "spatial_label": "Keep prescribed pills",
+      "spoken_line": "Keep taking your heart and blood pressure pills until checked.",
+      "highlight_index": 0,
+      "usp_pictogram_id": "take_daily",
+      "duration_seconds": 3.88,
+      "act_index": 4,
+      "act_key": "today_actions_and_doctor_questions"
+    }
+  ]
+}

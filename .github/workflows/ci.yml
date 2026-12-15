@@ -56,9 +56,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-cjk
           npx playwright install --with-deps chromium
 
-      - name: Run WCAG 2.2 AA Gate on Demo & All 4 Published Library Bundles
+      - name: Run WCAG 2.2 AA Gate on Demo & All 5 Published Library Bundles
         run: |
-          for bundle in dist/demo docs/dapa-tavi-rct docs/preview-hba1c-mcid docs/tirzepatide-news-check docs/prostate-ferroptosis; do
+          for bundle in dist/demo docs/dapa-hf docs/dapa-tavi-rct docs/preview-hba1c-mcid docs/tirzepatide-news-check docs/prostate-ferroptosis; do
             echo "=== Auditing $bundle ==="
             MEDSTORY_BUNDLE_DIR="${{ github.workspace }}/$bundle" npm run test:a11y
           done

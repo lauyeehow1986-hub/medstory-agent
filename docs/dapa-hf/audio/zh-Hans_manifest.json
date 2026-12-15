@@ -1,0 +1,183 @@
+{
+  "locale": "zh-Hans",
+  "engine_requested": "webspeech",
+  "engine_active": "webspeech",
+  "tracks": {
+    "plain": {
+      "vtt_file": "audio/zh-Hans_plain.vtt",
+      "audio_file": null,
+      "cue_count": 11,
+      "cues": [
+        {
+          "cue_id": "plain-title",
+          "start": 0.0,
+          "end": 1.2,
+          "text": "达格列净能保护衰弱心脏吗（DAPA-HF研究）？"
+        },
+        {
+          "cue_id": "plain-act0-h",
+          "start": 1.5,
+          "end": 2.7,
+          "text": "1. 这种药片如何在体内起效"
+        },
+        {
+          "cue_id": "plain-act0-p0",
+          "start": 3.0,
+          "end": 5.222,
+          "text": "医生在标准治疗外加用每日 10 毫克达格列净，帮助肾脏排出多余盐分和水分，减轻射血分数低于 40% 心脏的泵血压力。"
+        },
+        {
+          "cue_id": "plain-act1-h",
+          "start": 5.522,
+          "end": 6.722,
+          "text": "2. 谁参与了这项研究"
+        },
+        {
+          "cue_id": "plain-act1-p0",
+          "start": 7.022,
+          "end": 11.466,
+          "text": "这项全球临床试验纳入 4744 名射血分数低于 40% 的成人，平均 66 岁，女性占 23%，亚洲患者占 23.5%（1116 人）。"
+        },
+        {
+          "cue_id": "plain-act2-h",
+          "start": 11.766,
+          "end": 13.988,
+          "text": "3. 18.2 个月内每 100 人的对比结果"
+        },
+        {
+          "cue_id": "plain-act2-p0",
+          "start": 14.288,
+          "end": 20.066,
+          "text": "在 18.2 个月随访期间，安慰剂组每 100 人中有 21 人发生心衰恶化或心血管死亡，而达格列净组降至 16 人，每 100 人预防 5 例。"
+        },
+        {
+          "cue_id": "plain-act3-h",
+          "start": 20.366,
+          "end": 21.566,
+          "text": "4. 副作用、资助方与证据确定性"
+        },
+        {
+          "cue_id": "plain-act3-p0",
+          "start": 21.866,
+          "end": 24.088,
+          "text": "缺水、肾损伤和低血糖在两组间相近。症状评分平均多升 2.8 分，低于 5 分明显阈值。本研究由阿斯利康资助，仅读到摘要，等级中等。"
+        },
+        {
+          "cue_id": "plain-act4-h",
+          "start": 24.388,
+          "end": 25.588,
+          "text": "5. 今天该怎么做与看诊提问"
+        },
+        {
+          "cue_id": "plain-act4-p0",
+          "start": 25.888,
+          "end": 27.221,
+          "text": "请继续按医嘱服用您现有的心脏和血压药物。复诊时请向医生询问这种每日 10 毫克药片是否适合您的心脏和肾脏。"
+        }
+      ]
+    },
+    "easy_read": {
+      "vtt_file": "audio/zh-Hans_easy_read.vtt",
+      "audio_file": null,
+      "cue_count": 16,
+      "cues": [
+        {
+          "cue_id": "easy_read-title",
+          "start": 0.0,
+          "end": 1.333,
+          "text": "每日 10 毫克护心药片"
+        },
+        {
+          "cue_id": "easy_read-act0-h",
+          "start": 1.633,
+          "end": 2.833,
+          "text": "1. 药片如何减轻心脏负担"
+        },
+        {
+          "cue_id": "easy_read-act0-p0",
+          "start": 3.133,
+          "end": 4.466,
+          "text": "每日 10 毫克药片帮助肾脏排盐排水。"
+        },
+        {
+          "cue_id": "easy_read-act0-p1",
+          "start": 4.766,
+          "end": 5.966,
+          "text": "心脏负荷更轻，不管有无糖尿病都有效。"
+        },
+        {
+          "cue_id": "easy_read-act1-h",
+          "start": 6.266,
+          "end": 7.466,
+          "text": "2. 参与研究的人群"
+        },
+        {
+          "cue_id": "easy_read-act1-p0",
+          "start": 7.766,
+          "end": 9.099,
+          "text": "全球 4744 名心衰成人参加试验。"
+        },
+        {
+          "cue_id": "easy_read-act1-p1",
+          "start": 9.399,
+          "end": 11.177,
+          "text": "亚洲患者占 23.5%，即 1116 人。"
+        },
+        {
+          "cue_id": "easy_read-act2-h",
+          "start": 11.477,
+          "end": 13.255,
+          "text": "3. 每 100 人的结果对比"
+        },
+        {
+          "cue_id": "easy_read-act2-p0",
+          "start": 13.555,
+          "end": 15.777,
+          "text": "安慰剂组每 100 人 21 例发生事件。"
+        },
+        {
+          "cue_id": "easy_read-act2-p1",
+          "start": 16.077,
+          "end": 19.188,
+          "text": "用药组降至每 100 人 16 例，少 5 例。"
+        },
+        {
+          "cue_id": "easy_read-act3-h",
+          "start": 19.488,
+          "end": 20.688,
+          "text": "4. 副作用与研究可靠度"
+        },
+        {
+          "cue_id": "easy_read-act3-p0",
+          "start": 20.988,
+          "end": 22.188,
+          "text": "缺水与肾脏不适在两组中相近。"
+        },
+        {
+          "cue_id": "easy_read-act3-p1",
+          "start": 22.488,
+          "end": 24.71,
+          "text": "症状改善 2.8 分，低于 5 分明显线。"
+        },
+        {
+          "cue_id": "easy_read-act4-h",
+          "start": 25.01,
+          "end": 26.21,
+          "text": "5. 今天的行动与提问"
+        },
+        {
+          "cue_id": "easy_read-act4-p0",
+          "start": 26.51,
+          "end": 27.71,
+          "text": "见医生前请继续服用现有心脏药物。"
+        },
+        {
+          "cue_id": "easy_read-act4-p1",
+          "start": 28.01,
+          "end": 29.343,
+          "text": "复诊询问每日 10 毫克药片是否适合您。"
+        }
+      ]
+    }
+  }
+}
