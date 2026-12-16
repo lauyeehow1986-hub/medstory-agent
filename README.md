@@ -1,3 +1,7 @@
+[![MedStory Patient Data Storytelling MCP server](https://mcprush.com/badge/medstory-patient-data-storytelling-mcp/card.svg)](https://mcprush.com/to/medstory-patient-data-storytelling-mcp?ref=badge)
+
+
+
 <!-- mcp-name: io.github.lauyeehow1986-hub/medstory-mcp -->
 
 # MedStory (`medstory-agent`)
