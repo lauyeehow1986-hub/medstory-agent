@@ -1,10 +1,8 @@
-[![MedStory Patient Data Storytelling MCP server](https://mcprush.com/badge/medstory-patient-data-storytelling-mcp/card.svg)](https://mcprush.com/to/medstory-patient-data-storytelling-mcp?ref=badge)
-
-
-
 <!-- mcp-name: io.github.lauyeehow1986-hub/medstory-mcp -->
 
 # MedStory (`medstory-agent`)
+
+[![MedStory Patient Data Storytelling MCP server](https://mcprush.com/badge/medstory-patient-data-storytelling-mcp/card.svg)](https://mcprush.com/to/medstory-patient-data-storytelling-mcp?ref=badge)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-0b4f8c.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/pyproject.toml)
