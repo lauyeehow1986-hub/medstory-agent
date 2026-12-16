@@ -2,13 +2,14 @@
 
 # MedStory (`medstory-agent`)
 
-[![MedStory Patient Data Storytelling MCP server](https://mcprush.com/badge/medstory-patient-data-storytelling-mcp/card.svg)](https://mcprush.com/to/medstory-patient-data-storytelling-mcp?ref=badge)
-
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-0b4f8c.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/pyproject.toml)
 [![MCP Surface](https://img.shields.io/badge/FastMCP-20%20Tools%20%C2%B7%203%20Resources%20%C2%B7%206%20Skills-0b4f8c.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/mcp_server/server.py)
 [![Clinical Safety Evals](https://img.shields.io/badge/Safety%20Evals-20%2F20%20Passing-157347.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/evals/run_eval_harness.py)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2%20AA-0%20axe%20violations-157347.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/tests/playwright/a11y.spec.mjs)
+
+[![MedStory Patient Data Storytelling MCP server](https://mcprush.com/badge/medstory-patient-data-storytelling-mcp/card.svg)](https://mcprush.com/to/medstory-patient-data-storytelling-mcp?ref=badge)
+
 
 **Turn any PubMed URL, DOI, local clinical PDF, or mainstream health-news article into a zero-CDN, multilingual, dyslexia-friendly patient data story, Interactive Kinetic Storyboard, narrated MP4 explainer, and A4 clinic QR handout.**
 
