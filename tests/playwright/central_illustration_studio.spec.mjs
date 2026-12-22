@@ -76,11 +76,20 @@ test.describe("MedStory v2 Central Illustration & Minigame Studio", () => {
     await page.keyboard.press("Enter");
     await expect(page.locator("#drawer-tier")).toHaveText("MEASURED_STAT");
 
-    // Toggle Patient Mode & Wireframe Animatic
+    // Toggle Patient Mode, v3 PREVIEW SETTINGS (Serif + 9:16), & Wireframe Animatic
     await page.locator("#btn-audience").click();
     await expect(page.locator("#btn-audience")).toContainText("Patient");
+    await page.locator("#btn-typography").click();
+    await expect(page.locator("body")).toHaveClass(/typography-serif/);
+    await page.locator("#btn-aspect").click();
+    await expect(page.locator("#visual-stage")).toHaveClass(/aspect-portrait/);
     await page.locator("#btn-wireframe").click();
     await expect(page.locator("#central-illustration")).toHaveClass(/wireframe-mode/);
+
+    // Check v3 HyperFrames & Whisper Caption Audit tab renders
+    await page.locator("#gov-tab-reav").click();
+    await expect(page.locator("#gov-panel-reav")).toContainText("Whisper Caption Safety Gate");
+    await expect(page.locator("#gov-panel-reav")).toContainText("Tier-1 Local HyperFrames");
 
     axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(axe.violations, JSON.stringify(axe.violations)).toEqual([]);

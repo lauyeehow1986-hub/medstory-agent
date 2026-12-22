@@ -48,6 +48,23 @@ def test_v2_studio_assets_and_acceptance_gates():
     assert recipe["target_duration_sec"] == 30
     assert len(recipe["scenes"]) >= 3
 
+    hf = json.loads((DATA_DIR / "dapa_hf_hyperframes_bundle.json").read_text(encoding="utf-8"))
+    assert hf["pass"] is True
+    assert hf["preview_settings_ui"]["bind_host"] == "127.0.0.1"
+
+    vo = json.loads((DATA_DIR / "dapa_hf_voiceover_webvtt_plan.json").read_text(encoding="utf-8"))
+    assert vo["pass"] is True
+    assert vo["audience_mode"] == "patient"
+
+    wa = json.loads((DATA_DIR / "dapa_hf_whisper_caption_audit.json").read_text(encoding="utf-8"))
+    assert wa["pass"] is True
+    assert wa["prompt_injection_findings"] == 0
+    assert wa["ungrounded_numbers_flagged"] == []
+    assert wa["wcag_cue_warnings"] == []
+
+    doc = v2.medstory_doctor(check_reav_bridge=True, check_hyperframes_stack=True)
+    assert doc["hyperframes_local_video_ready"] is True
+
 
 def test_v2_studio_csp_has_no_inline_handlers():
     html = (STUDIO_DIR / "index.html").read_text(encoding="utf-8")

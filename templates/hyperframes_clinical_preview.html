@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedStory v3 — HyperFrames Clinical Preview Studio (127.0.0.1 Local Only)</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #334155;
+      --okabe-blue: #0072B2;
+      --okabe-green: #009E73;
+      --okabe-vermilion: #D55E00;
+      --okabe-sky: #56B4E9;
+      --border: #CBD5E1;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --active-font: var(--font-sans);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #E2E8F0;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      min-height: 100vh;
+    }
+    @media (max-width: 860px) {
+      body { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .panel h1 {
+      font-size: 16px;
+      margin: 0 0 4px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--okabe-blue);
+    }
+    .sub { font-size: 12px; color: var(--muted); margin: 0 0 16px; }
+    .control { margin-bottom: 14px; }
+    .control label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .seg { display: flex; gap: 6px; }
+    .seg button, .btn {
+      flex: 1;
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .seg button[aria-pressed="true"] {
+      background: var(--okabe-blue);
+      color: #FFFFFF;
+      border-color: var(--okabe-blue);
+    }
+    .btn-primary {
+      width: 100%;
+      background: var(--okabe-green);
+      color: #FFFFFF;
+      border-color: var(--okabe-green);
+      margin-top: 8px;
+    }
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .stage {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      font-family: var(--active-font);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      transition: all 220ms ease;
+    }
+    .stage.ratio-9-16 { width: 360px; height: 640px; }
+    .stage.ratio-16-9 { width: 720px; max-width: 100%; height: 405px; }
+    .reduced-motion .stage, .reduced-motion * { transition: none !important; animation: none !important; }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--okabe-blue);
+    }
+    .pill.tier { background: var(--okabe-green); }
+    .pill.live { background: var(--okabe-vermilion); }
+    .hero-card {
+      background: #FFFFFF;
+      border-left: 6px solid var(--okabe-blue);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .hero-card h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.25; }
+    .stat { font-size: 26px; font-weight: 800; color: var(--okabe-blue); margin: 0 0 8px; }
+    .copy { font-size: 14px; line-height: 1.45; color: var(--muted); margin: 0; }
+    .caption-bar {
+      background: rgba(15, 23, 42, 0.92);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.35;
+      text-align: center;
+    }
+    .cmd-box {
+      width: 100%;
+      max-width: 720px;
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+    .stepper { display: flex; gap: 8px; }
+  </style>
+</head>
+<body>
+  <aside class="panel" aria-label="Preview Settings">
+    <h1>Preview Settings</h1>
+    <p class="sub">MedStory v3 · Local 127.0.0.1 Clinician Sign-Off Studio</p>
+
+    <div class="control">
+      <label>Audience Mode</label>
+      <div class="seg">
+        <button id="mode-patient" aria-pressed="true">Patient (≤G6.5)</button>
+        <button id="mode-clinician" aria-pressed="false">Clinician</button>
+      </div>
+    </div>
+
+    <div class="control">
+      <label>Typography</label>
+      <div class="seg">
+        <button id="font-sans" aria-pressed="true">Sans (Reel)</button>
+        <button id="font-serif" aria-pressed="false">Serif (Journal)</button>
+      </div>
+    </div>
+
+    <div class="control">
+      <label>Aspect Ratio</label>
+      <div class="seg">
+        <button id="ratio-916" aria-pressed="true">9:16 Reel</button>
+        <button id="ratio-169" aria-pressed="false">16:9 Abstract</button>
+      </div>
+    </div>
+
+    <div class="control">
+      <label>Audio / Silent-Feed Test</label>
+      <div class="seg">
+        <button id="audio-muted" aria-pressed="true">Muted + Captions</button>
+        <button id="audio-full" aria-pressed="false">VO + -18 dB Bed</button>
+      </div>
+    </div>
+
+    <div class="control">
+      <label>Accessibility</label>
+      <div class="seg">
+        <button id="motion-normal" aria-pressed="true">Standard Motion</button>
+        <button id="motion-reduced" aria-pressed="false">Reduced Motion</button>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="copy-render-cmd">Copy Local HyperFrames Render Command</button>
+    <p class="sub" id="copy-status" style="margin-top:8px;">Zero cloud credits · 100% local Chromium frame-seek render.</p>
+  </aside>
+
+  <main class="stage-wrap">
+    <div id="stage" class="stage ratio-9-16" role="region" aria-label="Live Clinical Video Preview">
+      <div class="badge-row">
+        <span class="pill live" id="audio-pill">MUTED · CAPTIONS ON</span>
+        <span class="pill tier" id="tier-pill">MEASURED_STAT</span>
+      </div>
+
+      <div class="hero-card">
+        <h2 id="beat-title">1. Baseline Risk</h2>
+        <p class="stat" id="beat-stat">80 out of 100 improved</p>
+        <p class="copy" id="beat-copy">A stiff valve makes your heart work harder. About 80 out of 100 people feel better after treatment.</p>
+      </div>
+
+      <div class="caption-bar" id="caption-bar" aria-live="polite">
+        A stiff valve makes your heart work harder. About 80 out of 100 people feel better.
+      </div>
+    </div>
+
+    <div class="stepper">
+      <button class="btn" id="prev-beat" style="padding:0 16px;">◀ Prev Beat</button>
+      <button class="btn" id="next-beat" style="padding:0 16px;">Next Beat ▶</button>
+    </div>
+
+    <div class="cmd-box" id="cmd-box">
+      npx hyperframes render --output clinical_abstract_patient_9x16.mp4 --width 1080 --height 1920
+    </div>
+  </main>
+
+  <script>
+    const SAMPLE_BEATS = [
+      {
+        title: "1. Baseline Stiff Valve",
+        tier: "MEASURED_STAT",
+        stat_patient: "80 out of 100 feel better",
+        stat_clinician: "NYHA ≥1 class gain: 80% (95% CI 74–85%)",
+        patient: "A stiff valve makes your heart work harder. About 80 out of 100 people feel better after treatment.",
+        clinician: "Severe symptomatic aortic stenosis increases afterload; transcatheter repair improved symptoms in 80% (P < 0.001)."
+      },
+      {
+        title: "2. Heart Team Shared Decision",
+        tier: "INFERRED_SYNTHESIS",
+        stat_patient: "Compare benefits & risks",
+        stat_clinician: "Multidisciplinary Heart Team review",
+        patient: "Talk with your heart team about your age, other health conditions, and recovery goals.",
+        clinician: "Individualize valve choice by surgical risk, annular anatomy, durability horizon, and patient preference."
+      },
+      {
+        title: "3. Disclosure & Source",
+        tier: "SEEN_FIGURE",
+        stat_patient: "AI-assisted · Clinician verified",
+        stat_clinician: "ICMJE/COPE · C2PA + SynthID preserved",
+        patient: "Conceptual visuals were AI-assisted and checked by a clinician. Ask your care team how this applies to you.",
+        clinician: "Conceptual schematics contain zero primary diagnostic imagery. Full source and limitations via DOI."
+      }
+    ];
+
+    const state = {
+      idx: 0,
+      mode: "patient",
+      font: "sans",
+      ratio: "9-16",
+      audio: "muted",
+      reducedMotion: false
+    };
+
+    // HyperFrames deterministic seek hook
+    window.__HYPERFRAMES_SEEK__ = function (timeSec) {
+      const beatLen = 5.0;
+      state.idx = Math.min(SAMPLE_BEATS.length - 1, Math.max(0, Math.floor(timeSec / beatLen)));
+      render();
+    };
+
+    function setPressed(activeId, otherId) {
+      document.getElementById(activeId).setAttribute("aria-pressed", "true");
+      document.getElementById(otherId).setAttribute("aria-pressed", "false");
+    }
+
+    function render() {
+      const b = SAMPLE_BEATS[state.idx];
+      const stage = document.getElementById("stage");
+      stage.className = "stage ratio-" + state.ratio;
+      document.documentElement.style.setProperty(
+        "--active-font",
+        state.font === "serif" ? "var(--font-serif)" : "var(--font-sans)"
+      );
+      document.body.classList.toggle("reduced-motion", state.reducedMotion);
+      document.getElementById("tier-pill").textContent = b.tier;
+      document.getElementById("audio-pill").textContent =
+        state.audio === "muted" ? "MUTED · CAPTIONS ON" : "VO + -18 dB BED";
+      document.getElementById("beat-title").textContent = b.title;
+      document.getElementById("beat-stat").textContent =
+        state.mode === "patient" ? b.stat_patient : b.stat_clinician;
+      const copy = state.mode === "patient" ? b.patient : b.clinician;
+      document.getElementById("beat-copy").textContent = copy;
+      document.getElementById("caption-bar").textContent = copy;
+
+      const dims = state.ratio === "9-16" ? "--width 1080 --height 1920" : "--width 1920 --height 1080";
+      const ratioTag = state.ratio === "9-16" ? "9x16" : "16x9";
+      document.getElementById("cmd-box").textContent =
+        `npx hyperframes render --output clinical_abstract_${state.mode}_${ratioTag}.mp4 ${dims}`;
+    }
+
+    document.getElementById("mode-patient").onclick = () => { state.mode = "patient"; setPressed("mode-patient", "mode-clinician"); render(); };
+    document.getElementById("mode-clinician").onclick = () => { state.mode = "clinician"; setPressed("mode-clinician", "mode-patient"); render(); };
+    document.getElementById("font-sans").onclick = () => { state.font = "sans"; setPressed("font-sans", "font-serif"); render(); };
+    document.getElementById("font-serif").onclick = () => { state.font = "serif"; setPressed("font-serif", "font-sans"); render(); };
+    document.getElementById("ratio-916").onclick = () => { state.ratio = "9-16"; setPressed("ratio-916", "ratio-169"); render(); };
+    document.getElementById("ratio-169").onclick = () => { state.ratio = "16-9"; setPressed("ratio-169", "ratio-916"); render(); };
+    document.getElementById("audio-muted").onclick = () => { state.audio = "muted"; setPressed("audio-muted", "audio-full"); render(); };
+    document.getElementById("audio-full").onclick = () => { state.audio = "full"; setPressed("audio-full", "audio-muted"); render(); };
+    document.getElementById("motion-normal").onclick = () => { state.reducedMotion = false; setPressed("motion-normal", "motion-reduced"); render(); };
+    document.getElementById("motion-reduced").onclick = () => { state.reducedMotion = true; setPressed("motion-reduced", "motion-normal"); render(); };
+    document.getElementById("prev-beat").onclick = () => { state.idx = (state.idx - 1 + SAMPLE_BEATS.length) % SAMPLE_BEATS.length; render(); };
+    document.getElementById("next-beat").onclick = () => { state.idx = (state.idx + 1) % SAMPLE_BEATS.length; render(); };
+    document.getElementById("copy-render-cmd").onclick = async () => {
+      const cmd = document.getElementById("cmd-box").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(cmd);
+        document.getElementById("copy-status").textContent = "Copied render command to clipboard.";
+      } catch {
+        document.getElementById("copy-status").textContent = "Copy manually from the command box below.";
+      }
+    };
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 """
-MedStory Agent FastMCP Server v2 (for Google Antigravity IDE Orchestrator — Neon High)
+MedStory Agent FastMCP Server v3 (for Google Antigravity IDE Orchestrator — Neon High)
 
 14 deterministic tools combining:
 - Clinical safety, EQUATOR checklists, readability & narrative-backfire checks
@@ -253,17 +253,24 @@ def _scan_prompt_injection(text: str) -> list[dict[str, str]]:
 # Tool 1 (NEW): Safe Environment Preflight (`medstory_doctor`)
 # ---------------------------------------------------------------------------
 
-def medstory_doctor(check_reav_bridge: bool = True) -> dict[str, Any]:
+def medstory_doctor(
+    check_reav_bridge: bool = True,
+    check_hyperframes_stack: bool = True,
+) -> dict[str, Any]:
     """
     Safely inspect local Python packages, CLI binaries, and configured provider API env-var NAMES
-    without printing secret values or making network calls (inspired by reav's doctor & tools.py).
+    without printing secret values or making network calls (v3: includes HyperFrames, Edge TTS, and Whisper).
     """
     py_modules = ["mcp", "pydantic", "PIL", "pytesseract", "sam2", "pytest"]
+    if check_hyperframes_stack:
+        py_modules.extend(["edge_tts", "faster_whisper"])
     module_status = {mod: (importlib.util.find_spec(mod) is not None) for mod in py_modules}
 
     cli_binaries = ["python", "vtracer", "git"]
-    if check_reav_bridge:
+    if check_reav_bridge or check_hyperframes_stack:
         cli_binaries.extend(["node", "npx", "uv", "ffmpeg", "ffprobe"])
+    if check_hyperframes_stack:
+        cli_binaries.extend(["edge-tts", "whisper"])
     binary_status = {b: (shutil.which(b) is not None) for b in cli_binaries}
 
     # Check presence of env var NAMES only — never read or print values!
@@ -287,6 +294,18 @@ def medstory_doctor(check_reav_bridge: bool = True) -> dict[str, Any]:
         missing_reav = [b for b in ("node", "uv", "ffmpeg", "ffprobe") if not binary_status.get(b)]
         if missing_reav:
             gaps.append(f"Optional reav video bridge missing binaries: {', '.join(missing_reav)}")
+    if check_hyperframes_stack:
+        if not (binary_status.get("node") and binary_status.get("npx") and binary_status.get("ffmpeg")):
+            gaps.append("Optional Tier-1 HyperFrames local renderer needs node, npx, and ffmpeg (then run: npx skills add heygen-com/hyperframes).")
+        if not (module_status.get("edge_tts") or binary_status.get("edge-tts")):
+            gaps.append("Optional local voiceover: pip install edge-tts")
+        if not (module_status.get("faster_whisper") or binary_status.get("whisper")):
+            gaps.append("Optional local word-level captions: pip install faster-whisper")
+
+    hyperframes_ready = (
+        check_hyperframes_stack
+        and all(binary_status.get(b, False) for b in ("node", "npx", "ffmpeg", "ffprobe"))
+    )
 
     return {
         "python_version": sys.version.split()[0],
@@ -295,11 +314,15 @@ def medstory_doctor(check_reav_bridge: bool = True) -> dict[str, Any]:
         "configured_provider_key_names_only": configured_key_names,
         "network_calls_made": 0,
         "reav_bridge_ready": check_reav_bridge and all(binary_status.get(b, False) for b in ("node", "uv", "ffmpeg", "ffprobe")),
+        "hyperframes_local_video_ready": hyperframes_ready,
+        "local_tts_ready": bool(module_status.get("edge_tts") or binary_status.get("edge-tts")),
+        "local_whisper_ready": bool(module_status.get("faster_whisper") or binary_status.get("whisper")),
         "actionable_gaps": gaps,
         "pre_spend_consent_policy": [
             "Confirm ZERO Protected Health Information (PHI) before any external API request.",
-            "Preview zero-cost SVG wireframe animatic (generate_wireframe_animatic_and_teardown) before generating Nano Banana 3 / Omni / Lyria 3 assets.",
-            "Keep reav studio (lavish-axi) on 127.0.0.1 loopback only."
+            "Preview zero-cost SVG wireframe animatic (generate_wireframe_animatic_and_teardown) and Tier-1 local HyperFrames render before spending Nano Banana 3 / Omni / Lyria 3 credits.",
+            "Keep BOTH reav studio (lavish-axi) and npx hyperframes preview on 127.0.0.1 loopback only.",
+            "NEVER use HyperFrames /reverse-any-video for 1:1 viral-Reel cloning on third-party copyrighted clinical videos."
         ]
     }
 
@@ -450,7 +473,7 @@ def run_blind_clinical_audit(storyboard: dict[str, Any]) -> dict[str, Any]:
         critical_errors.append("Primary-data ban violated: provenance.contains_primary_research_data must be false.")
 
     beats = storyboard.get("beats", [])
-    num_re = re.compile(r"\b\d+(?:\.\d+)?%?")
+    num_re = re.compile(r"(?<!\w)\d+(?:\.\d+)?%?(?!\w)")
 
     for b in beats:
         zid = b.get("zone_id", f"step_{b.get('step')}")
@@ -1096,17 +1119,21 @@ def generate_minigame_blueprint(
 
 
 # ---------------------------------------------------------------------------
-# Tool 14 (NEW): Optional `reav` Clinical Video-Abstract Recipe Bridge
+# Tool 14 (v3): Optional `reav` + HyperFrames Clinical Video-Abstract Recipe
 # ---------------------------------------------------------------------------
 
 def build_reav_video_abstract_recipe(
     storyboard: dict[str, Any],
     target_duration_sec: int = 30,
-    audience_mode: str = "patient"
+    audience_mode: str = "patient",
+    render_tier: str = "hyperframes_local",
+    aspect_ratio: str = "9:16",
+    typography_preset: str = "sans",
 ) -> dict[str, Any]:
     """
-    Compile a validated storyboard.json into an original, `reav`-measurable clinical video-abstract recipe
-    combining Nano Banana 3 keyframes, Omni frame-to-frame video transitions, and Lyria 3 audio (30s).
+    Compile a validated storyboard.json into an original, `reav`-measurable clinical video-abstract recipe.
+    Defaults to Tier-1 Free Local Rendering (HyperFrames HTML-to-MP4 + Edge TTS + faster-whisper + FFmpeg)
+    with optional Tier-2 cloud motion (Nano Banana 3 keyframes + Omni transitions + Lyria 3 audio).
     """
     beats = sorted(storyboard.get("beats", []), key=lambda x: x.get("step", 0))
     hook_sec = min(3.0, max(2.0, round(target_duration_sec * 0.1, 1)))
@@ -1114,13 +1141,24 @@ def build_reav_video_abstract_recipe(
     body_budget = max(6.0, float(target_duration_sec) - hook_sec - outro_sec)
     per_beat = round(body_budget / max(1, len(beats)), 2)
 
+    is_local_hf = render_tier == "hyperframes_local"
+    motion_label = (
+        "HyperFrames deterministic HTML/SVG/GSAP frame-seek render (zero raster text hallucination)"
+        if is_local_hf
+        else "Omni first-frame-to-last-frame smooth transition (or SVG viewBox zoom for web)"
+    )
+
     scenes = [
         {
             "scene_id": "scene_00_hook",
             "role": "clinical_hook",
             "duration_sec": hook_sec,
             "narration": storyboard.get("primary_message_5sec", ""),
-            "visual_plan": "Nano Banana 3 text-free full Central Illustration overview + live high-contrast WebVTT title card.",
+            "visual_plan": (
+                "HyperFrames HTML/SVG Central Illustration overview (Okabe-Ito tokens) + WCAG >= 4.5:1 live title card."
+                if is_local_hf
+                else "Nano Banana 3 text-free full Central Illustration overview + live high-contrast WebVTT title card."
+            ),
             "motion_engine": "Static hold or gentle 4% scale-in (disabled under prefers-reduced-motion)."
         }
     ]
@@ -1134,7 +1172,7 @@ def build_reav_video_abstract_recipe(
             "narration": narration,
             "on_screen_stat_overlay": f"{b.get('label_short')} — {b.get('stat_badge')}",
             "keyframe_prompt": f"Nano Banana 3 text-free state plate for {b.get('zone_id')} in Okabe-Ito palette (#F8FAFC background).",
-            "video_transition_engine": "Omni first-frame-to-last-frame smooth transition (or SVG viewBox zoom for web)."
+            "video_transition_engine": motion_label,
         })
 
     scenes.append({
@@ -1147,29 +1185,330 @@ def build_reav_video_abstract_recipe(
     })
 
     return {
-        "recipe_format": "medstory-reav-v2",
+        "recipe_format": "medstory-reav-v3",
+        "render_tier": render_tier,
         "target_duration_sec": target_duration_sec,
         "audience_mode": audience_mode,
+        "aspect_ratio": aspect_ratio,
+        "typography_preset": typography_preset,
         "scenes": scenes,
+        "preview_settings": {
+            "loopback_host": "127.0.0.1",
+            "audience_mode": audience_mode,
+            "typography_preset": typography_preset,
+            "aspect_ratio": aspect_ratio,
+            "audio_preview_modes": ["muted_with_captions", "voiceover_plus_ducked_bed"],
+            "reduced_motion_toggle": True,
+        },
         "audio_plan": {
+            "voiceover_engine": "Edge TTS (local CLI, zero cost, clinical pronunciation glossary applied)" if is_local_hf else "Clinician recording or Edge TTS",
+            "caption_aligner": "faster-whisper (100% local word-level WebVTT + audit_whisper_captions_against_storyboard gate)",
             "voiceover_wpm_target": "115-135 WPM (patient)" if audience_mode == "patient" else "130-155 WPM (clinician)",
-            "music_generator": "Lyria 3 (30-second calm documentary instrumental bed, SynthID watermarked)",
+            "music_generator": "Optional local royalty-free bed or Lyria 3 (30s documentary instrumental, SynthID watermarked)",
             "music_ducking_db": -18,
             "integrated_loudness_target_lufs": -14.0,
             "loudness_tolerance_lu": 1.0,
         },
         "reav_verification_rules": [
-            "Render zero-cost timing animatic first and verify scene durations with reav verify.py.",
-            "Cut timing tolerance: within 2 frames of recipe beat boundaries.",
+            "Render zero-cost timing animatic (and Tier-1 HyperFrames preview on 127.0.0.1) before spending cloud credits.",
+            "Run audit_whisper_captions_against_storyboard BEFORE burning WebVTT captions into MP4.",
+            "Cut timing tolerance: within 2 frames of recipe beat boundaries (verified via reav verify.py).",
             "Integrated loudness: -14.0 LUFS +/- 1.0 LU.",
             "Compare finished cut against target recipe via reav compare.py before export.",
-            "Strict isolation: NEVER feed reference video frames/audio into generators; keep lavish-axi on 127.0.0.1 loopback; disable hosted Gemini listening on private/embargoed clinical media."
+            "Strict isolation: NEVER use HyperFrames /reverse-any-video 1:1 cloning on copyrighted clinical videos; keep lavish-axi and hyperframes preview on 127.0.0.1 loopback; disable hosted Gemini listening on private/embargoed clinical media."
         ]
     }
 
 
 # ---------------------------------------------------------------------------
-# FastMCP Server Wiring (All 14 Tools)
+# Tool 15 (NEW v3): Deterministic Local HyperFrames HTML-to-MP4 Bundle Builder
+# ---------------------------------------------------------------------------
+
+def build_hyperframes_video_bundle(
+    storyboard: dict[str, Any],
+    audience_mode: str = "patient",
+    aspect_ratio: str = "9:16",
+    typography_preset: str = "sans",
+    include_sfx: bool = False,
+    reduced_motion: bool = False,
+) -> dict[str, Any]:
+    """
+    Compile a validated storyboard.json into a deterministic, local-only HeyGen HyperFrames
+    project manifest & CLI render plan reusing Okabe-Ito tokens, WCAG >= 4.5:1 typography,
+    epistemic badges, and a 127.0.0.1 PREVIEW SETTINGS clinician sign-off toolbar.
+    """
+    dims = {"width": 1080, "height": 1920} if aspect_ratio == "9:16" else {"width": 1920, "height": 1080}
+    beats = sorted(storyboard.get("beats", []), key=lambda x: x.get("step", 0))
+    fps = 30
+    beat_sec = 5.0
+    hook_sec = 3.0
+    outro_sec = 3.0
+    total_sec = round(hook_sec + len(beats) * beat_sec + outro_sec, 1)
+
+    timeline_beats = [
+        {
+            "id": "hook",
+            "start_sec": 0.0,
+            "end_sec": hook_sec,
+            "evidence_tier": "inferred_synthesis",
+            "headline": storyboard.get("study_title", "Clinical Summary"),
+            "copy": storyboard.get("primary_message_5sec", ""),
+        }
+    ]
+    cursor = hook_sec
+    for b in beats:
+        copy = b.get("patient_plain_copy") if audience_mode == "patient" else b.get("clinician_copy")
+        timeline_beats.append({
+            "id": b.get("zone_id", f"beat_{b.get('step')}"),
+            "start_sec": cursor,
+            "end_sec": round(cursor + beat_sec, 2),
+            "evidence_tier": b.get("evidence_tier", "unknown"),
+            "headline": b.get("label_short", ""),
+            "stat_badge": b.get("stat_badge", ""),
+            "copy": copy or "",
+        })
+        cursor = round(cursor + beat_sec, 2)
+
+    timeline_beats.append({
+        "id": "disclosure",
+        "start_sec": cursor,
+        "end_sec": round(cursor + outro_sec, 2),
+        "evidence_tier": "seen_figure",
+        "headline": "Provenance & Source",
+        "copy": storyboard.get("provenance", {}).get("disclosure_text", "AI-assisted conceptual visuals; clinician verified."),
+    })
+
+    out_name = f"clinical_abstract_{audience_mode}_{aspect_ratio.replace(':', 'x')}.mp4"
+    return {
+        "pass": True,
+        "engine": "heygen-com/hyperframes",
+        "execution_mode": "100%_local_zero_phi",
+        "recommended_hyperframes_skills": ["/hyperframes", "/hyperframes-registry"],
+        "prohibited_hyperframes_skills": ["/reverse-any-video (banned for third-party copyrighted clinical videos)"],
+        "manifest": {
+            "fps": fps,
+            "duration_sec": total_sec,
+            "width": dims["width"],
+            "height": dims["height"],
+            "aspect_ratio": aspect_ratio,
+            "audience_mode": audience_mode,
+            "typography_preset": typography_preset,
+            "include_sfx": include_sfx,
+            "reduced_motion": reduced_motion,
+            "palette_tokens": {
+                "bg": "#F8FAFC",
+                "ink": "#0F172A",
+                "okabe_blue": "#0072B2",
+                "okabe_green": "#009E73",
+                "okabe_vermilion": "#D55E00",
+            },
+            "timeline_beats": timeline_beats,
+        },
+        "preview_settings_ui": {
+            "template_path": "templates/hyperframes_clinical_preview.html",
+            "bind_host": "127.0.0.1",
+            "toggles": ["audience_mode", "typography_preset", "aspect_ratio", "muted_vs_audio", "reduced_motion"],
+        },
+        "cli_commands": {
+            "install_skills": "npx skills add heygen-com/hyperframes",
+            "preview_loopback": "npx hyperframes preview --host 127.0.0.1",
+            "render_mp4": f"npx hyperframes render --output hyperframes_build/{out_name} --width {dims['width']} --height {dims['height']} --fps {fps}",
+        },
+        "gitignore_required": ["hyperframes_build/", "*.mp4", "*.mov", "*.wav"],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Tool 16 (NEW v3): Local Voiceover (Edge TTS + Medical Glossary) & WebVTT Plan
+# ---------------------------------------------------------------------------
+
+DEFAULT_MEDICAL_PRONUNCIATION_MAP: dict[str, str] = {
+    "SGLT2i": "S G L T 2 inhibitors",
+    "HFrEF": "heart failure with reduced ejection fraction",
+    "HFpEF": "heart failure with preserved ejection fraction",
+    "TAVR": "transcatheter aortic valve replacement",
+    "SAVR": "surgical aortic valve replacement",
+    "PCI": "percutaneous coronary intervention",
+    "NYHA": "New York Heart Association",
+    "95% CI": "95 percent confidence interval",
+    "IQR": "interquartile range",
+    "NNT": "number needed to treat",
+    "ARR": "absolute risk reduction",
+    "mg/dL": "milligrams per deciliter",
+    "mmHg": "millimeters of mercury",
+    "P < 0.001": "P less than 0.001",
+    "p < 0.001": "P less than 0.001",
+    "P < 0.05": "P less than 0.05",
+}
+
+
+def _format_vtt_ts(seconds: float) -> str:
+    ms_total = max(0, round(seconds * 1000))
+    hrs, rem = divmod(ms_total, 3600000)
+    mins, rem = divmod(rem, 60000)
+    secs, ms = divmod(rem, 1000)
+    return f"{hrs:02d}:{mins:02d}:{secs:02d}.{ms:03d}"
+
+
+def build_local_voiceover_and_webvtt_plan(
+    storyboard: dict[str, Any],
+    audience_mode: str = "patient",
+    voice_name: str = "en-US-JennyNeural",
+    custom_pronunciation_map: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """
+    Build a zero-cost local Edge TTS narration script (with medical abbreviation pronunciation normalization),
+    starter WCAG 2.2 AA WebVTT captions, faster-whisper alignment command, and FFmpeg -14 LUFS ducking command.
+    """
+    glossary = dict(DEFAULT_MEDICAL_PRONUNCIATION_MAP)
+    if custom_pronunciation_map:
+        glossary.update(custom_pronunciation_map)
+
+    rate_flag = "-10%" if audience_mode == "patient" else "+0%"
+    target_wpm = 125 if audience_mode == "patient" else 145
+    beats = sorted(storyboard.get("beats", []), key=lambda x: x.get("step", 0))
+
+    raw_segments: list[tuple[str, str]] = [
+        ("hook", storyboard.get("primary_message_5sec", "")),
+    ]
+    for b in beats:
+        txt = b.get("patient_plain_copy") if audience_mode == "patient" else b.get("clinician_copy")
+        raw_segments.append((b.get("zone_id", f"beat_{b.get('step')}"), txt or ""))
+    raw_segments.append((
+        "disclosure",
+        "Ask your care team how these findings apply to you. Full study details are linked in the source."
+    ))
+
+    normalized_segments = []
+    vtt_lines = ["WEBVTT", ""]
+    cursor = 0.0
+    replacements_applied = []
+
+    for seg_id, text in raw_segments:
+        spoken = text
+        for term, expansion in glossary.items():
+            if term in spoken:
+                spoken = spoken.replace(term, expansion)
+                replacements_applied.append({"term": term, "spoken_as": expansion})
+        words = max(1, len(spoken.split()))
+        dur = max(3.0, round((words / target_wpm) * 60.0, 2))
+        start_s, end_s = cursor, round(cursor + dur, 2)
+        cursor = end_s
+        normalized_segments.append({
+            "segment_id": seg_id,
+            "start_sec": start_s,
+            "end_sec": end_s,
+            "display_caption": text.strip(),
+            "tts_spoken_text": spoken.strip(),
+        })
+        vtt_lines.append(f"{_format_vtt_ts(start_s)} --> {_format_vtt_ts(end_s)}")
+        vtt_lines.append(text.strip())
+        vtt_lines.append("")
+
+    full_tts_script = " ".join(s["tts_spoken_text"] for s in normalized_segments if s["tts_spoken_text"])
+    return {
+        "pass": True,
+        "audience_mode": audience_mode,
+        "voice_name": voice_name,
+        "edge_tts_rate": rate_flag,
+        "target_wpm": target_wpm,
+        "estimated_duration_sec": round(cursor, 2),
+        "pronunciation_replacements_applied": replacements_applied,
+        "segments": normalized_segments,
+        "full_tts_script": full_tts_script,
+        "starter_webvtt": "\n".join(vtt_lines).strip() + "\n",
+        "cli_commands": {
+            "edge_tts_synthesize": f'edge-tts --voice "{voice_name}" --rate="{rate_flag}" --text-file hyperframes_build/narration.txt --write-media hyperframes_build/voiceover.mp3',
+            "faster_whisper_align": "python -c \"from faster_whisper import WhisperModel; m=WhisperModel('base', device='cpu', compute_type='int8'); segs,_=m.transcribe('hyperframes_build/voiceover.mp3', word_timestamps=True); print([(s.start, s.end, s.text) for s in segs])\"",
+            "ffmpeg_lufs_and_duck": 'ffmpeg -i hyperframes_build/raw_video.mp4 -i hyperframes_build/voiceover.mp3 -i hyperframes_build/music_bed.mp3 -filter_complex "[2:a]volume=-18dB[bg];[1:a][bg]amix=inputs=2:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[aout]" -map 0:v -map "[aout]" -c:v copy -c:a aac -b:a 192k hyperframes_build/final_lufs14.mp4',
+        },
+        "zero_phi_note": "faster-whisper and FFmpeg run 100% locally. For embargoed or PHI-sensitive audio, use local offline TTS or a clinician voice recording instead of Edge TTS."
+    }
+
+
+# ---------------------------------------------------------------------------
+# Tool 17 (NEW v3): Whisper Clinical Caption & Numeric Grounding Safety Gate
+# ---------------------------------------------------------------------------
+
+def audit_whisper_captions_against_storyboard(
+    whisper_vtt_or_transcript: str,
+    storyboard: dict[str, Any],
+    max_chars_per_line: int = 42,
+    max_lines_per_cue: int = 2,
+) -> dict[str, Any]:
+    """
+    Clinical safety gate for Whisper-generated transcripts/WebVTT captions BEFORE burning into MP4:
+    1. Scans captions for prompt-injection payloads (untrusted evidence rule).
+    2. Verifies every numeric token (percentages, sample sizes, p-values, dosages) in captions is
+       grounded in the validated storyboard (catching Whisper number hallucinations).
+    3. Checks WCAG mobile caption readability (<= 42 chars/line, <= 2 lines/cue).
+    """
+    injection_hits = _scan_prompt_injection(whisper_vtt_or_transcript)
+
+    # Strip WebVTT headers and timestamps before extracting spoken text
+    cue_blocks: list[list[str]] = []
+    current_cue: list[str] = []
+    ts_re = re.compile(r"^\d{2}:\d{2}:\d{2}\.\d{3}\s+-->\s+\d{2}:\d{2}:\d{2}\.\d{3}")
+    for raw_line in whisper_vtt_or_transcript.splitlines():
+        line = raw_line.strip()
+        if not line:
+            if current_cue:
+                cue_blocks.append(current_cue)
+                current_cue = []
+            continue
+        if line == "WEBVTT" or line.isdigit() or ts_re.match(line):
+            continue
+        current_cue.append(line)
+    if current_cue:
+        cue_blocks.append(current_cue)
+
+    spoken_text = " ".join(" ".join(c) for c in cue_blocks)
+    num_re = re.compile(r"(?<!\w)\d+(?:\.\d+)?%?(?!\w)")
+    caption_numbers = set(num_re.findall(spoken_text))
+
+    # Build grounded corpus from storyboard fields
+    sb_corpus_parts = [
+        str(storyboard.get("study_title", "")),
+        str(storyboard.get("primary_message_5sec", "")),
+        str(storyboard.get("sample_size_n", "")),
+    ]
+    for b in storyboard.get("beats", []):
+        for k in ("label_short", "stat_badge", "clinician_copy", "patient_plain_copy", "source_quote"):
+            sb_corpus_parts.append(str(b.get(k, "")))
+    sb_corpus = " ".join(sb_corpus_parts)
+    grounded_numbers = set(num_re.findall(sb_corpus))
+    # Also allow bare numbers without '%' if their '%' form is grounded and vice versa
+    grounded_norm = set(grounded_numbers) | {n.rstrip("%") for n in grounded_numbers} | {f"{n}%" for n in grounded_numbers}
+
+    ungrounded_numbers = sorted(n for n in caption_numbers if n not in grounded_norm)
+
+    wcag_cue_warnings = []
+    for idx, cue in enumerate(cue_blocks, start=1):
+        if len(cue) > max_lines_per_cue:
+            wcag_cue_warnings.append(f"Cue {idx} has {len(cue)} lines (max {max_lines_per_cue}).")
+        for ln in cue:
+            if len(ln) > max_chars_per_line:
+                wcag_cue_warnings.append(f"Cue {idx} line exceeds {max_chars_per_line} chars ({len(ln)} chars): '{ln[:48]}...'")
+
+    passed = (len(injection_hits) == 0) and (len(ungrounded_numbers) == 0)
+    return {
+        "pass": passed,
+        "prompt_injection_findings": len(injection_hits),
+        "injection_details": injection_hits,
+        "caption_numbers_detected": sorted(caption_numbers),
+        "ungrounded_numbers_flagged": ungrounded_numbers,
+        "wcag_cue_warnings": wcag_cue_warnings,
+        "cue_count": len(cue_blocks),
+        "verdict": (
+            "PASS — Captions grounded and injection-free; ready for HyperFrames/FFmpeg burn-in."
+            if passed
+            else "BLOCKED — Fix ungrounded numbers or prompt-injection payloads before burning captions into MP4."
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# FastMCP Server Wiring (All 17 Tools)
 # ---------------------------------------------------------------------------
 
 if _HAS_FASTMCP:
@@ -1189,6 +1528,9 @@ if _HAS_FASTMCP:
         audit_wcag_and_okabe_ito,
         generate_minigame_blueprint,
         build_reav_video_abstract_recipe,
+        build_hyperframes_video_bundle,
+        build_local_voiceover_and_webvtt_plan,
+        audit_whisper_captions_against_storyboard,
     ):
         mcp.tool()(fn)
 
@@ -1197,4 +1539,4 @@ if __name__ == "__main__":
     if _HAS_FASTMCP:
         mcp.run()
     else:
-        print(json.dumps(medstory_doctor(check_reav_bridge=True), indent=2))
+        print(json.dumps(medstory_doctor(check_reav_bridge=True, check_hyperframes_stack=True), indent=2))

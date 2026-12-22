@@ -1,0 +1,54 @@
+{
+  "pass": true,
+  "audience_mode": "patient",
+  "voice_name": "en-US-JennyNeural",
+  "edge_tts_rate": "-10%",
+  "target_wpm": 125,
+  "estimated_duration_sec": 62.4,
+  "pronunciation_replacements_applied": [],
+  "segments": [
+    {
+      "segment_id": "hook",
+      "start_sec": 0.0,
+      "end_sec": 9.12,
+      "display_caption": "Adding daily dapagliflozin 10 mg lowers heart failure setbacks from 21 to 16 out of 100 over 18.2 months.",
+      "tts_spoken_text": "Adding daily dapagliflozin 10 mg lowers heart failure setbacks from 21 to 16 out of 100 over 18.2 months."
+    },
+    {
+      "segment_id": "zone_baseline",
+      "start_sec": 9.12,
+      "end_sec": 24.0,
+      "display_caption": "A weak heart makes fluid build up. Tell your doctor if you feel dizzy or short of breath. About 21 out of 100 people had a heart setback in 18.2 months.",
+      "tts_spoken_text": "A weak heart makes fluid build up. Tell your doctor if you feel dizzy or short of breath. About 21 out of 100 people had a heart setback in 18.2 months."
+    },
+    {
+      "segment_id": "zone_mechanism",
+      "start_sec": 24.0,
+      "end_sec": 38.88,
+      "display_caption": "This daily pill helps your kidneys flush out extra salt and sugar. Less fluid eases heart load. It works with or without diabetes. Keep your pills until your doctor checks them.",
+      "tts_spoken_text": "This daily pill helps your kidneys flush out extra salt and sugar. Less fluid eases heart load. It works with or without diabetes. Keep your pills until your doctor checks them."
+    },
+    {
+      "segment_id": "zone_outcome",
+      "start_sec": 38.88,
+      "end_sec": 53.76,
+      "display_caption": "With the pill, 16 out of 100 had a setback, not 21 out of 100. So 5 in 100 stayed safer over 18.2 months. Ask your doctor about risks and benefits.",
+      "tts_spoken_text": "With the pill, 16 out of 100 had a setback, not 21 out of 100. So 5 in 100 stayed safer over 18.2 months. Ask your doctor about risks and benefits."
+    },
+    {
+      "segment_id": "disclosure",
+      "start_sec": 53.76,
+      "end_sec": 62.4,
+      "display_caption": "Ask your care team how these findings apply to you. Full study details are linked in the source.",
+      "tts_spoken_text": "Ask your care team how these findings apply to you. Full study details are linked in the source."
+    }
+  ],
+  "full_tts_script": "Adding daily dapagliflozin 10 mg lowers heart failure setbacks from 21 to 16 out of 100 over 18.2 months. A weak heart makes fluid build up. Tell your doctor if you feel dizzy or short of breath. About 21 out of 100 people had a heart setback in 18.2 months. This daily pill helps your kidneys flush out extra salt and sugar. Less fluid eases heart load. It works with or without diabetes. Keep your pills until your doctor checks them. With the pill, 16 out of 100 had a setback, not 21 out of 100. So 5 in 100 stayed safer over 18.2 months. Ask your doctor about risks and benefits. Ask your care team how these findings apply to you. Full study details are linked in the source.",
+  "starter_webvtt": "WEBVTT\n\n00:00:00.000 --> 00:00:09.120\nAdding daily dapagliflozin 10 mg lowers heart failure setbacks from 21 to 16 out of 100 over 18.2 months.\n\n00:00:09.120 --> 00:00:24.000\nA weak heart makes fluid build up. Tell your doctor if you feel dizzy or short of breath. About 21 out of 100 people had a heart setback in 18.2 months.\n\n00:00:24.000 --> 00:00:38.880\nThis daily pill helps your kidneys flush out extra salt and sugar. Less fluid eases heart load. It works with or without diabetes. Keep your pills until your doctor checks them.\n\n00:00:38.880 --> 00:00:53.760\nWith the pill, 16 out of 100 had a setback, not 21 out of 100. So 5 in 100 stayed safer over 18.2 months. Ask your doctor about risks and benefits.\n\n00:00:53.760 --> 00:01:02.400\nAsk your care team how these findings apply to you. Full study details are linked in the source.\n",
+  "cli_commands": {
+    "edge_tts_synthesize": "edge-tts --voice \"en-US-JennyNeural\" --rate=\"-10%\" --text-file hyperframes_build/narration.txt --write-media hyperframes_build/voiceover.mp3",
+    "faster_whisper_align": "python -c \"from faster_whisper import WhisperModel; m=WhisperModel('base', device='cpu', compute_type='int8'); segs,_=m.transcribe('hyperframes_build/voiceover.mp3', word_timestamps=True); print([(s.start, s.end, s.text) for s in segs])\"",
+    "ffmpeg_lufs_and_duck": "ffmpeg -i hyperframes_build/raw_video.mp4 -i hyperframes_build/voiceover.mp3 -i hyperframes_build/music_bed.mp3 -filter_complex \"[2:a]volume=-18dB[bg];[1:a][bg]amix=inputs=2:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[aout]\" -map 0:v -map \"[aout]\" -c:v copy -c:a aac -b:a 192k hyperframes_build/final_lufs14.mp4"
+  },
+  "zero_phi_note": "faster-whisper and FFmpeg run 100% locally. For embargoed or PHI-sensitive audio, use local offline TTS or a clinician voice recording instead of Edge TTS."
+}

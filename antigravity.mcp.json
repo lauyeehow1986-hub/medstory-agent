@@ -26,7 +26,10 @@
         "generate_ai_disclosure_and_provenance",
         "audit_wcag_and_okabe_ito",
         "generate_minigame_blueprint",
-        "build_reav_video_abstract_recipe"
+        "build_reav_video_abstract_recipe",
+        "build_hyperframes_video_bundle",
+        "build_local_voiceover_and_webvtt_plan",
+        "audit_whisper_captions_against_storyboard"
       ]
     }
   }

@@ -38,6 +38,15 @@ body {
   line-height: 1.55;
 }
 
+body.typography-serif {
+  font-family: Georgia, "Times New Roman", Cambria, serif;
+}
+
+.stage-wrap.aspect-portrait {
+  max-width: 440px;
+  margin-inline: auto;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;

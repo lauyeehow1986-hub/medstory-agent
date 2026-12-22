@@ -354,8 +354,35 @@
 
     const reavPanel = document.getElementById("gov-panel-reav");
     reavPanel.replaceChildren();
+    if (state.artifacts.whisper || state.artifacts.hyperframes || state.artifacts.voiceover || state.artifacts.reav) {
+      const vgrid = el("div", { class: "gov-grid" });
+      if (state.artifacts.whisper) {
+        const wa = state.artifacts.whisper;
+        const box = el("div", { class: "metric-box" });
+        box.appendChild(el("strong", null, "Whisper Caption Safety Gate "));
+        box.appendChild(el("span", { class: `pill ${wa.pass ? "pill-green" : "pill-red"}` }, wa.pass ? "PASS" : "BLOCKED"));
+        box.appendChild(el("p", { class: "small-note" }, `${wa.cue_count} cues · ${wa.prompt_injection_findings} injections · ${wa.ungrounded_numbers_flagged.length} ungrounded numbers · ${wa.wcag_cue_warnings.length} WCAG line warnings`));
+        vgrid.appendChild(box);
+      }
+      if (state.artifacts.hyperframes) {
+        const hf = state.artifacts.hyperframes;
+        const box = el("div", { class: "metric-box" });
+        box.appendChild(el("strong", null, "Tier-1 Local HyperFrames "));
+        box.appendChild(el("span", { class: "pill pill-green" }, hf.pass ? "READY" : "CHECK"));
+        box.appendChild(el("p", { class: "small-note" }, `${hf.manifest.width}×${hf.manifest.height} · ${hf.manifest.duration_sec}s · Loopback: ${hf.preview_settings_ui.bind_host}`));
+        vgrid.appendChild(box);
+      }
+      if (state.artifacts.voiceover) {
+        const vo = state.artifacts.voiceover;
+        const box = el("div", { class: "metric-box" });
+        box.appendChild(el("strong", null, "Edge TTS + faster-whisper Plan"));
+        box.appendChild(el("p", { class: "small-note" }, `${vo.voice_name} · ${vo.edge_tts_rate} rate · ~${vo.target_wpm} WPM · ${vo.estimated_duration_sec}s`));
+        vgrid.appendChild(box);
+      }
+      reavPanel.appendChild(vgrid);
+    }
     if (state.artifacts.reav) {
-      reavPanel.appendChild(el("p", { class: "muted small-note" }, "Optional local-first reav video-abstract recipe (Nano Banana 3 keyframes + Omni transitions + Lyria 3 audio bed, studio isolated on 127.0.0.1):"));
+      reavPanel.appendChild(el("p", { class: "muted small-note" }, "Tier-1 Free Local HyperFrames + optional Tier-2 Cloud (reav verified, 127.0.0.1 loopback only, zero /reverse-any-video 1:1 cloning):"));
       reavPanel.appendChild(el("pre", null, JSON.stringify(state.artifacts.reav, null, 2)));
     }
   }
@@ -422,18 +449,21 @@
         const r = await fetch(p);
         return r.ok ? r.text() : null;
       };
-      const [dapa, tavi, vf, journal, prompts, teardown, reav] = await Promise.all([
+      const [dapa, tavi, vf, journal, prompts, teardown, reav, hyperframes, voiceover, whisper] = await Promise.all([
         fetchJson("./data/dapa_hf_central_illustration_v2.json"),
         fetchJson("./data/tavi_pathway_v2.json"),
         fetchJson("./data/dapa_hf_visual_finish_report.json"),
         fetchJson("./data/journal_spec_checks.json"),
         fetchJson("./data/dapa_hf_nanobanana3_prompt_pack.json"),
         fetchText("./data/dapa_hf_clinical_teardown.md"),
-        fetchJson("./data/dapa_hf_reav_video_recipe.json")
+        fetchJson("./data/dapa_hf_reav_video_recipe.json"),
+        fetchJson("./data/dapa_hf_hyperframes_bundle.json"),
+        fetchJson("./data/dapa_hf_voiceover_webvtt_plan.json"),
+        fetchJson("./data/dapa_hf_whisper_caption_audit.json")
       ]);
       if (dapa) state.storyboards["dapa-hf"] = dapa;
       if (tavi) state.storyboards["tavi"] = tavi;
-      state.artifacts = { vf, journal, prompts, teardown, reav };
+      state.artifacts = { vf, journal, prompts, teardown, reav, hyperframes, voiceover, whisper };
     } catch {
       // Fallback JSON stays active when opened over file:// without HTTP server.
     }
@@ -462,6 +492,18 @@
     e.currentTarget.setAttribute("aria-pressed", String(state.audience === "patient"));
     e.currentTarget.textContent = state.audience === "clinician" ? "Mode: Clinician" : "Mode: Patient (Plain)";
     renderDrawer();
+  });
+
+  document.getElementById("btn-typography").addEventListener("click", (e) => {
+    const isSerif = document.body.classList.toggle("typography-serif");
+    e.currentTarget.setAttribute("aria-pressed", String(isSerif));
+    e.currentTarget.textContent = isSerif ? "Type: Serif" : "Type: Sans";
+  });
+
+  document.getElementById("btn-aspect").addEventListener("click", (e) => {
+    const isPortrait = document.getElementById("visual-stage").classList.toggle("aspect-portrait");
+    e.currentTarget.setAttribute("aria-pressed", String(isPortrait));
+    e.currentTarget.textContent = isPortrait ? "Frame: 9:16" : "Frame: 16:9";
   });
 
   document.getElementById("btn-wireframe").addEventListener("click", (e) => {

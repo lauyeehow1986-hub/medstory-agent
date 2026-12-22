@@ -2,3 +2,6 @@ mcp>=1.2.0
 pydantic>=2.7.0
 pillow>=10.0.0
 pytest>=8.0.0
+# Optional v3 zero-cost local video voiceover & caption alignment:
+# edge-tts>=6.1.12
+# faster-whisper>=1.0.3

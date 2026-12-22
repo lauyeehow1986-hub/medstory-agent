@@ -1,0 +1,97 @@
+{
+  "pass": true,
+  "engine": "heygen-com/hyperframes",
+  "execution_mode": "100%_local_zero_phi",
+  "recommended_hyperframes_skills": [
+    "/hyperframes",
+    "/hyperframes-registry"
+  ],
+  "prohibited_hyperframes_skills": [
+    "/reverse-any-video (banned for third-party copyrighted clinical videos)"
+  ],
+  "manifest": {
+    "fps": 30,
+    "duration_sec": 21.0,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "audience_mode": "patient",
+    "typography_preset": "sans",
+    "include_sfx": false,
+    "reduced_motion": false,
+    "palette_tokens": {
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "okabe_blue": "#0072B2",
+      "okabe_green": "#009E73",
+      "okabe_vermilion": "#D55E00"
+    },
+    "timeline_beats": [
+      {
+        "id": "hook",
+        "start_sec": 0.0,
+        "end_sec": 3.0,
+        "evidence_tier": "inferred_synthesis",
+        "headline": "Clinical Summary",
+        "copy": "Adding daily dapagliflozin 10 mg lowers heart failure setbacks from 21 to 16 out of 100 over 18.2 months."
+      },
+      {
+        "id": "zone_baseline",
+        "start_sec": 3.0,
+        "end_sec": 8.0,
+        "evidence_tier": "measured_stat",
+        "headline": "1. Weak Heart Signs",
+        "stat_badge": "21.2% (502/2371)",
+        "copy": "A weak heart makes fluid build up. Tell your doctor if you feel dizzy or short of breath. About 21 out of 100 people had a heart setback in 18.2 months."
+      },
+      {
+        "id": "zone_mechanism",
+        "start_sec": 8.0,
+        "end_sec": 13.0,
+        "evidence_tier": "inferred_synthesis",
+        "headline": "2. Daily 10 mg Pill",
+        "stat_badge": "10 mg daily",
+        "copy": "This daily pill helps your kidneys flush out extra salt and sugar. Less fluid eases heart load. It works with or without diabetes. Keep your pills until your doctor checks them."
+      },
+      {
+        "id": "zone_outcome",
+        "start_sec": 13.0,
+        "end_sec": 18.0,
+        "evidence_tier": "measured_stat",
+        "headline": "3. Safer Heart Flow",
+        "stat_badge": "16.3% vs 21.2%",
+        "copy": "With the pill, 16 out of 100 had a setback, not 21 out of 100. So 5 in 100 stayed safer over 18.2 months. Ask your doctor about risks and benefits."
+      },
+      {
+        "id": "disclosure",
+        "start_sec": 18.0,
+        "end_sec": 21.0,
+        "evidence_tier": "seen_figure",
+        "headline": "Provenance & Source",
+        "copy": "Conceptual schematic visuals were planned with Nano Banana 3 and audited by MedStory-Agent v2 FastMCP; zero primary patient scans or clinical data were AI-generated. Pending clinician sign-off (AI Draft)."
+      }
+    ]
+  },
+  "preview_settings_ui": {
+    "template_path": "templates/hyperframes_clinical_preview.html",
+    "bind_host": "127.0.0.1",
+    "toggles": [
+      "audience_mode",
+      "typography_preset",
+      "aspect_ratio",
+      "muted_vs_audio",
+      "reduced_motion"
+    ]
+  },
+  "cli_commands": {
+    "install_skills": "npx skills add heygen-com/hyperframes",
+    "preview_loopback": "npx hyperframes preview --host 127.0.0.1",
+    "render_mp4": "npx hyperframes render --output hyperframes_build/clinical_abstract_patient_16x9.mp4 --width 1920 --height 1080 --fps 30"
+  },
+  "gitignore_required": [
+    "hyperframes_build/",
+    "*.mp4",
+    "*.mov",
+    "*.wav"
+  ]
+}
