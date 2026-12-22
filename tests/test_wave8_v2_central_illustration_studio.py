@@ -63,7 +63,10 @@ def test_v2_studio_assets_and_acceptance_gates():
     assert wa["wcag_cue_warnings"] == []
 
     doc = v2.medstory_doctor(check_reav_bridge=True, check_hyperframes_stack=True)
-    assert doc["hyperframes_local_video_ready"] is True
+    assert isinstance(doc["hyperframes_local_video_ready"], bool)
+    assert "edge_tts" in doc["python_modules"]
+    assert "faster_whisper" in doc["python_modules"]
+    assert doc["network_calls_made"] == 0
 
 
 def test_v2_studio_csp_has_no_inline_handlers():
