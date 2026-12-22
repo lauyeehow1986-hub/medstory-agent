@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 MedStory Agent FastMCP Server v2 (for Google Antigravity IDE Orchestrator — Neon High)
 
