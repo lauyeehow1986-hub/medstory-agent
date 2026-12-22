@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;" />
+  <title>MedStory v3 — HyperFrames Clinical PREVIEW SETTINGS Studio (SPRINT)</title>
+  <link rel="stylesheet" href="./preview.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <strong>MedStory v3 &middot; SPRINT Trial (PMID 26551272) &middot; PREVIEW SETTINGS Studio</strong>
+    <nav aria-label="Studio navigation">
+      <a href="./index.html?case=sprint">&larr; Central Illustration Studio</a>
+      <a href="../index.html">Evidence Library</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="panel" aria-label="Preview Settings">
+      <h1>Preview Settings</h1>
+      <p class="sub">MedStory v3 &middot; Zero-Credit Clinician Sign-Off Preview (WCAG 2.2 AA)</p>
+
+      <div class="control">
+        <span class="control-label">Audience Mode</span>
+        <div class="seg" role="group" aria-label="Audience mode">
+          <button type="button" id="mode-patient" aria-pressed="true">Patient (&le;G6.5)</button>
+          <button type="button" id="mode-clinician" aria-pressed="false">Clinician</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <span class="control-label">Typography</span>
+        <div class="seg" role="group" aria-label="Typography">
+          <button type="button" id="font-sans" aria-pressed="true">Sans (Reel)</button>
+          <button type="button" id="font-serif" aria-pressed="false">Serif (Journal)</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <span class="control-label">Aspect Ratio</span>
+        <div class="seg" role="group" aria-label="Aspect ratio">
+          <button type="button" id="ratio-916" aria-pressed="true">9:16 Reel</button>
+          <button type="button" id="ratio-169" aria-pressed="false">16:9 Abstract</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <span class="control-label">Audio / Silent-Feed Test</span>
+        <div class="seg" role="group" aria-label="Audio preview mode">
+          <button type="button" id="audio-muted" aria-pressed="true">Muted + Captions</button>
+          <button type="button" id="audio-full" aria-pressed="false">VO + -18 dB Bed</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <span class="control-label">Accessibility</span>
+        <div class="seg" role="group" aria-label="Motion preference">
+          <button type="button" id="motion-normal" aria-pressed="true">Standard Motion</button>
+          <button type="button" id="motion-reduced" aria-pressed="false">Reduced Motion</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="copy-render-cmd">Copy Local HyperFrames Render Command</button>
+      <p class="sub status-note" id="copy-status" role="status" aria-live="polite">Zero cloud credits &middot; 100% local Chromium frame-seek render.</p>
+    </aside>
+
+    <main class="stage-wrap">
+      <div id="stage" class="stage ratio-9-16" role="region" aria-label="Live Clinical Video Preview">
+        <div class="badge-row">
+          <span class="pill live" id="audio-pill">MUTED &middot; CAPTIONS ON</span>
+          <span class="pill tier" id="tier-pill">MEASURED_STAT</span>
+        </div>
+
+        <div class="hero-card">
+          <h2 id="beat-title">1. Target Below 120 mmHg</h2>
+          <p class="stat" id="beat-stat">121.4 vs 136.2 mmHg at 1 year</p>
+          <p class="copy" id="beat-copy"></p>
+        </div>
+
+        <div class="caption-bar" id="caption-bar" aria-live="polite"></div>
+      </div>
+
+      <div class="stepper" role="group" aria-label="Storyboard beat stepper">
+        <button type="button" class="btn btn-step" id="prev-beat">&larr; Prev Beat</button>
+        <button type="button" class="btn btn-step" id="next-beat">Next Beat &rarr;</button>
+      </div>
+
+      <pre class="cmd-box" id="cmd-box">npx hyperframes render hyperframes_build/sprint_hf -o sprint_patient_9x16.mp4 --resolution portrait --fps 30</pre>
+    </main>
+  </div>
+
+  <script src="./preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "ready_for_publication": false,
+  "errors": [],
+  "warnings": [
+    "clinician_verified is False: output MUST display a 'DRAFT \u2014 CLINICIAN REVIEW REQUIRED' banner."
+  ],
+  "equator_guideline": "CONSORT-2025",
+  "evidence_tier_summary": {
+    "inferred_synthesis": 0,
+    "unknown": 0,
+    "seen_figure": 0,
+    "measured_stat": 4
+  },
+  "claim_count": 4
+}

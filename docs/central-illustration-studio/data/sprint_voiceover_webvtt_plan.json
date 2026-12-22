@@ -1,0 +1,67 @@
+{
+  "pass": true,
+  "audience_mode": "patient",
+  "voice_name": "en-US-JennyNeural",
+  "edge_tts_rate": "-10%",
+  "target_wpm": 125,
+  "estimated_duration_sec": 60.48,
+  "pronunciation_replacements_applied": [
+    {
+      "term": "mmHg",
+      "spoken_as": "millimeters of mercury"
+    },
+    {
+      "term": "mmHg",
+      "spoken_as": "millimeters of mercury"
+    },
+    {
+      "term": "mmHg",
+      "spoken_as": "millimeters of mercury"
+    }
+  ],
+  "segments": [
+    {
+      "segment_id": "hook",
+      "start_sec": 0.0,
+      "end_sec": 11.04,
+      "display_caption": "Aiming below 120 mmHg lowered major heart events from 2.19% to 1.65% per year over 3.26 years in adults without diabetes.",
+      "tts_spoken_text": "Aiming below 120 millimeters of mercury lowered major heart events from 2.19% to 1.65% per year over 3.26 years in adults without diabetes."
+    },
+    {
+      "segment_id": "zone_risk_safety",
+      "start_sec": 11.04,
+      "end_sec": 24.48,
+      "display_caption": "This study followed 9361 adults with high blood pressure of 130 mmHg or more. Tell your doctor fast if you feel dizzy, faint, or very weak.",
+      "tts_spoken_text": "This study followed 9361 adults with high blood pressure of 130 millimeters of mercury or more. Tell your doctor fast if you feel dizzy, faint, or very weak."
+    },
+    {
+      "segment_id": "zone_bp_target",
+      "start_sec": 24.48,
+      "end_sec": 39.36,
+      "display_caption": "Doctors tested a goal under 120 mmHg against under 140 mmHg. At 1 year, average blood pressure was 121.4 vs 136.2 mmHg. Keep taking pills.",
+      "tts_spoken_text": "Doctors tested a goal under 120 millimeters of mercury against under 140 millimeters of mercury. At 1 year, average blood pressure was 121.4 vs 136.2 millimeters of mercury. Keep taking pills."
+    },
+    {
+      "segment_id": "zone_heart_benefit",
+      "start_sec": 39.36,
+      "end_sec": 51.84,
+      "display_caption": "Over 3.26 years, major heart events fell from 2.19% to 1.65% per year. Deaths also fell. This study did not include diabetes, so ask your doctor.",
+      "tts_spoken_text": "Over 3.26 years, major heart events fell from 2.19% to 1.65% per year. Deaths also fell. This study did not include diabetes, so ask your doctor."
+    },
+    {
+      "segment_id": "disclosure",
+      "start_sec": 51.84,
+      "end_sec": 60.48,
+      "display_caption": "Ask your care team how these findings apply to you. Full study details are linked in the source.",
+      "tts_spoken_text": "Ask your care team how these findings apply to you. Full study details are linked in the source."
+    }
+  ],
+  "full_tts_script": "Aiming below 120 millimeters of mercury lowered major heart events from 2.19% to 1.65% per year over 3.26 years in adults without diabetes. This study followed 9361 adults with high blood pressure of 130 millimeters of mercury or more. Tell your doctor fast if you feel dizzy, faint, or very weak. Doctors tested a goal under 120 millimeters of mercury against under 140 millimeters of mercury. At 1 year, average blood pressure was 121.4 vs 136.2 millimeters of mercury. Keep taking pills. Over 3.26 years, major heart events fell from 2.19% to 1.65% per year. Deaths also fell. This study did not include diabetes, so ask your doctor. Ask your care team how these findings apply to you. Full study details are linked in the source.",
+  "starter_webvtt": "WEBVTT\n\n00:00:00.000 --> 00:00:11.040\nAiming below 120 mmHg lowered major heart events from 2.19% to 1.65% per year over 3.26 years in adults without diabetes.\n\n00:00:11.040 --> 00:00:24.480\nThis study followed 9361 adults with high blood pressure of 130 mmHg or more. Tell your doctor fast if you feel dizzy, faint, or very weak.\n\n00:00:24.480 --> 00:00:39.360\nDoctors tested a goal under 120 mmHg against under 140 mmHg. At 1 year, average blood pressure was 121.4 vs 136.2 mmHg. Keep taking pills.\n\n00:00:39.360 --> 00:00:51.840\nOver 3.26 years, major heart events fell from 2.19% to 1.65% per year. Deaths also fell. This study did not include diabetes, so ask your doctor.\n\n00:00:51.840 --> 00:01:00.480\nAsk your care team how these findings apply to you. Full study details are linked in the source.\n",
+  "cli_commands": {
+    "edge_tts_synthesize": "edge-tts --voice \"en-US-JennyNeural\" --rate=\"-10%\" --text-file hyperframes_build/narration.txt --write-media hyperframes_build/voiceover.mp3",
+    "faster_whisper_align": "python -c \"from faster_whisper import WhisperModel; m=WhisperModel('base', device='cpu', compute_type='int8'); segs,_=m.transcribe('hyperframes_build/voiceover.mp3', word_timestamps=True); print([(s.start, s.end, s.text) for s in segs])\"",
+    "ffmpeg_lufs_and_duck": "ffmpeg -i hyperframes_build/raw_video.mp4 -i hyperframes_build/voiceover.mp3 -i hyperframes_build/music_bed.mp3 -filter_complex \"[2:a]volume=-18dB[bg];[1:a][bg]amix=inputs=2:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[aout]\" -map 0:v -map \"[aout]\" -c:v copy -c:a aac -b:a 192k hyperframes_build/final_lufs14.mp4"
+  },
+  "zero_phi_note": "faster-whisper and FFmpeg run 100% locally. For embargoed or PHI-sensitive audio, use local offline TTS or a clinician voice recording instead of Edge TTS."
+}

@@ -14,6 +14,8 @@
     <div class="header-inner">
       <div>
         <a class="back-link" href="../index.html">&larr; Back to MedStory Evidence Library</a>
+        &nbsp;&middot;&nbsp;
+        <a class="back-link" href="./preview.html">Open PREVIEW SETTINGS Studio &rarr;</a>
         <h1>MedStory v3 Central Illustration, Minigame &amp; Local Video-Abstract Studio</h1>
         <p class="subtitle">EQUATOR Epistemic Tagging &middot; Wireframe Animatic First &middot; Okabe-Ito WCAG 2.2 AA &middot; HyperFrames / Edge TTS / Whisper</p>
       </div>
@@ -22,6 +24,7 @@
           <span class="select-label">Case</span>
           <select id="case-select">
             <option value="dapa-hf">DAPA-HF (PMID 31535829 &middot; AI Draft)</option>
+            <option value="sprint">SPRINT (PMID 26551272 &middot; AI Draft)</option>
             <option value="tavi">TAVI Heart Team (EHJ Sample)</option>
           </select>
         </label>
@@ -118,13 +121,13 @@
 
           <div id="mg-sandbox-view" hidden>
             <h3>Parameter Sandbox (Absolute Risk)</h3>
-            <p class="muted">Slide baseline risk without the pill to inspect absolute outcomes per 100 people (HR 0.74).</p>
-            <label for="sandbox-slider" class="slider-label">
+            <p class="muted" id="sandbox-intro">Slide baseline risk without the pill to inspect absolute outcomes per 100 people (HR 0.74).</p>
+            <label for="sandbox-slider" class="slider-label" id="sandbox-label">
               Baseline risk without pill: <strong id="sandbox-base-val">21</strong> out of 100
             </label>
             <input id="sandbox-slider" type="range" min="10" max="40" value="21" step="1">
             <div id="sandbox-result" class="mg-status" role="status" aria-live="polite"></div>
-            <p class="muted small-note">Shared-decision note: Average symptom gain (+2.8 KCCQ pts) was below the 5.0-point daily noticeable mark; discuss side effects and personal goals with your clinician.</p>
+            <p class="muted small-note" id="sandbox-note">Shared-decision note: Average symptom gain (+2.8 KCCQ pts) was below the 5.0-point daily noticeable mark; discuss side effects and personal goals with your clinician.</p>
           </div>
 
           <div id="mg-redflag-view" hidden>

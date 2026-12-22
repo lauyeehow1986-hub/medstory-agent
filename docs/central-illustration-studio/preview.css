@@ -1,0 +1,258 @@
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #334155;
+  --oi-blue: #005487;
+  --oi-green: #046C4E;
+  --oi-vermilion: #9A3412;
+  --border: #CBD5E1;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --active-font: var(--font-sans);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #E2E8F0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.top-nav {
+  background: #0F172A;
+  color: #F8FAFC;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-nav a {
+  color: #93C5FD;
+  font-weight: 700;
+  text-decoration: underline;
+  margin-left: 14px;
+}
+
+.layout {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.panel h1 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--oi-blue);
+}
+
+.sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.status-note {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.control { margin-bottom: 14px; }
+
+.control-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seg button,
+.btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--oi-blue);
+  color: #FFFFFF;
+  border-color: var(--oi-blue);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #D97706;
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--oi-green);
+  color: #FFFFFF;
+  border-color: var(--oi-green);
+  margin-top: 6px;
+}
+
+.btn-step {
+  flex: 0 0 auto;
+  padding: 0 18px;
+}
+
+.stage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.stage {
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  font-family: var(--active-font);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  transition: all 220ms ease;
+  max-width: 100%;
+}
+
+.stage.ratio-9-16 {
+  width: 340px;
+  min-height: 580px;
+}
+
+.stage.ratio-16-9 {
+  width: 720px;
+  min-height: 405px;
+}
+
+.reduced-motion .stage,
+.reduced-motion * {
+  transition: none !important;
+  animation: none !important;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: var(--oi-blue);
+}
+
+.pill.tier { background: var(--oi-green); }
+.pill.live { background: var(--oi-vermilion); }
+
+.hero-card {
+  background: #FFFFFF;
+  border-left: 6px solid var(--oi-blue);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  margin: 16px 0;
+}
+
+.hero-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.stat {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--oi-blue);
+  margin: 0 0 8px;
+}
+
+.copy {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+}
+
+.caption-bar {
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.cmd-box {
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  background: #0F172A;
+  color: #E2E8F0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

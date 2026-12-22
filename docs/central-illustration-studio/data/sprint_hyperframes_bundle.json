@@ -1,0 +1,97 @@
+{
+  "pass": true,
+  "engine": "heygen-com/hyperframes",
+  "execution_mode": "100%_local_zero_phi",
+  "recommended_hyperframes_skills": [
+    "/hyperframes",
+    "/hyperframes-registry"
+  ],
+  "prohibited_hyperframes_skills": [
+    "/reverse-any-video (banned for third-party copyrighted clinical videos)"
+  ],
+  "manifest": {
+    "fps": 30,
+    "duration_sec": 21.0,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "audience_mode": "patient",
+    "typography_preset": "sans",
+    "include_sfx": false,
+    "reduced_motion": false,
+    "palette_tokens": {
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "okabe_blue": "#0072B2",
+      "okabe_green": "#009E73",
+      "okabe_vermilion": "#D55E00"
+    },
+    "timeline_beats": [
+      {
+        "id": "hook",
+        "start_sec": 0.0,
+        "end_sec": 3.0,
+        "evidence_tier": "inferred_synthesis",
+        "headline": "Clinical Summary",
+        "copy": "Aiming below 120 mmHg lowered major heart events from 2.19% to 1.65% per year over 3.26 years in adults without diabetes."
+      },
+      {
+        "id": "zone_risk_safety",
+        "start_sec": 3.0,
+        "end_sec": 8.0,
+        "evidence_tier": "measured_stat",
+        "headline": "1. High BP & Red Flags",
+        "stat_badge": "N = 9361 \u00b7 Red Flags",
+        "copy": "This study followed 9361 adults with high blood pressure of 130 mmHg or more. Tell your doctor fast if you feel dizzy, faint, or very weak."
+      },
+      {
+        "id": "zone_bp_target",
+        "start_sec": 8.0,
+        "end_sec": 13.0,
+        "evidence_tier": "measured_stat",
+        "headline": "2. Target Below 120 mmHg",
+        "stat_badge": "121.4 vs 136.2 mmHg",
+        "copy": "Doctors tested a goal under 120 mmHg against under 140 mmHg. At 1 year, average blood pressure was 121.4 vs 136.2 mmHg. Keep taking pills."
+      },
+      {
+        "id": "zone_heart_benefit",
+        "start_sec": 13.0,
+        "end_sec": 18.0,
+        "evidence_tier": "measured_stat",
+        "headline": "3. Lower Heart Risk",
+        "stat_badge": "1.65% vs 2.19% / yr",
+        "copy": "Over 3.26 years, major heart events fell from 2.19% to 1.65% per year. Deaths also fell. This study did not include diabetes, so ask your doctor."
+      },
+      {
+        "id": "disclosure",
+        "start_sec": 18.0,
+        "end_sec": 21.0,
+        "evidence_tier": "seen_figure",
+        "headline": "Provenance & Source",
+        "copy": "Conceptual schematic visuals were generated locally without primary patient scans or clinical data; audited by MedStory-Agent v3 FastMCP. Pending clinician sign-off (AI Draft)."
+      }
+    ]
+  },
+  "preview_settings_ui": {
+    "template_path": "templates/hyperframes_clinical_preview.html",
+    "bind_host": "127.0.0.1",
+    "toggles": [
+      "audience_mode",
+      "typography_preset",
+      "aspect_ratio",
+      "muted_vs_audio",
+      "reduced_motion"
+    ]
+  },
+  "cli_commands": {
+    "install_skills": "npx skills add heygen-com/hyperframes",
+    "preview_loopback": "npx hyperframes preview --host 127.0.0.1",
+    "render_mp4": "npx hyperframes render --output hyperframes_build/clinical_abstract_patient_16x9.mp4 --width 1920 --height 1080 --fps 30"
+  },
+  "gitignore_required": [
+    "hyperframes_build/",
+    "*.mp4",
+    "*.mov",
+    "*.wav"
+  ]
+}

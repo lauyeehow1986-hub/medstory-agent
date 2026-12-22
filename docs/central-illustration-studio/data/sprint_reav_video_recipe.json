@@ -1,0 +1,84 @@
+{
+  "recipe_format": "medstory-reav-v3",
+  "render_tier": "hyperframes_local",
+  "target_duration_sec": 26,
+  "audience_mode": "patient",
+  "aspect_ratio": "16:9",
+  "typography_preset": "sans",
+  "scenes": [
+    {
+      "scene_id": "scene_00_hook",
+      "role": "clinical_hook",
+      "duration_sec": 2.6,
+      "narration": "Aiming below 120 mmHg lowered major heart events from 2.19% to 1.65% per year over 3.26 years in adults without diabetes.",
+      "visual_plan": "HyperFrames HTML/SVG Central Illustration overview (Okabe-Ito tokens) + WCAG >= 4.5:1 live title card.",
+      "motion_engine": "Static hold or gentle 4% scale-in (disabled under prefers-reduced-motion)."
+    },
+    {
+      "scene_id": "scene_01_zone_risk_safety",
+      "role": "evidence_beat",
+      "evidence_tier": "measured_stat",
+      "duration_sec": 6.8,
+      "narration": "This study followed 9361 adults with high blood pressure of 130 mmHg or more. Tell your doctor fast if you feel dizzy, faint, or very weak.",
+      "on_screen_stat_overlay": "1. High BP & Red Flags \u2014 N = 9361 \u00b7 Red Flags",
+      "keyframe_prompt": "Nano Banana 3 text-free state plate for zone_risk_safety in Okabe-Ito palette (#F8FAFC background).",
+      "video_transition_engine": "HyperFrames deterministic HTML/SVG/GSAP frame-seek render (zero raster text hallucination)"
+    },
+    {
+      "scene_id": "scene_02_zone_bp_target",
+      "role": "evidence_beat",
+      "evidence_tier": "measured_stat",
+      "duration_sec": 6.8,
+      "narration": "Doctors tested a goal under 120 mmHg against under 140 mmHg. At 1 year, average blood pressure was 121.4 vs 136.2 mmHg. Keep taking pills.",
+      "on_screen_stat_overlay": "2. Target Below 120 mmHg \u2014 121.4 vs 136.2 mmHg",
+      "keyframe_prompt": "Nano Banana 3 text-free state plate for zone_bp_target in Okabe-Ito palette (#F8FAFC background).",
+      "video_transition_engine": "HyperFrames deterministic HTML/SVG/GSAP frame-seek render (zero raster text hallucination)"
+    },
+    {
+      "scene_id": "scene_03_zone_heart_benefit",
+      "role": "evidence_beat",
+      "evidence_tier": "measured_stat",
+      "duration_sec": 6.8,
+      "narration": "Over 3.26 years, major heart events fell from 2.19% to 1.65% per year. Deaths also fell. This study did not include diabetes, so ask your doctor.",
+      "on_screen_stat_overlay": "3. Lower Heart Risk \u2014 1.65% vs 2.19% / yr",
+      "keyframe_prompt": "Nano Banana 3 text-free state plate for zone_heart_benefit in Okabe-Ito palette (#F8FAFC background).",
+      "video_transition_engine": "HyperFrames deterministic HTML/SVG/GSAP frame-seek render (zero raster text hallucination)"
+    },
+    {
+      "scene_id": "scene_99_disclosure",
+      "role": "provenance_and_cta",
+      "duration_sec": 3.0,
+      "narration": "Ask your care team how these findings apply to you. Read the full source via the QR link.",
+      "on_screen_stat_overlay": "Conceptual schematic visuals were generated locally without primary patient scans or clinical data; audited by MedStory-Agent v3 FastMCP. Pending clinician sign-off (AI Draft).",
+      "visual_plan": "Clean disclosure slate with DOI link, C2PA/SynthID note, and QR code."
+    }
+  ],
+  "preview_settings": {
+    "loopback_host": "127.0.0.1",
+    "audience_mode": "patient",
+    "typography_preset": "sans",
+    "aspect_ratio": "16:9",
+    "audio_preview_modes": [
+      "muted_with_captions",
+      "voiceover_plus_ducked_bed"
+    ],
+    "reduced_motion_toggle": true
+  },
+  "audio_plan": {
+    "voiceover_engine": "Edge TTS (local CLI, zero cost, clinical pronunciation glossary applied)",
+    "caption_aligner": "faster-whisper (100% local word-level WebVTT + audit_whisper_captions_against_storyboard gate)",
+    "voiceover_wpm_target": "115-135 WPM (patient)",
+    "music_generator": "Optional local royalty-free bed or Lyria 3 (30s documentary instrumental, SynthID watermarked)",
+    "music_ducking_db": -18,
+    "integrated_loudness_target_lufs": -14.0,
+    "loudness_tolerance_lu": 1.0
+  },
+  "reav_verification_rules": [
+    "Render zero-cost timing animatic (and Tier-1 HyperFrames preview on 127.0.0.1) before spending cloud credits.",
+    "Run audit_whisper_captions_against_storyboard BEFORE burning WebVTT captions into MP4.",
+    "Cut timing tolerance: within 2 frames of recipe beat boundaries (verified via reav verify.py).",
+    "Integrated loudness: -14.0 LUFS +/- 1.0 LU.",
+    "Compare finished cut against target recipe via reav compare.py before export.",
+    "Strict isolation: NEVER use HyperFrames /reverse-any-video 1:1 cloning on copyrighted clinical videos; keep lavish-axi and hyperframes preview on 127.0.0.1 loopback; disable hosted Gemini listening on private/embargoed clinical media."
+  ]
+}

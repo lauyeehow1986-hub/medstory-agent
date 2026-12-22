@@ -50,8 +50,34 @@
     mgMode: "seq",
     mgSeqProgress: [],
     storyboards: { ...FALLBACK_DATA },
-    artifacts: {}
+    artifacts: {},
+    artifactsByCase: {}
   };
+
+  function activeArtifacts() {
+    return state.artifactsByCase[state.caseKey] || state.artifacts || {};
+  }
+
+  function wrapHeadlineLines(text, maxChars) {
+    const clean = String(text || "").trim();
+    if (clean.length <= maxChars) return [clean];
+    const words = clean.split(/\s+/);
+    const lines = [];
+    let current = "";
+    words.forEach((word) => {
+      const candidate = current ? `${current} ${word}` : word;
+      if (candidate.length <= maxChars || !current) {
+        current = candidate;
+      } else if (lines.length === 0) {
+        lines.push(current);
+        current = word;
+      } else {
+        current = candidate;
+      }
+    });
+    if (current) lines.push(current);
+    return lines;
+  }
 
   const BADGE_BG = {
     "#D55E00": "#9A3412",
@@ -103,9 +129,23 @@
     const container = document.getElementById("svg-zones");
     const headline = document.getElementById("svg-headline");
     const baseImg = document.getElementById("base-plate-img");
-    headline.textContent = sb.primary_message_5sec;
-    baseImg.setAttribute("href", state.caseKey === "dapa-hf" ? "./assets/dapa_hf_schematic_base.png" : "./assets/dapa_hf_schematic_base.png");
-    baseImg.setAttribute("opacity", state.caseKey === "dapa-hf" ? "0.28" : "0.10");
+    const lines = wrapHeadlineLines(sb.primary_message_5sec, 68);
+    headline.replaceChildren();
+    if (lines.length === 1) {
+      headline.setAttribute("y", "56");
+      headline.setAttribute("font-size", "24");
+      headline.textContent = lines[0];
+    } else {
+      headline.setAttribute("y", "40");
+      headline.setAttribute("font-size", "21");
+      lines.slice(0, 2).forEach((line, i) => {
+        const ts = svgEl("tspan", { x: "600", dy: i === 0 ? "0" : "25" }, line);
+        headline.appendChild(ts);
+      });
+    }
+    const isSprint = state.caseKey === "sprint";
+    baseImg.setAttribute("href", isSprint ? "./assets/sprint_schematic_base.png" : "./assets/dapa_hf_schematic_base.png");
+    baseImg.setAttribute("opacity", isSprint || state.caseKey === "dapa-hf" ? "0.28" : "0.10");
 
     container.replaceChildren();
     const xStarts = [70, 450, 830];
@@ -274,16 +314,52 @@
     }
   }
 
+  function syncSandboxConfig() {
+    const intro = document.getElementById("sandbox-intro");
+    const label = document.getElementById("sandbox-label");
+    const slider = document.getElementById("sandbox-slider");
+    const note = document.getElementById("sandbox-note");
+    if (!intro || !label || !slider || !note) return;
+    if (state.caseKey === "sprint") {
+      intro.textContent = "Slide standard-goal (<140 mmHg) 3.26-year event risk to inspect absolute outcomes per 100 people (HR 0.75).";
+      slider.min = "4";
+      slider.max = "20";
+      slider.value = "7";
+      label.replaceChildren(
+        document.createTextNode("Standard-goal (<140 mmHg) risk: "),
+        el("strong", { id: "sandbox-base-val" }, "7"),
+        document.createTextNode(" out of 100")
+      );
+      note.textContent = "Shared-decision note: Mean systolic BP fell 14.8 mmHg (121.4 vs 136.2 mmHg), exceeding the 5.0 mmHg meaningful threshold. Watch for hypotension, syncope, electrolyte shifts, or AKI.";
+    } else {
+      intro.textContent = "Slide baseline risk without the pill to inspect absolute outcomes per 100 people (HR 0.74).";
+      slider.min = "10";
+      slider.max = "40";
+      slider.value = "21";
+      label.replaceChildren(
+        document.createTextNode("Baseline risk without pill: "),
+        el("strong", { id: "sandbox-base-val" }, "21"),
+        document.createTextNode(" out of 100")
+      );
+      note.textContent = "Shared-decision note: Average symptom gain (+2.8 KCCQ pts) was below the 5.0-point daily noticeable mark; discuss side effects and personal goals with your clinician.";
+    }
+    updateSandbox();
+  }
+
   function updateSandbox() {
     const slider = document.getElementById("sandbox-slider");
     const base = Number(slider.value);
     const cer = base / 100;
-    const eer = 1 - Math.pow(1 - cer, 0.74);
+    const isSprint = state.caseKey === "sprint";
+    const hr = isSprint ? 0.75 : 0.74;
+    const eer = 1 - Math.pow(1 - cer, hr);
     const tx = Math.round(eer * 100);
     const prevented = Math.max(0, base - tx);
-    document.getElementById("sandbox-base-val").textContent = String(base);
-    document.getElementById("sandbox-result").textContent =
-      `Out of 100 people over 18.2 months: ${tx} had a setback with the pill vs ${base} without it (${prevented} prevented).`;
+    const valEl = document.getElementById("sandbox-base-val");
+    if (valEl) valEl.textContent = String(base);
+    document.getElementById("sandbox-result").textContent = isSprint
+      ? `Out of 100 people over 3.26 years: ${tx} had a major heart event under <120 mmHg vs ${base} under <140 mmHg (${prevented} prevented).`
+      : `Out of 100 people over 18.2 months: ${tx} had a setback with the pill vs ${base} without it (${prevented} prevented).`;
   }
 
   function renderRedFlags() {
@@ -311,10 +387,11 @@
   }
 
   function renderGovernancePanels() {
+    const cur = activeArtifacts();
     const auditPanel = document.getElementById("gov-panel-audit");
     auditPanel.replaceChildren();
-    const vf = state.artifacts.vf;
-    const js = state.artifacts.journal;
+    const vf = cur.vf;
+    const js = cur.journal;
     const grid = el("div", { class: "gov-grid" });
 
     if (vf) {
@@ -341,39 +418,39 @@
 
     const promptPanel = document.getElementById("gov-panel-prompts");
     promptPanel.replaceChildren();
-    if (state.artifacts.prompts) {
+    if (cur.prompts) {
       promptPanel.appendChild(el("p", { class: "muted small-note" }, "Strictly text-free conceptual schematic prompts (no primary patient scans, micrographs, or raw blots):"));
-      promptPanel.appendChild(el("pre", null, JSON.stringify(state.artifacts.prompts, null, 2)));
+      promptPanel.appendChild(el("pre", null, JSON.stringify(cur.prompts, null, 2)));
     }
 
     const teardownPanel = document.getElementById("gov-panel-teardown");
     teardownPanel.replaceChildren();
-    if (state.artifacts.teardown) {
-      teardownPanel.appendChild(el("pre", null, state.artifacts.teardown));
+    if (cur.teardown) {
+      teardownPanel.appendChild(el("pre", null, cur.teardown));
     }
 
     const reavPanel = document.getElementById("gov-panel-reav");
     reavPanel.replaceChildren();
-    if (state.artifacts.whisper || state.artifacts.hyperframes || state.artifacts.voiceover || state.artifacts.reav) {
+    if (cur.whisper || cur.hyperframes || cur.voiceover || cur.reav) {
       const vgrid = el("div", { class: "gov-grid" });
-      if (state.artifacts.whisper) {
-        const wa = state.artifacts.whisper;
+      if (cur.whisper) {
+        const wa = cur.whisper;
         const box = el("div", { class: "metric-box" });
         box.appendChild(el("strong", null, "Whisper Caption Safety Gate "));
         box.appendChild(el("span", { class: `pill ${wa.pass ? "pill-green" : "pill-red"}` }, wa.pass ? "PASS" : "BLOCKED"));
         box.appendChild(el("p", { class: "small-note" }, `${wa.cue_count} cues · ${wa.prompt_injection_findings} injections · ${wa.ungrounded_numbers_flagged.length} ungrounded numbers · ${wa.wcag_cue_warnings.length} WCAG line warnings`));
         vgrid.appendChild(box);
       }
-      if (state.artifacts.hyperframes) {
-        const hf = state.artifacts.hyperframes;
+      if (cur.hyperframes) {
+        const hf = cur.hyperframes;
         const box = el("div", { class: "metric-box" });
         box.appendChild(el("strong", null, "Tier-1 Local HyperFrames "));
         box.appendChild(el("span", { class: "pill pill-green" }, hf.pass ? "READY" : "CHECK"));
         box.appendChild(el("p", { class: "small-note" }, `${hf.manifest.width}×${hf.manifest.height} · ${hf.manifest.duration_sec}s · Loopback: ${hf.preview_settings_ui.bind_host}`));
         vgrid.appendChild(box);
       }
-      if (state.artifacts.voiceover) {
-        const vo = state.artifacts.voiceover;
+      if (cur.voiceover) {
+        const vo = cur.voiceover;
         const box = el("div", { class: "metric-box" });
         box.appendChild(el("strong", null, "Edge TTS + faster-whisper Plan"));
         box.appendChild(el("p", { class: "small-note" }, `${vo.voice_name} · ${vo.edge_tts_rate} rate · ~${vo.target_wpm} WPM · ${vo.estimated_duration_sec}s`));
@@ -381,9 +458,19 @@
       }
       reavPanel.appendChild(vgrid);
     }
-    if (state.artifacts.reav) {
+    if (cur.filmstrip) {
+      const wrap = el("div", { class: "filmstrip-preview" });
+      wrap.appendChild(el("strong", null, "Verified Local HyperFrames v0.10.59 Render Filmstrip (1920×1080 · 30 fps · 36.0s · -14 LUFS)"));
+      wrap.appendChild(el("p", { class: "muted small-note" }, "Rendered locally with zero cloud credits and offline narration. Preview image shown below; raw MP4 stays local/gitignored."));
+      wrap.appendChild(el("img", {
+        src: cur.filmstrip,
+        alt: "2x2 keyframe filmstrip of the rendered SPRINT HyperFrames 1080p MP4 showing Hook, BP Target (-14.8 mmHg MCID), Heart Benefit (1.65% vs 2.19%/yr), and Red Flags"
+      }));
+      reavPanel.appendChild(wrap);
+    }
+    if (cur.reav) {
       reavPanel.appendChild(el("p", { class: "muted small-note" }, "Tier-1 Free Local HyperFrames + optional Tier-2 Cloud (reav verified, 127.0.0.1 loopback only, zero /reverse-any-video 1:1 cloning):"));
-      reavPanel.appendChild(el("pre", null, JSON.stringify(state.artifacts.reav, null, 2)));
+      reavPanel.appendChild(el("pre", null, JSON.stringify(cur.reav, null, 2)));
     }
   }
 
@@ -449,9 +536,14 @@
         const r = await fetch(p);
         return r.ok ? r.text() : null;
       };
-      const [dapa, tavi, vf, journal, prompts, teardown, reav, hyperframes, voiceover, whisper] = await Promise.all([
+      const [
+        dapa, tavi, sprint,
+        vf, journal, prompts, teardown, reav, hyperframes, voiceover, whisper,
+        sVf, sPrompts, sTeardown, sReav, sHyperframes, sVoiceover, sWhisper
+      ] = await Promise.all([
         fetchJson("./data/dapa_hf_central_illustration_v2.json"),
         fetchJson("./data/tavi_pathway_v2.json"),
+        fetchJson("./data/sprint_central_illustration_v3.json"),
         fetchJson("./data/dapa_hf_visual_finish_report.json"),
         fetchJson("./data/journal_spec_checks.json"),
         fetchJson("./data/dapa_hf_nanobanana3_prompt_pack.json"),
@@ -459,11 +551,36 @@
         fetchJson("./data/dapa_hf_reav_video_recipe.json"),
         fetchJson("./data/dapa_hf_hyperframes_bundle.json"),
         fetchJson("./data/dapa_hf_voiceover_webvtt_plan.json"),
-        fetchJson("./data/dapa_hf_whisper_caption_audit.json")
+        fetchJson("./data/dapa_hf_whisper_caption_audit.json"),
+        fetchJson("./data/sprint_visual_finish_report.json"),
+        fetchJson("./data/sprint_nanobanana3_prompt_pack.json"),
+        fetchText("./data/sprint_clinical_teardown.md"),
+        fetchJson("./data/sprint_reav_video_recipe.json"),
+        fetchJson("./data/sprint_hyperframes_bundle.json"),
+        fetchJson("./data/sprint_voiceover_webvtt_plan.json"),
+        fetchJson("./data/sprint_whisper_caption_audit.json")
       ]);
       if (dapa) state.storyboards["dapa-hf"] = dapa;
       if (tavi) state.storyboards["tavi"] = tavi;
-      state.artifacts = { vf, journal, prompts, teardown, reav, hyperframes, voiceover, whisper };
+      if (sprint) state.storyboards["sprint"] = sprint;
+      const dapaArtifacts = { vf, journal, prompts, teardown, reav, hyperframes, voiceover, whisper };
+      const sprintArtifacts = {
+        vf: sVf, journal, prompts: sPrompts, teardown: sTeardown,
+        reav: sReav, hyperframes: sHyperframes, voiceover: sVoiceover, whisper: sWhisper,
+        filmstrip: "./assets/sprint_hyperframes_filmstrip.png"
+      };
+      state.artifacts = dapaArtifacts;
+      state.artifactsByCase = {
+        "dapa-hf": dapaArtifacts,
+        "sprint": sprintArtifacts,
+        "tavi": dapaArtifacts
+      };
+      const reqCase = new URLSearchParams(window.location.search).get("case");
+      if (reqCase && state.storyboards[reqCase]) {
+        state.caseKey = reqCase;
+        const sel = document.getElementById("case-select");
+        if (sel) sel.value = reqCase;
+      }
     } catch {
       // Fallback JSON stays active when opened over file:// without HTTP server.
     }
@@ -471,7 +588,7 @@
     renderDrawer();
     renderSequencer();
     renderRedFlags();
-    updateSandbox();
+    syncSandboxConfig();
     renderGovernancePanels();
   }
 
@@ -485,6 +602,8 @@
     renderDrawer();
     renderSequencer();
     renderRedFlags();
+    syncSandboxConfig();
+    renderGovernancePanels();
   });
 
   document.getElementById("btn-audience").addEventListener("click", (e) => {

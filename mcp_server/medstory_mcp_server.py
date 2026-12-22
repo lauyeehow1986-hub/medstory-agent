@@ -16,6 +16,7 @@ MedStory Agent FastMCP Server v3 (for Google Antigravity IDE Orchestrator — Ne
 
 from __future__ import annotations
 
+import html
 import importlib.util
 import json
 import math
@@ -1402,7 +1403,13 @@ def build_local_voiceover_and_webvtt_plan(
             "tts_spoken_text": spoken.strip(),
         })
         vtt_lines.append(f"{_format_vtt_ts(start_s)} --> {_format_vtt_ts(end_s)}")
-        vtt_lines.append(text.strip())
+        vtt_safe_text = (
+            text.strip()
+            .replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+        )
+        vtt_lines.append(vtt_safe_text)
         vtt_lines.append("")
 
     full_tts_script = " ".join(s["tts_spoken_text"] for s in normalized_segments if s["tts_spoken_text"])
@@ -1487,8 +1494,11 @@ def audit_whisper_captions_against_storyboard(
         if len(cue) > max_lines_per_cue:
             wcag_cue_warnings.append(f"Cue {idx} has {len(cue)} lines (max {max_lines_per_cue}).")
         for ln in cue:
-            if len(ln) > max_chars_per_line:
-                wcag_cue_warnings.append(f"Cue {idx} line exceeds {max_chars_per_line} chars ({len(ln)} chars): '{ln[:48]}...'")
+            visible_ln = html.unescape(ln)
+            if len(visible_ln) > max_chars_per_line:
+                wcag_cue_warnings.append(
+                    f"Cue {idx} line exceeds {max_chars_per_line} chars ({len(visible_ln)} chars): '{visible_ln[:48]}...'"
+                )
 
     passed = (len(injection_hits) == 0) and (len(ungrounded_numbers) == 0)
     return {

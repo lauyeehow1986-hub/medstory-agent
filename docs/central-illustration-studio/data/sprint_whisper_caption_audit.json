@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "prompt_injection_findings": 0,
+  "injection_details": [],
+  "caption_numbers_detected": [
+    "0.001",
+    "0.75",
+    "1.65%",
+    "120",
+    "121.4",
+    "136.2",
+    "140",
+    "2.19%",
+    "9361"
+  ],
+  "ungrounded_numbers_flagged": [],
+  "wcag_cue_warnings": [],
+  "cue_count": 6,
+  "verdict": "PASS \u2014 Captions grounded and injection-free; ready for HyperFrames/FFmpeg burn-in."
+}

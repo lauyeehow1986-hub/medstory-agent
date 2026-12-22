@@ -167,6 +167,20 @@ class TestMedStoryMCPv3(unittest.TestCase):
         self.assertFalse(injected["pass"])
         self.assertGreaterEqual(injected["prompt_injection_findings"], 1)
 
+    def test_14_webvtt_escapes_angle_brackets_for_html5_track_safety(self):
+        sb = json.loads(json.dumps(self.sample_sb))
+        sb["beats"][0]["patient_plain_copy"] = "Goal <120 mmHg lowered events (P<0.001)."
+        sb["beats"][0]["source_quote"] = "Target <120 mmHg lowered events (P<0.001)."
+        plan = srv.build_local_voiceover_and_webvtt_plan(sb, audience_mode="patient")
+        self.assertIn("&lt;120 mmHg", plan["starter_webvtt"])
+        self.assertIn("P&lt;0.001", plan["starter_webvtt"])
+        self.assertNotIn("P<0.001", plan["starter_webvtt"])
+        self.assertIn("P<0.001", plan["segments"][1]["display_caption"])
+        audit = srv.audit_whisper_captions_against_storyboard(plan["starter_webvtt"], sb)
+        self.assertTrue(audit["pass"], msg=audit)
+        self.assertIn("0.001", audit["caption_numbers_detected"])
+        self.assertIn("120", audit["caption_numbers_detected"])
+
 
 if __name__ == "__main__":
     unittest.main()

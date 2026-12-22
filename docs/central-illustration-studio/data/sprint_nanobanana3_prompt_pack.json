@@ -1,0 +1,32 @@
+{
+  "safe_for_conceptual_illustration": true,
+  "anatomical_or_primary_data_warnings": [],
+  "journal_preset": "JACC",
+  "base_plate_prompt": "Create a clean editorial medical schematic vector illustration depicting a conceptual clinical overview of: Intensive vs Standard Blood-Pressure Control (SPRINT Trial). Organize the composition cleanly into 3 distinct, well-separated visual zones arranged left-to-right: Zone 1: High BP & Red Flags; Zone 2: Target Below 120 mmHg; Zone 3: Lower Heart Risk. Aspect ratio 4:3. Solid off-white background (#F8FAFC) with generous whitespace around each object so individual elements can be segmented cleanly. Use strictly the Okabe-Ito colorblind-safe palette (Blue #0072B2, Bluish Green #009E73, Orange #E69F00, Vermillion #D55E00, Sky Blue #56B4E9, crisp dark outlines #000000). CRITICAL CONSTRAINTS: STRICTLY NO TEXT, NO LETTERS, NO NUMBERS, NO LABELS, NO ARROWS WITH WORDS, NO WATERMARKS, NO FAKE MEDICAL SCANS OR PHOTOREALISTIC ANATOMY. Keep schematic simplicity suitable for live HTML/SVG text overlays.",
+  "state_edit_prompts": [
+    {
+      "state_id": "state_1",
+      "state_label": "Baseline >=130 mmHg",
+      "mode": "image+text-to-image (Nano Banana 3 edit from base plate)",
+      "prompt": "Using the exact camera framing, background (#F8FAFC), and zone positions of the base illustration, update the visual state to represent: 'Baseline >=130 mmHg'. Keep all unchanged zones pixel-aligned for smooth interactive cross-fading. Maintain the exact Okabe-Ito palette and STRICTLY NO TEXT, NO NUMBERS, AND NO LABELS."
+    },
+    {
+      "state_id": "state_2",
+      "state_label": "1-Year 121.4 vs 136.2 mmHg",
+      "mode": "image+text-to-image (Nano Banana 3 edit from base plate)",
+      "prompt": "Using the exact camera framing, background (#F8FAFC), and zone positions of the base illustration, update the visual state to represent: '1-Year 121.4 vs 136.2 mmHg'. Keep all unchanged zones pixel-aligned for smooth interactive cross-fading. Maintain the exact Okabe-Ito palette and STRICTLY NO TEXT, NO NUMBERS, AND NO LABELS."
+    },
+    {
+      "state_id": "state_3",
+      "state_label": "3.26-Year Outcome",
+      "mode": "image+text-to-image (Nano Banana 3 edit from base plate)",
+      "prompt": "Using the exact camera framing, background (#F8FAFC), and zone positions of the base illustration, update the visual state to represent: '3.26-Year Outcome'. Keep all unchanged zones pixel-aligned for smooth interactive cross-fading. Maintain the exact Okabe-Ito palette and STRICTLY NO TEXT, NO NUMBERS, AND NO LABELS."
+    }
+  ],
+  "post_processing_commands": {
+    "verify_visual_finish": "Call MCP verify_visual_finish(image_path='assets/base_plate.png', journal_preset='JACC')",
+    "sam2_hotspot_extraction": "python scripts/extract_sam2_hotspots.py --image assets/base_plate.png --output storyboard_hotspots.json",
+    "vtracer_svg_vectorization": "vtracer --input assets/base_plate.png --output assets/base_plate.svg --hierarchical cutout --simplify"
+  },
+  "provenance_reminder": "Preserve C2PA Content Credentials metadata and SynthID watermark; never strip provenance headers prior to publication."
+}

@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "image_path": "assets/sprint_schematic_base.png",
+  "dimensions_px": [
+    1800,
+    1200
+  ],
+  "journal_preset": "PATIENT_WEB",
+  "metrics": {
+    "whitespace_ratio": 0.65,
+    "okabe_ito_alignment_ratio": 0.995,
+    "edge_clutter_ratio": 0.136,
+    "ocr_text_leak_status": "SKIPPED_NO_PYTESSERACT",
+    "leaked_word_count": 0
+  },
+  "issues": []
+}

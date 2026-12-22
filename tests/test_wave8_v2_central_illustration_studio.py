@@ -74,3 +74,51 @@ def test_v2_studio_csp_has_no_inline_handlers():
     assert "Content-Security-Policy" in html
     assert "onclick=" not in html
     assert "onchange=" not in html
+
+
+def test_v3_sprint_studio_and_preview_assets():
+    assert (STUDIO_DIR / "preview.html").exists()
+    assert (STUDIO_DIR / "preview.css").exists()
+    assert (STUDIO_DIR / "preview.js").exists()
+    assert (STUDIO_DIR / "assets" / "sprint_schematic_base.png").exists()
+    assert (STUDIO_DIR / "assets" / "sprint_hyperframes_filmstrip.png").exists()
+
+    preview_html = (STUDIO_DIR / "preview.html").read_text(encoding="utf-8")
+    assert "Content-Security-Policy" in preview_html
+    assert "onclick=" not in preview_html
+    assert "<style>" not in preview_html
+    assert "<script>" not in preview_html
+
+    sprint_sb = json.loads((DATA_DIR / "sprint_central_illustration_v3.json").read_text(encoding="utf-8"))
+    assert v2.validate_storyboard_json(sprint_sb)["pass"] is True
+    audit = v2.run_blind_clinical_audit(sprint_sb)
+    assert audit["pass"] is True
+    assert audit["prompt_injection_findings"] == 0
+    assert audit["critical_errors"] == []
+
+    claims = json.loads((DATA_DIR / "sprint_claims_validation.json").read_text(encoding="utf-8"))
+    assert claims["pass"] is True
+
+    vf_json = json.loads((DATA_DIR / "sprint_visual_finish_report.json").read_text(encoding="utf-8"))
+    assert vf_json["pass"] is True
+    assert vf_json["image_path"] == "assets/sprint_schematic_base.png"
+    vf_live = v2.verify_visual_finish(str(STUDIO_DIR / "assets" / "sprint_schematic_base.png"), journal_preset="PATIENT_WEB")
+    assert vf_live["pass"] is True
+
+    vtt_text = (DATA_DIR / "sprint_captions.vtt").read_text(encoding="utf-8")
+    assert "P&lt;0.001" in vtt_text
+    assert "P<0.001" not in vtt_text
+    wa = v2.audit_whisper_captions_against_storyboard(vtt_text, sprint_sb)
+    assert wa["pass"] is True
+    assert wa["ungrounded_numbers_flagged"] == []
+    assert wa["wcag_cue_warnings"] == []
+
+    hf = json.loads((DATA_DIR / "sprint_hyperframes_bundle.json").read_text(encoding="utf-8"))
+    assert hf["pass"] is True
+    assert hf["preview_settings_ui"]["bind_host"] == "127.0.0.1"
+
+    # Guard against accidental local absolute path leakage across committed SPRINT JSON files
+    for p in DATA_DIR.glob("sprint_*.json"):
+        raw = p.read_text(encoding="utf-8")
+        assert "C:\\Users\\" not in raw and "C:/Users/" not in raw, f"Local path leaked in {p.name}"
+

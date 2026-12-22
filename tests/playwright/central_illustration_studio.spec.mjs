@@ -151,4 +151,47 @@ test.describe("MedStory v2 Central Illustration & Minigame Studio", () => {
     expect(smallButtons).toEqual([]);
     await ctx.close();
   });
+
+  test("SPRINT v3 case (?case=sprint) and PREVIEW SETTINGS studio pass WCAG 2.2 AA with zero CDN calls", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await ctx.newPage();
+    const externalRequests = [];
+    page.on("request", (req) => {
+      const u = req.url();
+      if (/^https?:\/\//.test(u) && !u.startsWith("http://127.0.0.1")) {
+        externalRequests.push(u);
+      }
+    });
+
+    const sprintUrl = serverInfo.url.replace("index.html", "index.html?case=sprint");
+    await page.goto(sprintUrl, { waitUntil: "networkidle" });
+    await expect(page.locator("#case-select")).toHaveValue("sprint");
+    await expect(page.locator("#zone_risk_safety")).toBeVisible();
+    await expect(page.locator("#svg-headline tspan")).toHaveCount(2);
+
+    await page.locator("#gov-tab-reav").click();
+    await expect(page.locator("#gov-panel-reav")).toContainText("Whisper Caption Safety Gate");
+    await expect(page.locator("#gov-panel-reav img")).toBeVisible();
+
+    let axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(axe.violations, JSON.stringify(axe.violations)).toEqual([]);
+
+    const previewUrl = serverInfo.url.replace("index.html", "preview.html");
+    await page.goto(previewUrl, { waitUntil: "networkidle" });
+    await page.locator("#font-serif").click();
+    await page.locator("#ratio-169").click();
+    await page.locator("#next-beat").click();
+    await expect(page.locator("#beat-title")).toContainText("Fewer Heart Events");
+    await expect(page.locator("#cmd-box")).toContainText("--resolution landscape");
+
+    axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(axe.violations, JSON.stringify(axe.violations)).toEqual([]);
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    expect(externalRequests).toEqual([]);
+    await ctx.close();
+  });
 });
