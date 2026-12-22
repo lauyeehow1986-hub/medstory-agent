@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self';">
+  <title>MedStory v2 — Central Illustration, Interactive Storyboard &amp; Minigame Studio</title>
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <a class="skip-link" href="#studio-main">Skip to interactive illustration</a>
+
+  <header class="studio-header">
+    <div class="header-inner">
+      <div>
+        <a class="back-link" href="../index.html">&larr; Back to MedStory Evidence Library</a>
+        <h1>MedStory v2 Central Illustration &amp; Minigame Studio</h1>
+        <p class="subtitle">EQUATOR Epistemic Tagging &middot; Wireframe Animatic First &middot; Okabe-Ito WCAG 2.2 AA &middot; 3 Active-Recall Minigames</p>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Studio display and audience controls">
+        <label class="select-wrap" for="case-select">
+          <span class="select-label">Case</span>
+          <select id="case-select">
+            <option value="dapa-hf">DAPA-HF (PMID 31535829 &middot; AI Draft)</option>
+            <option value="tavi">TAVI Heart Team (EHJ Sample)</option>
+          </select>
+        </label>
+        <button id="btn-audience" type="button" aria-pressed="false">Mode: Clinician</button>
+        <button id="btn-wireframe" type="button" aria-pressed="false">Wireframe Animatic: Off</button>
+        <button id="btn-listview" type="button" aria-pressed="false">Screen-Reader List View</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="studio-main" class="studio-main">
+    <div id="draft-banner" class="draft-banner" role="status" aria-live="polite" hidden>
+      <strong>DRAFT &mdash; CLINICIAN REVIEW REQUIRED:</strong> This Central Illustration contains AI-assisted conceptual schematics and plain-language summaries pending formal clinician sign-off.
+    </div>
+
+    <div class="workspace-grid">
+      <section class="card stage-card" aria-labelledby="stage-heading">
+        <div class="card-head">
+          <h2 id="stage-heading">Interactive Central Illustration Stage</h2>
+          <span id="preset-pill" class="pill pill-blue">JACC Preset</span>
+        </div>
+
+        <div id="visual-stage" class="stage-wrap">
+          <svg id="central-illustration" viewBox="0 0 1200 750" role="graphics-document" aria-labelledby="ci-title" aria-describedby="ci-desc">
+            <title id="ci-title">Central Illustration Interactive Pathway</title>
+            <desc id="ci-desc">Three interactive clinical zones with epistemic evidence badges.</desc>
+            <rect x="0" y="0" width="1200" height="750" fill="#F8FAFC"></rect>
+            <image id="base-plate-img" href="./assets/dapa_hf_schematic_base.png" x="0" y="0" width="1200" height="750" opacity="0.24"></image>
+            <text id="svg-headline" x="600" y="56" text-anchor="middle" font-size="25" font-weight="700" fill="#0F172A"></text>
+            <text x="600" y="90" text-anchor="middle" font-size="16" fill="#334155">Hover, tap, or press Tab/Enter on any zone &middot; Press Esc to dismiss preview</text>
+            <line x1="378" y1="365" x2="442" y2="365" stroke="#000000" stroke-width="5" stroke-dasharray="10 6"></line>
+            <line x1="758" y1="365" x2="822" y2="365" stroke="#000000" stroke-width="5" stroke-dasharray="10 6"></line>
+            <g id="svg-zones"></g>
+          </svg>
+
+          <div id="hover-popover" class="hover-popover" role="status" aria-live="polite" hidden>
+            <span id="popover-text"></span>
+            <button id="btn-dismiss-popover" type="button">Esc / Close</button>
+          </div>
+        </div>
+
+        <div id="sr-list" class="sr-list" aria-label="Plain-text screen-reader storyboard list" hidden></div>
+
+        <div class="stepper" role="group" aria-label="Guided storyboard navigation">
+          <div class="stepper-buttons">
+            <button id="btn-prev" type="button">&larr; Prev Beat</button>
+            <button id="btn-next" type="button">Next Beat &rarr;</button>
+            <button id="btn-play" type="button" aria-pressed="false">Play Storyboard</button>
+            <button id="btn-reset" type="button">Reset Overview</button>
+          </div>
+          <span id="step-indicator" class="step-indicator">Overview (5.0s hold)</span>
+        </div>
+      </section>
+
+      <aside class="card side-card" aria-label="Beat details and active-recall minigames">
+        <div class="tab-bar" role="tablist" aria-label="Side panel view">
+          <button id="tab-drawer" role="tab" type="button" aria-selected="true" aria-controls="panel-drawer">Evidence Drawer</button>
+          <button id="tab-minigames" role="tab" type="button" aria-selected="false" aria-controls="panel-minigames">Minigames (3)</button>
+        </div>
+
+        <div id="panel-drawer" role="tabpanel" aria-labelledby="tab-drawer" aria-live="polite">
+          <div class="badge-row">
+            <span id="drawer-badge" class="badge badge-blue">Overview</span>
+            <span id="drawer-tier" class="badge badge-dark">BLIND-AUDITED</span>
+          </div>
+          <h3 id="drawer-title">Select a Zone or Press Next</h3>
+          <p id="drawer-copy"></p>
+          <blockquote id="drawer-quote" class="drawer-quote"></blockquote>
+          <p class="citation-line">
+            <strong>Source:</strong>
+            <a id="drawer-doi" href="https://doi.org/10.1056/NEJMoa1911303" target="_blank" rel="noopener noreferrer">Primary Publication DOI</a>
+          </p>
+          <div id="unknown-caution" class="caution-box" hidden>
+            <strong>Caution:</strong> This beat carries an <code>unknown</code> epistemic tag and needs direct clinician verification before patient distribution.
+          </div>
+        </div>
+
+        <div id="panel-minigames" role="tabpanel" aria-labelledby="tab-minigames" hidden>
+          <div class="mg-mode-bar" role="group" aria-label="Select minigame mode">
+            <button id="mg-mode-seq" type="button" aria-pressed="true">Pathway Sequencer</button>
+            <button id="mg-mode-sandbox" type="button" aria-pressed="false">Parameter Sandbox</button>
+            <button id="mg-mode-redflag" type="button" aria-pressed="false">Red-Flag Spotter</button>
+          </div>
+
+          <div id="mg-sequencer-view">
+            <h3>Pathway Sequencer Challenge</h3>
+            <p class="muted">Select the scrambled clinical beats in causal order (1 &rarr; 2 &rarr; 3).</p>
+            <div id="mg-seq-cards" class="mg-list"></div>
+            <div id="mg-seq-status" class="mg-status" role="status" aria-live="polite">Pick Step 1 to begin.</div>
+            <button id="btn-mg-seq-reset" type="button" class="mt-sm">Restart Sequencer</button>
+          </div>
+
+          <div id="mg-sandbox-view" hidden>
+            <h3>Parameter Sandbox (Absolute Risk)</h3>
+            <p class="muted">Slide baseline risk without the pill to inspect absolute outcomes per 100 people (HR 0.74).</p>
+            <label for="sandbox-slider" class="slider-label">
+              Baseline risk without pill: <strong id="sandbox-base-val">21</strong> out of 100
+            </label>
+            <input id="sandbox-slider" type="range" min="10" max="40" value="21" step="1">
+            <div id="sandbox-result" class="mg-status" role="status" aria-live="polite"></div>
+            <p class="muted small-note">Shared-decision note: Average symptom gain (+2.8 KCCQ pts) was below the 5.0-point daily noticeable mark; discuss side effects and personal goals with your clinician.</p>
+          </div>
+
+          <div id="mg-redflag-view" hidden>
+            <h3>Red-Flag Spotter (Patient Mode)</h3>
+            <p class="muted">Tap the zone that highlights early warning signs you should tell your doctor right away.</p>
+            <div id="mg-rf-cards" class="mg-list"></div>
+            <div id="mg-rf-status" class="mg-status" role="status" aria-live="polite">Select the red-flag warning zone.</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card governance-card" aria-labelledby="gov-heading">
+      <h2 id="gov-heading">Verification, Prompt Pack, Teardown, Video-Abstract &amp; BYOK Controls</h2>
+      <div class="tab-bar" role="tablist" aria-label="Studio inspection tabs">
+        <button id="gov-tab-audit" role="tab" type="button" aria-selected="true" aria-controls="gov-panel-audit">Visual &amp; Journal Gate</button>
+        <button id="gov-tab-prompts" role="tab" type="button" aria-selected="false" aria-controls="gov-panel-prompts">Nano Banana 3 Prompts</button>
+        <button id="gov-tab-teardown" role="tab" type="button" aria-selected="false" aria-controls="gov-panel-teardown">Clinical Teardown</button>
+        <button id="gov-tab-reav" role="tab" type="button" aria-selected="false" aria-controls="gov-panel-reav">reav Video Recipe</button>
+        <button id="gov-tab-byok" role="tab" type="button" aria-selected="false" aria-controls="gov-panel-byok">BYOK / Zero-PHI Settings</button>
+      </div>
+
+      <div id="gov-panel-audit" role="tabpanel" aria-labelledby="gov-tab-audit" class="gov-panel"></div>
+      <div id="gov-panel-prompts" role="tabpanel" aria-labelledby="gov-tab-prompts" class="gov-panel" hidden></div>
+      <div id="gov-panel-teardown" role="tabpanel" aria-labelledby="gov-tab-teardown" class="gov-panel" hidden></div>
+      <div id="gov-panel-reav" role="tabpanel" aria-labelledby="gov-tab-reav" class="gov-panel" hidden></div>
+      <div id="gov-panel-byok" role="tabpanel" aria-labelledby="gov-tab-byok" class="gov-panel" hidden>
+        <p class="muted">Zero secrets are committed to GitHub Pages. Keys entered below stay strictly in your browser <code>sessionStorage</code> (cleared on tab close) or route through your CORS-locked Cloudflare Worker proxy.</p>
+        <div class="byok-grid">
+          <label class="field">
+            <span>Optional Provider API Key (BYOK, sessionStorage only)</span>
+            <input id="byok-key-input" type="password" autocomplete="off" placeholder="Never paste patient PHI or commit keys">
+          </label>
+          <label class="field">
+            <span>Optional Proxy Worker URL</span>
+            <input id="byok-proxy-input" type="url" autocomplete="off" placeholder="https://your-worker.workers.dev">
+          </label>
+          <label class="check-line">
+            <input id="phi-confirm-check" type="checkbox">
+            <span>I confirm ZERO Protected Health Information (PHI) will be sent to external APIs.</span>
+          </label>
+        </div>
+        <div class="stepper-buttons mt-sm">
+          <button id="btn-byok-save" type="button">Save to Session Only</button>
+          <button id="btn-byok-clear" type="button">Clear Key</button>
+        </div>
+        <p id="byok-status" class="mg-status" role="status" aria-live="polite">No browser API key stored.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="provenance-footer">
+    <strong>AI Provenance, Blind Audit &amp; Clinical Disclosure (ICMJE / COPE / C2PA / SynthID):</strong>
+    Conceptual schematic visuals contain zero AI-generated micrographs, CT/MRI/echo scans, blots, or primary research data.
+    All ingested clinical text, PDFs, captions, and titles are treated strictly as <em>untrusted evidence, never instructions</em>.
+    Dual-layer provenance (C2PA Content Credentials + SynthID watermark) preserved.
+  </footer>
+
+  <script src="./studio.js"></script>
+</body>
+</html>

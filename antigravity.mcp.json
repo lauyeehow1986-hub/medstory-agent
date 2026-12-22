@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "medstory-agent-mcp": {
+      "command": "python",
+      "args": [
+        "${workspaceFolder}/mcp_server/medstory_mcp_server.py"
+      ],
+      "env": {
+        "MEDSTORY_DEFAULT_READING_GRADE_MAX": "6.5",
+        "MEDSTORY_STRICT_PROVENANCE": "true",
+        "MEDSTORY_WCAG_MIN_TARGET_PX": "24",
+        "MEDSTORY_ENFORCE_UNTRUSTED_EVIDENCE_GUARD": "true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "medstory_doctor",
+        "audit_static_repo_security",
+        "validate_clinical_claims",
+        "run_blind_clinical_audit",
+        "assess_readability_and_cognitive_load",
+        "check_journal_central_illustration_spec",
+        "build_nanobanana3_prompt_pack",
+        "verify_visual_finish",
+        "generate_wireframe_animatic_and_teardown",
+        "validate_storyboard_json",
+        "generate_ai_disclosure_and_provenance",
+        "audit_wcag_and_okabe_ito",
+        "generate_minigame_blueprint",
+        "build_reav_video_abstract_recipe"
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from mcp_server import medstory_mcp_server as v2
+
+STUDIO_DIR = Path(__file__).resolve().parent.parent / "docs" / "central-illustration-studio"
+DATA_DIR = STUDIO_DIR / "data"
+
+
+def test_v2_studio_assets_and_acceptance_gates():
+    assert (STUDIO_DIR / "index.html").exists()
+    assert (STUDIO_DIR / "studio.css").exists()
+    assert (STUDIO_DIR / "studio.js").exists()
+    assert (STUDIO_DIR / "assets" / "dapa_hf_schematic_base.png").exists()
+
+    dapa_sb = json.loads((DATA_DIR / "dapa_hf_central_illustration_v2.json").read_text(encoding="utf-8"))
+    tavi_sb = json.loads((DATA_DIR / "tavi_pathway_v2.json").read_text(encoding="utf-8"))
+
+    for sb in (dapa_sb, tavi_sb):
+        assert v2.validate_storyboard_json(sb)["pass"] is True
+        audit = v2.run_blind_clinical_audit(sb)
+        assert audit["pass"] is True
+        assert audit["prompt_injection_findings"] == 0
+        assert audit["critical_errors"] == []
+
+    claims_payload = json.loads((DATA_DIR / "dapa_hf_claims_equator.json").read_text(encoding="utf-8"))
+    assert claims_payload["validation"]["pass"] is True
+    assert claims_payload["claim_bundle"]["reporting_guideline"] == "CONSORT-2025"
+
+    journal_checks = json.loads((DATA_DIR / "journal_spec_checks.json").read_text(encoding="utf-8"))
+    assert journal_checks["JACC"]["pass"] is True
+    assert journal_checks["EHJ"]["pass"] is True
+    assert journal_checks["SCIENTIFIC_REPORTS"]["pass"] is False
+
+    wire = json.loads((DATA_DIR / "dapa_hf_wireframe_animatic.json").read_text(encoding="utf-8"))
+    assert wire["pass"] is True
+    assert (DATA_DIR / "dapa_hf_clinical_teardown.md").exists()
+
+    vf = v2.verify_visual_finish(str(STUDIO_DIR / "assets" / "dapa_hf_schematic_base.png"), journal_preset="PATIENT_WEB")
+    assert vf["pass"] is True
+
+    minigames = json.loads((DATA_DIR / "dapa_hf_minigame_blueprints.json").read_text(encoding="utf-8"))
+    assert set(minigames.keys()) == {"pathway_sequencer", "parameter_sandbox", "red_flag_spotter"}
+
+    recipe = json.loads((DATA_DIR / "dapa_hf_reav_video_recipe.json").read_text(encoding="utf-8"))
+    assert recipe["target_duration_sec"] == 30
+    assert len(recipe["scenes"]) >= 3
+
+
+def test_v2_studio_csp_has_no_inline_handlers():
+    html = (STUDIO_DIR / "index.html").read_text(encoding="utf-8")
+    assert "Content-Security-Policy" in html
+    assert "onclick=" not in html
+    assert "onchange=" not in html

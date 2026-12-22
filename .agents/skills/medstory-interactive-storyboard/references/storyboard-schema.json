@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MedStory Interactive Central Illustration Storyboard Schema v2",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "journal_preset",
+    "primary_message_5sec",
+    "viewBox",
+    "provenance",
+    "beats"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "journal_preset": {
+      "type": "string",
+      "enum": [
+        "JACC",
+        "EHJ",
+        "ELSEVIER",
+        "CELL_PRESS",
+        "PATIENT_WEB"
+      ]
+    },
+    "primary_message_5sec": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "overview_hold_seconds": {
+      "type": "number",
+      "minimum": 3.0,
+      "default": 5.0
+    },
+    "viewBox": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 300
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 200
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "generator_model",
+        "contains_primary_research_data",
+        "clinician_reviewed",
+        "disclosure_text",
+        "c2pa_expected",
+        "synthid_expected"
+      ],
+      "properties": {
+        "generator_model": {
+          "type": "string"
+        },
+        "contains_primary_research_data": {
+          "type": "boolean",
+          "const": false
+        },
+        "clinician_reviewed": {
+          "type": "boolean"
+        },
+        "disclosure_text": {
+          "type": "string",
+          "minLength": 20
+        },
+        "c2pa_expected": {
+          "type": "boolean"
+        },
+        "synthid_expected": {
+          "type": "boolean"
+        }
+      }
+    },
+    "state_plates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "state_id",
+          "label",
+          "asset_path"
+        ],
+        "properties": {
+          "state_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "asset_path": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "step",
+          "zone_id",
+          "label_short",
+          "evidence_tier",
+          "hold_seconds",
+          "color_token",
+          "hotspot_polygon",
+          "focus_viewbox",
+          "clinician_copy",
+          "patient_plain_copy",
+          "stat_badge",
+          "citation_doi",
+          "source_quote",
+          "minigame_prompt"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "zone_id": {
+            "type": "string"
+          },
+          "label_short": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "evidence_tier": {
+            "type": "string",
+            "enum": [
+              "measured_stat",
+              "seen_figure",
+              "inferred_synthesis",
+              "unknown"
+            ]
+          },
+          "hold_seconds": {
+            "type": "number",
+            "minimum": 2.0,
+            "maximum": 15.0
+          },
+          "color_token": {
+            "type": "string",
+            "enum": [
+              "#E69F00",
+              "#56B4E9",
+              "#009E73",
+              "#F0E442",
+              "#0072B2",
+              "#D55E00",
+              "#CC79A7",
+              "#000000"
+            ]
+          },
+          "hotspot_polygon": {
+            "type": "string"
+          },
+          "focus_viewbox": {
+            "type": "string"
+          },
+          "state_id": {
+            "type": "string"
+          },
+          "clinician_copy": {
+            "type": "string"
+          },
+          "patient_plain_copy": {
+            "type": "string"
+          },
+          "stat_badge": {
+            "type": "string"
+          },
+          "citation_doi": {
+            "type": "string"
+          },
+          "source_quote": {
+            "type": "string"
+          },
+          "is_red_flag": {
+            "type": "boolean"
+          },
+          "minigame_prompt": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

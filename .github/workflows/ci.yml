@@ -30,6 +30,9 @@ jobs:
       - name: Run Ruff lint checks
         run: uv run ruff check mcp_server tests evals examples
 
+      - name: Run v2 FastMCP unit tests
+        run: uv run python -m unittest discover -s mcp_server/tests -v
+
       - name: Run Python unit & safety-gate tests
         run: uv run pytest -v
 
@@ -62,6 +65,9 @@ jobs:
             echo "=== Auditing $bundle ==="
             MEDSTORY_BUNDLE_DIR="${{ github.workspace }}/$bundle" npm run test:a11y
           done
+
+      - name: Run WCAG 2.2 AA Gate on Central Illustration & Minigame Studio (v2)
+        run: npx playwright test tests/playwright/central_illustration_studio.spec.mjs
 
       - name: Upload Playwright report on failure
         if: failure()

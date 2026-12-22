@@ -1,0 +1,32 @@
+{
+  "safe_for_conceptual_illustration": true,
+  "anatomical_or_primary_data_warnings": [],
+  "journal_preset": "JACC",
+  "base_plate_prompt": "Create a clean editorial medical schematic vector illustration depicting a conceptual clinical overview of: Dapagliflozin in Heart Failure with Reduced Ejection Fraction (DAPA-HF). Organize the composition cleanly into 3 distinct, well-separated visual zones arranged left-to-right: Zone 1: Weak Heart Pumping & Warning Signs; Zone 2: Daily 10 mg Kidney Salt & Fluid Clearance; Zone 3: Lower Heart Strain & Fewer Hospital Stays. Aspect ratio 4:3. Solid off-white background (#F8FAFC) with generous whitespace around each object so individual elements can be segmented cleanly. Use strictly the Okabe-Ito colorblind-safe palette (Blue #0072B2, Bluish Green #009E73, Orange #E69F00, Vermillion #D55E00, Sky Blue #56B4E9, crisp dark outlines #000000). CRITICAL CONSTRAINTS: STRICTLY NO TEXT, NO LETTERS, NO NUMBERS, NO LABELS, NO ARROWS WITH WORDS, NO WATERMARKS, NO FAKE MEDICAL SCANS OR PHOTOREALISTIC ANATOMY. Keep schematic simplicity suitable for live HTML/SVG text overlays.",
+  "state_edit_prompts": [
+    {
+      "state_id": "state_1",
+      "state_label": "Baseline Fluid Overload",
+      "mode": "image+text-to-image (Nano Banana 3 edit from base plate)",
+      "prompt": "Using the exact camera framing, background (#F8FAFC), and zone positions of the base illustration, update the visual state to represent: 'Baseline Fluid Overload'. Keep all unchanged zones pixel-aligned for smooth interactive cross-fading. Maintain the exact Okabe-Ito palette and STRICTLY NO TEXT, NO NUMBERS, AND NO LABELS."
+    },
+    {
+      "state_id": "state_2",
+      "state_label": "Daily 10 mg SGLT2 Action",
+      "mode": "image+text-to-image (Nano Banana 3 edit from base plate)",
+      "prompt": "Using the exact camera framing, background (#F8FAFC), and zone positions of the base illustration, update the visual state to represent: 'Daily 10 mg SGLT2 Action'. Keep all unchanged zones pixel-aligned for smooth interactive cross-fading. Maintain the exact Okabe-Ito palette and STRICTLY NO TEXT, NO NUMBERS, AND NO LABELS."
+    },
+    {
+      "state_id": "state_3",
+      "state_label": "Protected Heart Recovery",
+      "mode": "image+text-to-image (Nano Banana 3 edit from base plate)",
+      "prompt": "Using the exact camera framing, background (#F8FAFC), and zone positions of the base illustration, update the visual state to represent: 'Protected Heart Recovery'. Keep all unchanged zones pixel-aligned for smooth interactive cross-fading. Maintain the exact Okabe-Ito palette and STRICTLY NO TEXT, NO NUMBERS, AND NO LABELS."
+    }
+  ],
+  "post_processing_commands": {
+    "verify_visual_finish": "Call MCP verify_visual_finish(image_path='assets/base_plate.png', journal_preset='JACC')",
+    "sam2_hotspot_extraction": "python scripts/extract_sam2_hotspots.py --image assets/base_plate.png --output storyboard_hotspots.json",
+    "vtracer_svg_vectorization": "vtracer --input assets/base_plate.png --output assets/base_plate.svg --hierarchical cutout --simplify"
+  },
+  "provenance_reminder": "Preserve C2PA Content Credentials metadata and SynthID watermark; never strip provenance headers prior to publication."
+}

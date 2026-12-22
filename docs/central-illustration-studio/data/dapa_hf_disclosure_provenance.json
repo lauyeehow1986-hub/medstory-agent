@@ -1,0 +1,10 @@
+{
+  "target_publisher": "ICMJE/JACC",
+  "methods_or_acknowledgments_disclosure": "During the preparation of this work, the authors used Nano Banana 3 (Conceptual Schematic Only), MedStory-Agent v2 FastMCP to assist with Conceptual schematic layout drafting; Plain-language readability verification; WCAG 2.2 AA accessibility auditing. No AI tools were used to create, alter, or fabricate primary research data, clinical scans, micrographs, or statistical outputs. All conceptual visuals, clinical statistics, and narrative statements were independently verified and edited by Pending Clinician Sign-Off (AI Draft), who takes full responsibility for the accuracy, originality, and integrity of the published content.",
+  "cover_letter_disclosure": "AI-Assisted Technology Disclosure (ICMJE/JACC / ICMJE & COPE Compliant): During the preparation of this work, the authors used Nano Banana 3 (Conceptual Schematic Only), MedStory-Agent v2 FastMCP to assist with Conceptual schematic layout drafting; Plain-language readability verification; WCAG 2.2 AA accessibility auditing. No AI tools were used to create, alter, or fabricate primary research data, clinical scans, micrographs, or statistical outputs. All conceptual visuals, clinical statistics, and narrative statements were independently verified and edited by Pending Clinician Sign-Off (AI Draft), who takes full responsibility for the accuracy, originality, and integrity of the published content. No AI system is listed as an author.",
+  "provenance_controls": {
+    "c2pa_content_credentials": "Retain original C2PA manifest on exported PNG/SVG/PDF distribution packages.",
+    "synthid_watermark": "Preserve imperceptible SynthID watermark on Nano Banana 3 / Omni / Lyria 3 assets so provenance survives screenshots.",
+    "who_lmm_compliance": "Confirm zero Protected Health Information (PHI) was sent to generative endpoints."
+  }
+}

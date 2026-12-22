@@ -1,0 +1,112 @@
+{
+  "pathway_sequencer": {
+    "mode": "pathway_sequencer",
+    "engine_recommendation": "React + SVG (lightweight, zero-WebGL overhead, full ARIA keyboard support)",
+    "pedagogical_goal": "Active-recall causal sequencing of the Central Illustration beats.",
+    "correct_order": [
+      "zone_baseline",
+      "zone_mechanism",
+      "zone_outcome"
+    ],
+    "cards": [
+      {
+        "zone_id": "zone_baseline",
+        "label_short": "1. Weak Heart Signs",
+        "evidence_tier": "measured_stat",
+        "prompt": "Spot early heart failure warning signs such as breathlessness or dizziness.",
+        "stat_badge": "21.2% (502/2371)",
+        "color_token": "#D55E00"
+      },
+      {
+        "zone_id": "zone_mechanism",
+        "label_short": "2. Daily 10 mg Pill",
+        "evidence_tier": "inferred_synthesis",
+        "prompt": "Connect how the daily 10 mg pill lowers fluid strain with or without diabetes.",
+        "stat_badge": "10 mg daily",
+        "color_token": "#0072B2"
+      },
+      {
+        "zone_id": "zone_outcome",
+        "label_short": "3. Safer Heart Flow",
+        "evidence_tier": "measured_stat",
+        "prompt": "Compare 16 out of 100 with the pill against 21 out of 100 without it.",
+        "stat_badge": "16.3% vs 21.2%",
+        "color_token": "#009E73"
+      }
+    ],
+    "completion_reward": "Unlocks full animated Central Illustration storyboard walkthrough + clinician-verified summary card."
+  },
+  "parameter_sandbox": {
+    "mode": "parameter_sandbox",
+    "engine_recommendation": "SVG + GSAP / Rive State Machine (or PixiJS v8 for hemodynamic particle flow)",
+    "pedagogical_goal": "Interactive cause-and-effect exploration swapping Nano Banana 3 state frames.",
+    "controls": [
+      {
+        "id": "adherence_pct",
+        "label": "Therapy Adherence (%)",
+        "min": 20,
+        "max": 100,
+        "default": 80,
+        "step": 10
+      },
+      {
+        "id": "baseline_risk_tier",
+        "label": "Baseline Risk Tier",
+        "options": [
+          "Low",
+          "Moderate",
+          "High"
+        ]
+      }
+    ],
+    "state_plates": [
+      {
+        "state_id": "state_1",
+        "label": "Baseline Fluid Overload",
+        "asset_path": "assets/dapa_hf_schematic_base.png"
+      },
+      {
+        "state_id": "state_2",
+        "label": "Daily 10 mg SGLT2 Action",
+        "asset_path": "assets/dapa_hf_schematic_base.png"
+      },
+      {
+        "state_id": "state_3",
+        "label": "Protected Heart Recovery",
+        "asset_path": "assets/dapa_hf_schematic_base.png"
+      }
+    ],
+    "safety_note": "Display absolute risk framing and clear disclaimer that interactive simulations illustrate study averages, not individual medical advice."
+  },
+  "red_flag_spotter": {
+    "mode": "red_flag_spotter",
+    "engine_recommendation": "SVG Hotspot Overlay + Live ARIA Feedback (mobile-first >= 44px touch targets)",
+    "pedagogical_goal": "Patient warning-sign recognition at reading age 9-11 with balanced reassurance.",
+    "target_red_flag_zones": [
+      "zone_baseline"
+    ],
+    "hotspots": [
+      {
+        "zone_id": "zone_baseline",
+        "label_short": "1. Weak Heart Signs",
+        "is_red_flag": true,
+        "feedback_patient": "A weak heart makes fluid build up. Tell your doctor if you feel dizzy or short of breath. About 21 out of 100 people had a heart setback in 18.2 months.",
+        "hotspot_polygon": "70,150 370,150 370,580 70,580"
+      },
+      {
+        "zone_id": "zone_mechanism",
+        "label_short": "2. Daily 10 mg Pill",
+        "is_red_flag": false,
+        "feedback_patient": "This daily pill helps your kidneys flush out extra salt and sugar. Less fluid eases heart load. It works with or without diabetes. Keep your pills until your doctor checks them.",
+        "hotspot_polygon": "450,150 750,150 750,580 450,580"
+      },
+      {
+        "zone_id": "zone_outcome",
+        "label_short": "3. Safer Heart Flow",
+        "is_red_flag": false,
+        "feedback_patient": "With the pill, 16 out of 100 had a setback, not 21 out of 100. So 5 in 100 stayed safer over 18.2 months. Ask your doctor about risks and benefits.",
+        "hotspot_polygon": "830,150 1130,150 1130,580 830,580"
+      }
+    ]
+  }
+}

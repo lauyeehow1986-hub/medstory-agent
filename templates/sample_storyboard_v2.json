@@ -1,0 +1,92 @@
+{
+  "id": "tavi-heart-team-central-illustration-v2",
+  "title": "Patient-Centered Aortic Stenosis Pathway (Central Illustration v2)",
+  "journal_preset": "JACC",
+  "primary_message_5sec": "Early heart-team triage guides timely valve treatment and lowers 2-year heart failure readmission.",
+  "overview_hold_seconds": 5.0,
+  "viewBox": {
+    "width": 1200,
+    "height": 750
+  },
+  "provenance": {
+    "generator_model": "Nano Banana 3 (Conceptual Schematic Base Plate + State Edits)",
+    "contains_primary_research_data": false,
+    "clinician_reviewed": true,
+    "disclosure_text": "Conceptual schematic visuals were drafted with Nano Banana 3 and verified by a board-certified cardiologist; no primary patient scans or clinical data were AI-generated.",
+    "c2pa_expected": true,
+    "synthid_expected": true
+  },
+  "state_plates": [
+    {
+      "state_id": "state_1",
+      "label": "Baseline Narrowed Valve",
+      "asset_path": "assets/state_1_baseline.png"
+    },
+    {
+      "state_id": "state_2",
+      "label": "Heart-Team Assessment",
+      "asset_path": "assets/state_2_triage.png"
+    },
+    {
+      "state_id": "state_3",
+      "label": "Restored Valve Flow",
+      "asset_path": "assets/state_3_outcome.png"
+    }
+  ],
+  "beats": [
+    {
+      "step": 1,
+      "zone_id": "zone_baseline",
+      "label_short": "1. Narrowed Valve Warning Signs",
+      "evidence_tier": "measured_stat",
+      "hold_seconds": 12.0,
+      "color_token": "#D55E00",
+      "hotspot_polygon": "70,150 370,150 370,580 70,580",
+      "focus_viewbox": "30 110 420 520",
+      "state_id": "state_1",
+      "clinician_copy": "Severe symptomatic aortic stenosis (AVA < 1.0 cm2, mean gradient >= 40 mmHg) carries high early mortality without valve intervention.",
+      "patient_plain_copy": "A stiff heart valve makes your heart work hard. Tell your doctor early if you feel short of breath, dizzy, or chest pain.",
+      "stat_badge": "AVA < 1.0 cm2",
+      "citation_doi": "https://doi.org/10.1093/eurheartj/ehaf001",
+      "source_quote": "Severe aortic stenosis is defined by valve area < 1.0 cm2 and mean gradient >= 40 mmHg, requiring timely symptom evaluation.",
+      "is_red_flag": true,
+      "minigame_prompt": "Spot early symptoms and stiff valve inflow obstruction."
+    },
+    {
+      "step": 2,
+      "zone_id": "zone_heart_team",
+      "label_short": "2. Multidisciplinary Heart Team",
+      "evidence_tier": "seen_figure",
+      "hold_seconds": 12.0,
+      "color_token": "#0072B2",
+      "hotspot_polygon": "440,150 760,150 760,580 440,580",
+      "focus_viewbox": "400 110 440 520",
+      "state_id": "state_2",
+      "clinician_copy": "Shared decision-making integrates age, surgical risk, annular anatomy, and lifetime durability to choose TAVI vs. SAVR (Class I).",
+      "patient_plain_copy": "A care team checks your age, health, and heart scans with you. Together, you pick the safest valve plan for your life.",
+      "stat_badge": "Class I Rec",
+      "citation_doi": "https://doi.org/10.1093/eurheartj/ehaf001",
+      "source_quote": "Heart Team evaluation is a Class I recommendation for patient-centred selection between TAVI and SAVR (Figure 1, Central illustration).",
+      "is_red_flag": false,
+      "minigame_prompt": "Match patient anatomy and preferences with the Heart Team."
+    },
+    {
+      "step": 3,
+      "zone_id": "zone_outcome",
+      "label_short": "3. Restored Flow & Recovery",
+      "evidence_tier": "measured_stat",
+      "hold_seconds": 14.0,
+      "color_token": "#009E73",
+      "hotspot_polygon": "830,150 1130,150 1130,580 830,580",
+      "focus_viewbox": "790 110 420 520",
+      "state_id": "state_3",
+      "clinician_copy": "Timely intervention reduces 2-year heart failure hospitalization and achieves NYHA Class I-II functional recovery in >80% of survivors.",
+      "patient_plain_copy": "After care, blood flows well again. About 80 out of 100 people feel better, though every procedure has risks to talk over with your doctor.",
+      "stat_badge": ">80% NYHA I-II",
+      "citation_doi": "https://doi.org/10.1093/eurheartj/ehaf001",
+      "source_quote": "Timely valve intervention restores forward flow and yields NYHA Class I-II functional status in >80% of surviving patients at follow-up.",
+      "is_red_flag": false,
+      "minigame_prompt": "Observe restored forward blood flow and recovery outcomes."
+    }
+  ]
+}

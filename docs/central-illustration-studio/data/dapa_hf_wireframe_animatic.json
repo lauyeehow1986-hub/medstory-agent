@@ -1,0 +1,52 @@
+{
+  "pass": true,
+  "total_duration_sec": 48.0,
+  "timeline": [
+    {
+      "segment": "overview",
+      "start_sec": 0.0,
+      "end_sec": 5.0,
+      "duration_sec": 5.0,
+      "viewBox": "0 0 1200 750",
+      "caption": "Adding daily dapagliflozin 10 mg lowers heart failure setbacks from 21 to 16 out of 100 over 18.2 months.",
+      "pacing_ok": true
+    },
+    {
+      "segment": "zone_baseline",
+      "step": 1,
+      "start_sec": 5.0,
+      "end_sec": 19.0,
+      "duration_sec": 14.0,
+      "viewBox": "30 110 420 520",
+      "evidence_tier": "measured_stat",
+      "stat_badge": "21.2% (502/2371)",
+      "min_reading_sec_at_wpm": 13.29,
+      "pacing_ok": true
+    },
+    {
+      "segment": "zone_mechanism",
+      "step": 2,
+      "start_sec": 19.0,
+      "end_sec": 33.0,
+      "duration_sec": 14.0,
+      "viewBox": "400 110 440 520",
+      "evidence_tier": "inferred_synthesis",
+      "stat_badge": "10 mg daily",
+      "min_reading_sec_at_wpm": 13.29,
+      "pacing_ok": true
+    },
+    {
+      "segment": "zone_outcome",
+      "step": 3,
+      "start_sec": 33.0,
+      "end_sec": 48.0,
+      "duration_sec": 15.0,
+      "viewBox": "790 110 420 520",
+      "evidence_tier": "measured_stat",
+      "stat_badge": "16.3% vs 21.2%",
+      "min_reading_sec_at_wpm": 13.29,
+      "pacing_ok": true
+    }
+  ],
+  "pacing_warnings": []
+}

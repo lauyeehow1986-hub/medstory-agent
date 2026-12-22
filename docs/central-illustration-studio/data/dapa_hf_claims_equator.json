@@ -1,0 +1,70 @@
+{
+  "claim_bundle": {
+    "study_title": "Dapagliflozin in Patients with Heart Failure and Reduced Ejection Fraction (DAPA-HF)",
+    "reporting_guideline": "CONSORT-2025",
+    "study_design": "Phase 3 double-blind randomized controlled trial (DAPA-HF, NCT03036124)",
+    "sample_size_n": 4744,
+    "doi_url": "https://doi.org/10.1056/NEJMoa1911303",
+    "primary_message_5sec": "Adding daily dapagliflozin 10 mg lowers heart failure setbacks from 21 to 16 out of 100 over 18.2 months.",
+    "clinician_verified": false,
+    "clinician_reviewer_name": "Pending Clinician Sign-Off (AI Draft)",
+    "claims": [
+      {
+        "claim_id": "claim-1-baseline-risk",
+        "zone_index": 1,
+        "evidence_tier": "measured_stat",
+        "clinician_text": "In NYHA II-IV heart failure with LVEF <= 40%, placebo carried a 21.2% (502/2371) risk of worsening heart failure or cardiovascular death over 18.2 months.",
+        "patient_plain_text": "A weak heart makes fluid build up. Tell your doctor if you feel dizzy or short of breath. About 21 out of 100 people had a heart setback in 18.2 months.",
+        "effect_estimate": "21.2% (502/2371)",
+        "uncertainty_interval": "Median follow-up 18.2 months (N=4744)",
+        "absolute_risk_framing": "21 out of 100 people with standard care alone had worsening heart failure or cardiovascular death over 18.2 months.",
+        "comparator": "Placebo plus recommended heart failure therapy (n=2371)",
+        "limitation": "Abstract-only NEJM source; full adverse-event tables behind paywall.",
+        "source_quote": "Over a median of 18.2 months, the primary outcome occurred in 386 of 2373 patients (16.3%) in the dapagliflozin group and in 502 of 2371 patients (21.2%) in the placebo group (hazard ratio, 0.74; 95% confidence interval [CI], 0.65 to 0.85; P<0.001)."
+      },
+      {
+        "claim_id": "claim-2-mechanism-action",
+        "zone_index": 2,
+        "evidence_tier": "inferred_synthesis",
+        "clinician_text": "Dapagliflozin 10 mg once daily clears excess glucose and sodium via kidneys, with consistent benefit in patients with or without type 2 diabetes.",
+        "patient_plain_text": "This daily pill helps your kidneys flush out extra salt and sugar. Less fluid eases heart load. It works with or without diabetes. Keep your pills until your doctor checks them.",
+        "effect_estimate": "Consistent subgroup effect (with or without diabetes)",
+        "uncertainty_interval": "Subgroup consistency qualitative in abstract",
+        "absolute_risk_framing": "Works with or without type 2 diabetes as a once-daily 10 mg add-on pill.",
+        "comparator": "Matched placebo tablet once daily",
+        "limitation": "Mechanism summarizes established SGLT2 pharmacology; industry-funded trial (AstraZeneca).",
+        "source_quote": "randomly assigned 4744 patients with New York Heart Association class II, III, or IV heart failure and an ejection fraction of 40% or less to receive either dapagliflozin (at a dose of 10 mg once daily) or placebo, in addition to recommended therapy. Findings in patients with diabetes were similar to those in patients without diabetes."
+      },
+      {
+        "claim_id": "claim-3-primary-outcome",
+        "zone_index": 3,
+        "evidence_tier": "measured_stat",
+        "clinician_text": "Dapagliflozin lowered worsening heart failure or cardiovascular death to 16.3% (386/2373) vs 21.2% (502/2371); HR 0.74 (95% CI 0.65-0.85, P<0.001).",
+        "patient_plain_text": "With the pill, 16 out of 100 had a setback, not 21 out of 100. So 5 in 100 stayed safer over 18.2 months. Ask your doctor about risks and benefits.",
+        "effect_estimate": "HR 0.74 (16.3% vs 21.2%; 5 fewer per 100)",
+        "uncertainty_interval": "95% CI 0.65 to 0.85 (P<0.001)",
+        "absolute_risk_framing": "16 out of 100 people with the pill vs 21 out of 100 without it (5 fewer setbacks per 100).",
+        "comparator": "Placebo plus recommended heart failure therapy (n=2371)",
+        "limitation": "Average KCCQ symptom gain (+2.8 pts) was below the 5.0-pt daily noticeable threshold.",
+        "source_quote": "Over a median of 18.2 months, the primary outcome occurred in 386 of 2373 patients (16.3%) in the dapagliflozin group and in 502 of 2371 patients (21.2%) in the placebo group (hazard ratio, 0.74; 95% confidence interval [CI], 0.65 to 0.85; P<0.001)."
+      }
+    ]
+  },
+  "validation": {
+    "pass": true,
+    "ready_for_publication": false,
+    "errors": [],
+    "warnings": [
+      "clinician_verified is False: output MUST display a 'DRAFT \u2014 CLINICIAN REVIEW REQUIRED' banner.",
+      "claim-2-mechanism-action: tagged 'inferred_synthesis' \u2014 requires clinician sign-off before publication."
+    ],
+    "equator_guideline": "CONSORT-2025",
+    "evidence_tier_summary": {
+      "measured_stat": 2,
+      "seen_figure": 0,
+      "inferred_synthesis": 1,
+      "unknown": 0
+    },
+    "claim_count": 3
+  }
+}

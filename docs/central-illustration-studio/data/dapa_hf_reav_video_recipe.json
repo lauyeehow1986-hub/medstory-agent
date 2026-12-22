@@ -1,0 +1,67 @@
+{
+  "recipe_format": "medstory-reav-v2",
+  "target_duration_sec": 30,
+  "audience_mode": "patient",
+  "scenes": [
+    {
+      "scene_id": "scene_00_hook",
+      "role": "clinical_hook",
+      "duration_sec": 3.0,
+      "narration": "Adding daily dapagliflozin 10 mg lowers heart failure setbacks from 21 to 16 out of 100 over 18.2 months.",
+      "visual_plan": "Nano Banana 3 text-free full Central Illustration overview + live high-contrast WebVTT title card.",
+      "motion_engine": "Static hold or gentle 4% scale-in (disabled under prefers-reduced-motion)."
+    },
+    {
+      "scene_id": "scene_01_zone_baseline",
+      "role": "evidence_beat",
+      "evidence_tier": "measured_stat",
+      "duration_sec": 8.0,
+      "narration": "A weak heart makes fluid build up. Tell your doctor if you feel dizzy or short of breath. About 21 out of 100 people had a heart setback in 18.2 months.",
+      "on_screen_stat_overlay": "1. Weak Heart Signs \u2014 21.2% (502/2371)",
+      "keyframe_prompt": "Nano Banana 3 text-free state plate for zone_baseline in Okabe-Ito palette (#F8FAFC background).",
+      "video_transition_engine": "Omni first-frame-to-last-frame smooth transition (or SVG viewBox zoom for web)."
+    },
+    {
+      "scene_id": "scene_02_zone_mechanism",
+      "role": "evidence_beat",
+      "evidence_tier": "inferred_synthesis",
+      "duration_sec": 8.0,
+      "narration": "This daily pill helps your kidneys flush out extra salt and sugar. Less fluid eases heart load. It works with or without diabetes. Keep your pills until your doctor checks them.",
+      "on_screen_stat_overlay": "2. Daily 10 mg Pill \u2014 10 mg daily",
+      "keyframe_prompt": "Nano Banana 3 text-free state plate for zone_mechanism in Okabe-Ito palette (#F8FAFC background).",
+      "video_transition_engine": "Omni first-frame-to-last-frame smooth transition (or SVG viewBox zoom for web)."
+    },
+    {
+      "scene_id": "scene_03_zone_outcome",
+      "role": "evidence_beat",
+      "evidence_tier": "measured_stat",
+      "duration_sec": 8.0,
+      "narration": "With the pill, 16 out of 100 had a setback, not 21 out of 100. So 5 in 100 stayed safer over 18.2 months. Ask your doctor about risks and benefits.",
+      "on_screen_stat_overlay": "3. Safer Heart Flow \u2014 16.3% vs 21.2%",
+      "keyframe_prompt": "Nano Banana 3 text-free state plate for zone_outcome in Okabe-Ito palette (#F8FAFC background).",
+      "video_transition_engine": "Omni first-frame-to-last-frame smooth transition (or SVG viewBox zoom for web)."
+    },
+    {
+      "scene_id": "scene_99_disclosure",
+      "role": "provenance_and_cta",
+      "duration_sec": 3.0,
+      "narration": "Ask your care team how these findings apply to you. Read the full source via the QR link.",
+      "on_screen_stat_overlay": "Conceptual schematic visuals were planned with Nano Banana 3 and audited by MedStory-Agent v2 FastMCP; zero primary patient scans or clinical data were AI-generated. Pending clinician sign-off (AI Draft).",
+      "visual_plan": "Clean disclosure slate with DOI link, C2PA/SynthID note, and QR code."
+    }
+  ],
+  "audio_plan": {
+    "voiceover_wpm_target": "115-135 WPM (patient)",
+    "music_generator": "Lyria 3 (30-second calm documentary instrumental bed, SynthID watermarked)",
+    "music_ducking_db": -18,
+    "integrated_loudness_target_lufs": -14.0,
+    "loudness_tolerance_lu": 1.0
+  },
+  "reav_verification_rules": [
+    "Render zero-cost timing animatic first and verify scene durations with reav verify.py.",
+    "Cut timing tolerance: within 2 frames of recipe beat boundaries.",
+    "Integrated loudness: -14.0 LUFS +/- 1.0 LU.",
+    "Compare finished cut against target recipe via reav compare.py before export.",
+    "Strict isolation: NEVER feed reference video frames/audio into generators; keep lavish-axi on 127.0.0.1 loopback; disable hosted Gemini listening on private/embargoed clinical media."
+  ]
+}

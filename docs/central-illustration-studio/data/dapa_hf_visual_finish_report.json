@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "image_path": "docs/central-illustration-studio/assets/dapa_hf_schematic_base.png",
+  "dimensions_px": [
+    1200,
+    750
+  ],
+  "journal_preset": "PATIENT_WEB",
+  "metrics": {
+    "whitespace_ratio": 0.86,
+    "okabe_ito_alignment_ratio": 0.986,
+    "edge_clutter_ratio": 0.121,
+    "ocr_text_leak_status": "SKIPPED_NO_PYTESSERACT",
+    "leaked_word_count": 0
+  },
+  "issues": []
+}

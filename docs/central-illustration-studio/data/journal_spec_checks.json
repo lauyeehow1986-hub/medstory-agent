@@ -1,0 +1,136 @@
+{
+  "JACC": {
+    "pass": true,
+    "journal_spec": {
+      "accepted": true,
+      "name": "Journal of the American College of Cardiology (JACC)",
+      "aspect_ratio": "4:3",
+      "dimensions": "10 x 7.5 in (minimum 600 DPI raster or vector PDF/PPTX)",
+      "recommended_px": [
+        3000,
+        2250
+      ],
+      "min_px": [
+        1200,
+        900
+      ],
+      "formats": [
+        "PPTX",
+        "PDF",
+        "EPS",
+        "TIFF"
+      ],
+      "rules": [
+        "Pass all 5 Fuster-Mann rules: 1 primary message, graphical over textual, minimal words, 5-second comprehension test, 1-3 visual zones.",
+        "Do NOT pre-draw JACC's red border (applied by production post-acceptance).",
+        "Do NOT duplicate existing tables or dense multi-panel figures."
+      ]
+    },
+    "fuster_mann_checks": {
+      "single_primary_message": true,
+      "zones_between_1_and_3": true,
+      "concise_word_budget": true
+    },
+    "issues": [],
+    "highlight_issues": []
+  },
+  "EHJ": {
+    "pass": true,
+    "journal_spec": {
+      "accepted": true,
+      "name": "European Heart Journal (EHJ / ESC Family)",
+      "aspect_ratio": "16:9 or 4:3",
+      "dimensions": "Landscape high-resolution (minimum 300-600 DPI)",
+      "recommended_px": [
+        2400,
+        1350
+      ],
+      "min_px": [
+        1200,
+        675
+      ],
+      "formats": [
+        "PDF",
+        "EPS",
+        "TIFF",
+        "PNG"
+      ],
+      "rules": [
+        "Center on patient pathway or mechanistic take-home finding.",
+        "Keep text concise and legible at column reduction scale."
+      ]
+    },
+    "fuster_mann_checks": {
+      "single_primary_message": true,
+      "zones_between_1_and_3": true,
+      "concise_word_budget": true
+    },
+    "issues": [],
+    "highlight_issues": []
+  },
+  "SCIENTIFIC_REPORTS": {
+    "pass": false,
+    "journal_spec": {
+      "accepted": false,
+      "name": "Nature Scientific Reports",
+      "aspect_ratio": "N/A",
+      "dimensions": "N/A",
+      "recommended_px": [
+        0,
+        0
+      ],
+      "min_px": [
+        0,
+        0
+      ],
+      "formats": [],
+      "rules": [
+        "WARNING: Scientific Reports does NOT use graphical abstracts. Including one risks desk return.",
+        "Use an unstructured abstract without embedded citations instead."
+      ]
+    },
+    "fuster_mann_checks": {
+      "single_primary_message": true,
+      "zones_between_1_and_3": true,
+      "concise_word_budget": true
+    },
+    "issues": [
+      "BLOCKED: Nature Scientific Reports does NOT accept graphical abstracts."
+    ],
+    "highlight_issues": []
+  },
+  "PATIENT_WEB": {
+    "pass": true,
+    "journal_spec": {
+      "accepted": true,
+      "name": "Patient Plain-Language Interactive Web Artifact",
+      "aspect_ratio": "16:10 responsive",
+      "dimensions": "1600 x 1000 px vector/SVG overlay canvas",
+      "recommended_px": [
+        1600,
+        1000
+      ],
+      "min_px": [
+        800,
+        500
+      ],
+      "formats": [
+        "SVG",
+        "PNG",
+        "WebP",
+        "HTML"
+      ],
+      "rules": [
+        "Target reading age 9-11 (Flesch-Kincaid Grade <= 6.5).",
+        "Never rely on hover-only tooltips; provide tap, keyboard, stepper, and screen-reader list views."
+      ]
+    },
+    "fuster_mann_checks": {
+      "single_primary_message": true,
+      "zones_between_1_and_3": true,
+      "concise_word_budget": true
+    },
+    "issues": [],
+    "highlight_issues": []
+  }
+}

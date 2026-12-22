@@ -11,6 +11,23 @@
       "env": {
         "MEDSTORY_CONTACT_EMAIL": "research@example.org"
       }
+    },
+    "medstory-agent-mcp": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        ".",
+        "python",
+        "-u",
+        "mcp_server/medstory_mcp_server.py"
+      ],
+      "env": {
+        "MEDSTORY_DEFAULT_READING_GRADE_MAX": "6.5",
+        "MEDSTORY_STRICT_PROVENANCE": "true",
+        "MEDSTORY_WCAG_MIN_TARGET_PX": "24",
+        "MEDSTORY_ENFORCE_UNTRUSTED_EVIDENCE_GUARD": "true"
+      }
     }
   }
 }

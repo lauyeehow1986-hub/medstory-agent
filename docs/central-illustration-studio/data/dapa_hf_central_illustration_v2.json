@@ -1,0 +1,92 @@
+{
+  "id": "dapa-hf-central-illustration-v2",
+  "title": "Dapagliflozin in Heart Failure with Reduced Ejection Fraction (DAPA-HF Central Illustration v2)",
+  "journal_preset": "JACC",
+  "primary_message_5sec": "Adding daily dapagliflozin 10 mg lowers heart failure setbacks from 21 to 16 out of 100 over 18.2 months.",
+  "overview_hold_seconds": 5.0,
+  "viewBox": {
+    "width": 1200,
+    "height": 750
+  },
+  "provenance": {
+    "generator_model": "Nano Banana 3 (Conceptual Schematic Base Plate + State Edits)",
+    "contains_primary_research_data": false,
+    "clinician_reviewed": false,
+    "disclosure_text": "Conceptual schematic visuals were planned with Nano Banana 3 and audited by MedStory-Agent v2 FastMCP; zero primary patient scans or clinical data were AI-generated. Pending clinician sign-off (AI Draft).",
+    "c2pa_expected": true,
+    "synthid_expected": true
+  },
+  "state_plates": [
+    {
+      "state_id": "state_1",
+      "label": "Baseline Fluid Overload",
+      "asset_path": "assets/dapa_hf_schematic_base.png"
+    },
+    {
+      "state_id": "state_2",
+      "label": "Daily 10 mg SGLT2 Action",
+      "asset_path": "assets/dapa_hf_schematic_base.png"
+    },
+    {
+      "state_id": "state_3",
+      "label": "Protected Heart Recovery",
+      "asset_path": "assets/dapa_hf_schematic_base.png"
+    }
+  ],
+  "beats": [
+    {
+      "step": 1,
+      "zone_id": "zone_baseline",
+      "label_short": "1. Weak Heart Signs",
+      "evidence_tier": "measured_stat",
+      "hold_seconds": 14.0,
+      "color_token": "#D55E00",
+      "hotspot_polygon": "70,150 370,150 370,580 70,580",
+      "focus_viewbox": "30 110 420 520",
+      "state_id": "state_1",
+      "clinician_copy": "In NYHA II-IV heart failure with LVEF <= 40%, placebo carried a 21.2% (502/2371) risk of worsening heart failure or cardiovascular death over 18.2 months.",
+      "patient_plain_copy": "A weak heart makes fluid build up. Tell your doctor if you feel dizzy or short of breath. About 21 out of 100 people had a heart setback in 18.2 months.",
+      "stat_badge": "21.2% (502/2371)",
+      "citation_doi": "https://doi.org/10.1056/NEJMoa1911303",
+      "source_quote": "Over a median of 18.2 months, the primary outcome occurred in 386 of 2373 patients (16.3%) in the dapagliflozin group and in 502 of 2371 patients (21.2%) in the placebo group (hazard ratio, 0.74; 95% confidence interval [CI], 0.65 to 0.85; P<0.001).",
+      "is_red_flag": true,
+      "minigame_prompt": "Spot early heart failure warning signs such as breathlessness or dizziness."
+    },
+    {
+      "step": 2,
+      "zone_id": "zone_mechanism",
+      "label_short": "2. Daily 10 mg Pill",
+      "evidence_tier": "inferred_synthesis",
+      "hold_seconds": 14.0,
+      "color_token": "#0072B2",
+      "hotspot_polygon": "450,150 750,150 750,580 450,580",
+      "focus_viewbox": "400 110 440 520",
+      "state_id": "state_2",
+      "clinician_copy": "Dapagliflozin 10 mg once daily clears excess glucose and sodium via kidneys, with consistent benefit in patients with or without type 2 diabetes.",
+      "patient_plain_copy": "This daily pill helps your kidneys flush out extra salt and sugar. Less fluid eases heart load. It works with or without diabetes. Keep your pills until your doctor checks them.",
+      "stat_badge": "10 mg daily",
+      "citation_doi": "https://doi.org/10.1056/NEJMoa1911303",
+      "source_quote": "randomly assigned 4744 patients with New York Heart Association class II, III, or IV heart failure and an ejection fraction of 40% or less to receive either dapagliflozin (at a dose of 10 mg once daily) or placebo, in addition to recommended therapy. Findings in patients with diabetes were similar to those in patients without diabetes.",
+      "is_red_flag": false,
+      "minigame_prompt": "Connect how the daily 10 mg pill lowers fluid strain with or without diabetes."
+    },
+    {
+      "step": 3,
+      "zone_id": "zone_outcome",
+      "label_short": "3. Safer Heart Flow",
+      "evidence_tier": "measured_stat",
+      "hold_seconds": 15.0,
+      "color_token": "#009E73",
+      "hotspot_polygon": "830,150 1130,150 1130,580 830,580",
+      "focus_viewbox": "790 110 420 520",
+      "state_id": "state_3",
+      "clinician_copy": "Dapagliflozin lowered worsening heart failure or cardiovascular death to 16.3% (386/2373) vs 21.2% (502/2371); HR 0.74 (95% CI 0.65-0.85, P<0.001).",
+      "patient_plain_copy": "With the pill, 16 out of 100 had a setback, not 21 out of 100. So 5 in 100 stayed safer over 18.2 months. Ask your doctor about risks and benefits.",
+      "stat_badge": "16.3% vs 21.2%",
+      "citation_doi": "https://doi.org/10.1056/NEJMoa1911303",
+      "source_quote": "Over a median of 18.2 months, the primary outcome occurred in 386 of 2373 patients (16.3%) in the dapagliflozin group and in 502 of 2371 patients (21.2%) in the placebo group (hazard ratio, 0.74; 95% confidence interval [CI], 0.65 to 0.85; P<0.001).",
+      "is_red_flag": false,
+      "minigame_prompt": "Compare 16 out of 100 with the pill against 21 out of 100 without it."
+    }
+  ]
+}

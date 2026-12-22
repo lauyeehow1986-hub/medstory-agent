@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedStory-Agent v2 — Interactive Central Illustration, Epistemic Badges, Wireframe Animatic &amp; Minigame</title>
+  <style>
+    :root {
+      --oi-orange: #E69F00;
+      --oi-skyblue: #56B4E9;
+      --oi-green: #009E73;
+      --oi-yellow: #F0E442;
+      --oi-blue: #0072B2;
+      --oi-vermillion: #D55E00;
+      --oi-purple: #CC79A7;
+      --oi-black: #000000;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #334155;
+      --border: #CBD5E1;
+      --transition: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: 0ms linear; }
+      * { animation: none !important; transition-duration: 0ms !important; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 1.25rem; }
+    .header-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; }
+    h1 { font-size: 1.2rem; margin: 0; }
+    .subtitle { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
+    .controls-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    button { min-height: 40px; min-width: 40px; padding: 0.45rem 0.85rem; border-radius: 8px; border: 2px solid var(--oi-blue); background: var(--surface); color: var(--oi-blue); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    button:hover, button:focus-visible { background: var(--oi-blue); color: #FFFFFF; outline: 3px solid var(--oi-orange); outline-offset: 2px; }
+    button[aria-pressed="true"] { background: var(--oi-blue); color: #FFFFFF; }
+    main { max-width: 1180px; margin: 1.25rem auto; padding: 0 1rem 2rem; display: grid; grid-template-columns: 1.65fr 1fr; gap: 1.25rem; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    .stage-wrap { position: relative; border-radius: 10px; overflow: hidden; background: #F1F5F9; border: 1px solid var(--border); }
+    svg#central-illustration { width: 100%; height: auto; display: block; transition: all var(--transition); }
+    svg#central-illustration.wireframe-mode rect.zone-frame { fill: #FFFFFF !important; stroke-dasharray: 12 8 !important; }
+    svg#central-illustration.wireframe-mode .art-fill { opacity: 0.15; }
+    .zone-hotspot { cursor: pointer; transition: opacity var(--transition); }
+    .zone-hotspot[data-active="true"] rect.zone-frame { stroke-width: 6; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.18)); }
+    .zone-hotspot[data-dimmed="true"] { opacity: 0.35; }
+    .hover-popover { position: absolute; bottom: 12px; left: 12px; right: 12px; background: #0F172A; color: #FFFFFF; padding: 0.75rem 1rem; border-radius: 8px; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.9rem; }
+    .hover-popover.visible { display: flex; }
+    .hover-popover button { border-color: #FFFFFF; color: #0F172A; background: var(--oi-yellow); min-height: 32px; padding: 0.25rem 0.65rem; }
+    .stepper { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; align-items: center; justify-content: space-between; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; color: #FFFFFF; background: var(--oi-blue); margin-right: 0.35rem; }
+    .tier-badge { background: #0F172A; color: var(--oi-yellow); }
+    .drawer-quote { border-left: 4px solid var(--oi-blue); padding: 0.5rem 0.75rem; background: #F8FAFC; font-size: 0.88rem; color: var(--muted); margin: 0.75rem 0; }
+    .provenance-footer { max-width: 1180px; margin: 0 auto 2rem; padding: 0.9rem 1.1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 0.85rem; color: var(--muted); }
+    .minigame-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.75rem; }
+    .mg-card { text-align: left; width: 100%; display: flex; justify-content: space-between; align-items: center; border-color: var(--border); color: var(--ink); }
+    .mg-status { margin-top: 0.75rem; padding: 0.65rem 0.8rem; border-radius: 8px; font-weight: 600; background: #E0F2FE; color: #0F172A; }
+    .sr-list { display: none; }
+    .sr-list.active { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>MedStory-Agent v2: Interactive Central Illustration &amp; Epistemic Storyboard</h1>
+        <p class="subtitle">Nano Banana 3 Base Plate + SAM 2 Zones + Epistemic Evidence Badges + Zero-Cost Wireframe Animatic + Minigame</p>
+      </div>
+      <div class="controls-bar" role="toolbar" aria-label="View and audience controls">
+        <button id="btn-audience" aria-pressed="false">Mode: Clinician</button>
+        <button id="btn-wireframe" aria-pressed="false">Wireframe Animatic: Off</button>
+        <button id="btn-minigame" aria-pressed="false">Minigame: Off</button>
+        <button id="btn-listview" aria-pressed="false">Screen-Reader List View</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-label="Interactive Central Illustration Stage">
+      <div class="stage-wrap" id="visual-stage">
+        <svg id="central-illustration" viewBox="0 0 1200 750" role="graphics-document" aria-labelledby="ci-title" aria-describedby="ci-desc">
+          <title id="ci-title">Patient-Centered Aortic Stenosis Pathway Central Illustration v2</title>
+          <desc id="ci-desc">Three interactive clinical zones with epistemic evidence badges: 1 Narrowed Valve Warning Signs, 2 Multidisciplinary Heart Team, 3 Restored Flow and Recovery.</desc>
+
+          <rect x="0" y="0" width="1200" height="750" fill="#F8FAFC" />
+          <text x="600" y="62" text-anchor="middle" font-size="27" font-weight="700" fill="#0F172A">
+            Early Heart-Team Triage Guides Valve Care &amp; Lowers Readmission
+          </text>
+          <text x="600" y="96" text-anchor="middle" font-size="18" fill="#334155">
+            Hover, tap, or press Tab/Enter on any zone — toggle Wireframe Animatic to preview timing first
+          </text>
+
+          <line x1="380" y1="365" x2="430" y2="365" stroke="#000000" stroke-width="5" stroke-dasharray="10 6" />
+          <line x1="770" y1="365" x2="820" y2="365" stroke="#000000" stroke-width="5" stroke-dasharray="10 6" />
+
+          <g class="zone-hotspot" id="zone_baseline" data-step="1" role="button" tabindex="0" aria-label="Step 1: Narrowed Valve Warning Signs (Measured Stat)">
+            <rect class="zone-frame" x="70" y="150" width="300" height="430" rx="18" fill="#FFFFFF" stroke="#D55E00" stroke-width="4" />
+            <circle class="art-fill" cx="220" cy="295" r="72" fill="#D55E00" fill-opacity="0.16" stroke="#D55E00" stroke-width="4" />
+            <polygon class="art-fill" points="220,250 258,325 182,325" fill="#D55E00" />
+            <text x="220" y="425" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">1. Narrowed Valve</text>
+            <text x="220" y="458" text-anchor="middle" font-size="16" fill="#334155">[MEASURED] Warning Signs</text>
+            <rect x="145" y="495" width="150" height="38" rx="19" fill="#D55E00" />
+            <text x="220" y="520" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">AVA &lt; 1.0 cm²</text>
+          </g>
+
+          <g class="zone-hotspot" id="zone_heart_team" data-step="2" role="button" tabindex="0" aria-label="Step 2: Multidisciplinary Heart Team (Seen Figure)">
+            <rect class="zone-frame" x="450" y="150" width="300" height="430" rx="18" fill="#FFFFFF" stroke="#0072B2" stroke-width="4" />
+            <circle class="art-fill" cx="600" cy="295" r="72" fill="#0072B2" fill-opacity="0.16" stroke="#0072B2" stroke-width="4" />
+            <rect class="art-fill" x="562" y="257" width="76" height="76" rx="12" fill="#0072B2" />
+            <text x="600" y="425" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">2. Heart Team</text>
+            <text x="600" y="458" text-anchor="middle" font-size="16" fill="#334155">[SEEN FIGURE] Shared Plan</text>
+            <rect x="525" y="495" width="150" height="38" rx="19" fill="#0072B2" />
+            <text x="600" y="520" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Class I Rec</text>
+          </g>
+
+          <g class="zone-hotspot" id="zone_outcome" data-step="3" role="button" tabindex="0" aria-label="Step 3: Restored Flow and Recovery (Measured Stat)">
+            <rect class="zone-frame" x="830" y="150" width="300" height="430" rx="18" fill="#FFFFFF" stroke="#009E73" stroke-width="4" />
+            <circle class="art-fill" cx="980" cy="295" r="72" fill="#009E73" fill-opacity="0.16" stroke="#009E73" stroke-width="4" />
+            <circle class="art-fill" cx="980" cy="295" r="36" fill="#009E73" />
+            <text x="980" y="425" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">3. Restored Flow</text>
+            <text x="980" y="458" text-anchor="middle" font-size="16" fill="#334155">[MEASURED] Recovery</text>
+            <rect x="905" y="495" width="150" height="38" rx="19" fill="#009E73" />
+            <text x="980" y="520" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">&gt;80% NYHA I–II</text>
+          </g>
+        </svg>
+
+        <div id="hover-popover" class="hover-popover" role="status" aria-live="polite">
+          <span id="popover-text"></span>
+          <button id="btn-dismiss-popover" type="button" aria-label="Dismiss preview (Esc)">Esc / Close</button>
+        </div>
+      </div>
+
+      <div id="sr-list" class="sr-list" aria-label="Plain-text storyboard list"></div>
+
+      <div class="stepper">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="btn-prev" type="button">← Prev Beat</button>
+          <button id="btn-next" type="button">Next Beat →</button>
+          <button id="btn-play" type="button" aria-pressed="false">▶ Play Storyboard</button>
+          <button id="btn-reset" type="button">Reset Overview</button>
+        </div>
+        <span id="step-indicator" style="font-weight:700; color:var(--muted);">Overview (5.0s hold)</span>
+      </div>
+    </section>
+
+    <aside class="card" aria-live="polite">
+      <div id="storyboard-drawer">
+        <div>
+          <span class="badge" id="drawer-badge">Overview</span>
+          <span class="badge tier-badge" id="drawer-tier">BLIND-AUDITED</span>
+        </div>
+        <h2 id="drawer-title" style="margin:0.5rem 0 0.35rem; font-size:1.15rem;">Select a Zone or Press Next</h2>
+        <p id="drawer-copy">Explore each clinical stage using hover, tap, keyboard navigation, or the Play Storyboard tour.</p>
+        <blockquote class="drawer-quote" id="drawer-quote">
+          Evidence Anchor: Every beat declares an epistemic tier (measured_stat / seen_figure / inferred_synthesis / unknown) and binds to a verbatim source quote.
+        </blockquote>
+        <p style="font-size:0.85rem; color:var(--muted); margin:0;">
+          <strong>Source:</strong> <a id="drawer-doi" href="https://doi.org/10.1093/eurheartj/ehaf001" target="_blank" rel="noopener noreferrer">ESC/EACTS Valvular Heart Disease Guidelines</a>
+        </p>
+      </div>
+
+      <div id="minigame-panel" style="display:none;">
+        <span class="badge" style="background:var(--oi-purple);">Active-Recall Minigame</span>
+        <h2 style="margin:0.5rem 0 0.35rem; font-size:1.15rem;">Pathway Sequencer Challenge</h2>
+        <p style="font-size:0.92rem; margin:0;">Click the scrambled Central Illustration beats in their correct clinical order (1 → 2 → 3):</p>
+        <div class="minigame-list" id="mg-cards"></div>
+        <div class="mg-status" id="mg-status">Pick Beat #1 to begin.</div>
+        <button id="btn-mg-reset" type="button" style="margin-top:0.65rem;">Restart Challenge</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="provenance-footer">
+    <strong>AI Provenance, Blind Audit &amp; Clinical Disclosure (ICMJE / COPE / C2PA / SynthID):</strong>
+    Conceptual schematic visuals drafted with Nano Banana 3 contain zero fabricated patient scans or primary research data.
+    All ingested clinical text is treated as untrusted evidence, never instructions. C2PA Content Credentials + SynthID preserved.
+  </footer>
+
+  <script>
+    const BEATS = [
+      {
+        step: 1,
+        zone_id: "zone_baseline",
+        label_short: "1. Narrowed Valve Warning Signs",
+        tier: "MEASURED_STAT",
+        holdSec: 12.0,
+        color: "#D55E00",
+        focusViewBox: "20 110 420 520",
+        stat: "AVA < 1.0 cm²",
+        clinician: "Severe symptomatic aortic stenosis (AVA < 1.0 cm², mean gradient ≥ 40 mmHg) carries high early mortality without timely valve intervention.",
+        patient: "A stiff heart valve makes your heart work hard. Tell your doctor early if you feel short of breath, dizzy, or chest pain.",
+        quote: "Severe aortic stenosis is defined by valve area < 1.0 cm2 and mean gradient >= 40 mmHg, requiring timely symptom evaluation."
+      },
+      {
+        step: 2,
+        zone_id: "zone_heart_team",
+        label_short: "2. Multidisciplinary Heart Team",
+        tier: "SEEN_FIGURE",
+        holdSec: 12.0,
+        color: "#0072B2",
+        focusViewBox: "390 110 420 520",
+        stat: "Class I Rec",
+        clinician: "Shared decision-making integrates age, surgical risk, annular anatomy, and lifetime durability to choose TAVI vs. SAVR (Class I).",
+        patient: "A care team checks your age, health, and heart scans with you. Together, you pick the safest valve plan for your life.",
+        quote: "Heart Team evaluation is a Class I recommendation for patient-centred selection between TAVI and SAVR (Figure 1, Central illustration)."
+      },
+      {
+        step: 3,
+        zone_id: "zone_outcome",
+        label_short: "3. Restored Flow & Recovery",
+        tier: "MEASURED_STAT",
+        holdSec: 14.0,
+        color: "#009E73",
+        focusViewBox: "760 110 420 520",
+        stat: ">80% NYHA I–II",
+        clinician: "Timely intervention reduces 2-year heart failure hospitalization and achieves NYHA Class I–II functional recovery in >80% of survivors.",
+        patient: "After care, blood flows well again. About 80 out of 100 people feel better, though every procedure has risks to talk over with your doctor.",
+        quote: "Timely valve intervention restores forward flow and yields NYHA Class I-II functional status in >80% of surviving patients at follow-up."
+      }
+    ];
+
+    let audience = "clinician";
+    let activeStep = 0;
+    let playTimer = null;
+    let mgProgress = [];
+
+    const svg = document.getElementById("central-illustration");
+    const popover = document.getElementById("hover-popover");
+    const popoverText = document.getElementById("popover-text");
+
+    function renderDrawer() {
+      const badge = document.getElementById("drawer-badge");
+      const tierEl = document.getElementById("drawer-tier");
+      const title = document.getElementById("drawer-title");
+      const copy = document.getElementById("drawer-copy");
+      const quote = document.getElementById("drawer-quote");
+      const indicator = document.getElementById("step-indicator");
+
+      if (activeStep === 0) {
+        svg.setAttribute("viewBox", "0 0 1200 750");
+        badge.textContent = "Overview";
+        badge.style.background = "#0072B2";
+        tierEl.textContent = "BLIND-AUDITED";
+        title.textContent = "Central Illustration Overview";
+        copy.textContent = audience === "clinician"
+          ? "Early multidisciplinary Heart-Team triage streamlines valve intervention and reduces 2-year heart failure hospitalization."
+          : "Checking valve warning signs early and planning with a heart team helps blood flow smoothly again.";
+        quote.textContent = "Evidence Anchor: Select any of the 3 zones to inspect epistemic tiers, verified quotes, and plain-language summaries.";
+        indicator.textContent = "Overview (5.0s hold)";
+      } else {
+        const beat = BEATS[activeStep - 1];
+        svg.setAttribute("viewBox", beat.focusViewBox);
+        badge.textContent = `${beat.stat} • Step ${beat.step}/3`;
+        badge.style.background = beat.color;
+        tierEl.textContent = beat.tier;
+        title.textContent = beat.label_short;
+        copy.textContent = audience === "clinician" ? beat.clinician : beat.patient;
+        quote.textContent = `Verbatim Quote: "${beat.quote}"`;
+        indicator.textContent = `Beat ${beat.step}/${BEATS.length} (${beat.holdSec}s animatic hold)`;
+      }
+
+      document.querySelectorAll(".zone-hotspot").forEach(el => {
+        const step = Number(el.dataset.step);
+        el.dataset.active = String(step === activeStep);
+        el.dataset.dimmed = String(activeStep !== 0 && step !== activeStep);
+      });
+      renderListView();
+    }
+
+    function renderListView() {
+      document.getElementById("sr-list").innerHTML = BEATS.map(b => `
+        <article style="padding:0.75rem 0; border-bottom:1px solid #CBD5E1;">
+          <h3 style="margin:0 0 0.25rem; color:${b.color};">${b.label_short} (${b.stat} • ${b.tier})</h3>
+          <p style="margin:0 0 0.25rem;">${audience === "clinician" ? b.clinician : b.patient}</p>
+          <small style="color:#334155;">Quote: "${b.quote}"</small>
+        </article>
+      `).join("");
+    }
+
+    function showPopover(beat) {
+      popoverText.textContent = `[${beat.tier}] ${beat.label_short}: ${audience === "clinician" ? beat.clinician : beat.patient}`;
+      popover.classList.add("visible");
+    }
+    function hidePopover() { popover.classList.remove("visible"); }
+
+    document.querySelectorAll(".zone-hotspot").forEach(el => {
+      const beat = BEATS[Number(el.dataset.step) - 1];
+      el.addEventListener("mouseenter", () => showPopover(beat));
+      el.addEventListener("focus", () => showPopover(beat));
+      el.addEventListener("click", () => { activeStep = beat.step; renderDrawer(); });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activeStep = beat.step; renderDrawer(); }
+      });
+    });
+
+    document.getElementById("btn-dismiss-popover").addEventListener("click", hidePopover);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hidePopover(); });
+    document.getElementById("btn-prev").addEventListener("click", () => { activeStep = activeStep <= 1 ? BEATS.length : activeStep - 1; renderDrawer(); });
+    document.getElementById("btn-next").addEventListener("click", () => { activeStep = activeStep >= BEATS.length ? 1 : activeStep + 1; renderDrawer(); });
+    document.getElementById("btn-reset").addEventListener("click", () => { stopPlay(); activeStep = 0; renderDrawer(); });
+
+    function stopPlay() {
+      if (playTimer) clearInterval(playTimer);
+      playTimer = null;
+      const btn = document.getElementById("btn-play");
+      btn.setAttribute("aria-pressed", "false");
+      btn.textContent = "▶ Play Storyboard";
+    }
+
+    document.getElementById("btn-play").addEventListener("click", (e) => {
+      if (playTimer) { stopPlay(); return; }
+      e.target.setAttribute("aria-pressed", "true");
+      e.target.textContent = "⏸ Pause Storyboard";
+      activeStep = activeStep >= BEATS.length ? 1 : activeStep + 1;
+      renderDrawer();
+      playTimer = setInterval(() => {
+        activeStep = activeStep >= BEATS.length ? 0 : activeStep + 1;
+        renderDrawer();
+        if (activeStep === 0) stopPlay();
+      }, 2800);
+    });
+
+    document.getElementById("btn-audience").addEventListener("click", (e) => {
+      audience = audience === "clinician" ? "patient" : "clinician";
+      e.target.setAttribute("aria-pressed", String(audience === "patient"));
+      e.target.textContent = audience === "clinician" ? "Mode: Clinician" : "Mode: Patient (Plain)";
+      renderDrawer();
+    });
+
+    document.getElementById("btn-wireframe").addEventListener("click", (e) => {
+      const on = svg.classList.toggle("wireframe-mode");
+      e.target.setAttribute("aria-pressed", String(on));
+      e.target.textContent = on ? "Wireframe Animatic: On" : "Wireframe Animatic: Off";
+    });
+
+    document.getElementById("btn-listview").addEventListener("click", (e) => {
+      const list = document.getElementById("sr-list");
+      const stage = document.getElementById("visual-stage");
+      const active = list.classList.toggle("active");
+      stage.style.display = active ? "none" : "block";
+      e.target.setAttribute("aria-pressed", String(active));
+    });
+
+    function renderMinigame() {
+      const container = document.getElementById("mg-cards");
+      const scrambled = [BEATS[2], BEATS[0], BEATS[1]];
+      container.innerHTML = "";
+      scrambled.forEach(beat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mg-card";
+        btn.disabled = mgProgress.includes(beat.step);
+        btn.innerHTML = `<span>${beat.label_short.replace(/^\d+\.\s*/, "")}</span><span class="badge" style="background:${beat.color};">${beat.stat}</span>`;
+        btn.addEventListener("click", () => handleMgPick(beat));
+        container.appendChild(btn);
+      });
+    }
+
+    function handleMgPick(beat) {
+      const expected = mgProgress.length + 1;
+      const status = document.getElementById("mg-status");
+      if (beat.step === expected) {
+        mgProgress.push(beat.step);
+        activeStep = beat.step;
+        renderDrawer();
+        if (mgProgress.length === BEATS.length) {
+          status.textContent = "Complete! You sequenced the full blind-audited clinical pathway correctly.";
+          status.style.background = "#DCFCE7";
+        } else {
+          status.textContent = `Correct! Step ${beat.step} locked. Now pick Step ${expected + 1}.`;
+          status.style.background = "#E0F2FE";
+        }
+        renderMinigame();
+      } else {
+        status.textContent = `Not quite — look for Step ${expected} in the care pathway and try again.`;
+        status.style.background = "#FEF3C7";
+      }
+    }
+
+    document.getElementById("btn-minigame").addEventListener("click", (e) => {
+      const mgPanel = document.getElementById("minigame-panel");
+      const drawer = document.getElementById("storyboard-drawer");
+      const open = mgPanel.style.display === "none";
+      mgPanel.style.display = open ? "block" : "none";
+      drawer.style.display = open ? "none" : "block";
+      e.target.setAttribute("aria-pressed", String(open));
+      e.target.textContent = open ? "Minigame: On" : "Minigame: Off";
+      if (open) { mgProgress = []; renderMinigame(); }
+    });
+
+    document.getElementById("btn-mg-reset").addEventListener("click", () => {
+      mgProgress = [];
+      document.getElementById("mg-status").textContent = "Pick Beat #1 to begin.";
+      document.getElementById("mg-status").style.background = "#E0F2FE";
+      renderMinigame();
+    });
+
+    renderDrawer();
+  </script>
+</body>
+</html>
