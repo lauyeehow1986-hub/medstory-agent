@@ -45,8 +45,8 @@ def test_release_metadata_versions_and_roadmap_consistent():
 
     assert "your-org" not in json.dumps(srv)
     assert "your-org" not in readme
-    assert srv["version"] == srv["packages"][0]["version"] == pkg["version"] == "0.7.1"
-    assert 'version = "0.7.1"' in pyproject
+    assert srv["version"] == srv["packages"][0]["version"] == pkg["version"] == "0.8.0"
+    assert 'version = "0.8.0"' in pyproject
     assert "https://raw.githubusercontent.com/lauyeehow1986-hub/medstory-agent/main/docs/assets/preview-storyboard.png" in readme
     assert "https://raw.githubusercontent.com/lauyeehow1986-hub/medstory-agent/main/docs/assets/preview-handout.png" in readme
     assert "](docs/" not in readme

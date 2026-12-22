@@ -1545,8 +1545,12 @@ if _HAS_FASTMCP:
         mcp.tool()(fn)
 
 
-if __name__ == "__main__":
+def main() -> None:
     if _HAS_FASTMCP:
         mcp.run()
     else:
         print(json.dumps(medstory_doctor(check_reav_bridge=True, check_hyperframes_stack=True), indent=2))
+
+
+if __name__ == "__main__":
+    main()

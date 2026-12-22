@@ -2,6 +2,11 @@
 
 All notable changes to `medstory-agent` are documented in this file.
 
+## [0.8.0] — MedStory v3 Studio MCP, Local HyperFrames & SPRINT Showcase
+- **New `medstory-studio-mcp` Entry Point (`mcp_server/medstory_mcp_server.py`, 17 Tools):** Exposed as a first-class console script (`uvx --from medstory-agent medstory-studio-mcp`) alongside `medstory-mcp` (`20` tools), bundling `.agents/skills` inside the wheel/sdist and requiring `pillow>=10.0.0`. Covers `medstory_doctor`, `audit_static_repo_security`, EQUATOR epistemic claim validation, blind clinical re-audits, `verify_visual_finish`, zero-cost wireframe animatics & `clinical_teardown.md`, Nano Banana 3 prompt packs, 3 minigame blueprints, local HyperFrames video manifests, Edge TTS/WebVTT planning, and Whisper caption safety auditing.
+- **HTML5-Safe WebVTT Escaping & SVG Headline Wrapping:** Escapes `&`, `<`, and `>` inside generated WebVTT cue text (`P&lt;0.001`) so Chromium `<track>` overlays never truncate clinical comparisons while preserving visible-length checks (`html.unescape`) for the 42-char WCAG cue limit (`test_14_webvtt_escapes_angle_brackets_for_html5_track_safety`). Added 2-line `<tspan>` SVG headline wrapping and mobile `375×812` `<select>` flex wrapping in the Studio.
+- **Live GitHub Pages SPRINT Showcase (`PMID 26551272`):** Published the SPRINT Trial v3 Central Illustration case (`?case=sprint`), strict-CSP `PREVIEW SETTINGS` Studio (`preview.html`), optimized 2×2 filmstrip, and playable 36s `1920×1080` local HyperFrames MP4 + audited WebVTT captions with HTTP `206` byte-range test server support.
+
 ## [0.7.1] — PyPI README Rendering & Project URLs
 - Replaced relative image and documentation URLs in `README.md` with absolute GitHub URLs (`raw.githubusercontent.com` / `github.com/.../blob/main/...`) so screenshots and links render cleanly on PyPI.
 - Added `[project.urls]` (`Homepage`, `Repository`, `Documentation`, `Issues`, `Changelog`) in `pyproject.toml`.

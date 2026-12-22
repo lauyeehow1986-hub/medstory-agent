@@ -21,7 +21,7 @@
 
 Patients and caregivers routinely encounter paywalled journal jargon, misleading health headlines, relative-risk exaggeration, and mixed lab unit standards (`mg/dL` vs. `mmol/L`), while clinicians have little time to re-author patient handouts in multiple languages. Letting a raw LLM summarize a paper from scratch risks silent arithmetic errors, dropped side-effect context, unreadable walls of text, and dangerous `STOP` ↔ `CONTINUE` translation flips.
 
-MedStory applies a strict **Fat-MCP + Thin-Skill** contract: **AI handles narrative clarity, never arithmetic or raw layout HTML**. Every ARR/RRR/NNT calculation, Hazard Ratio/Odds Ratio-to-absolute-risk conversion, Year 1/3/5 projection, 14-analyte lab conversion, MCID gauge, USP pictogram SVG, ISO QR code, readability gate, and blind back-translation polarity check executes deterministically inside typed `medstory-mcp` tools (`v0.7.1`).
+MedStory applies a strict **Fat-MCP + Thin-Skill** contract: **AI handles narrative clarity, never arithmetic or raw layout HTML**. Every ARR/RRR/NNT calculation, Hazard Ratio/Odds Ratio-to-absolute-risk conversion, Year 1/3/5 projection, 14-analyte lab conversion, MCID gauge, USP pictogram SVG, ISO QR code, readability gate, and blind back-translation polarity check executes deterministically inside typed `medstory-mcp` tools (`v0.8.0`), complemented by the 17-tool `medstory-studio-mcp` server for Central Illustrations, visual-finish verification, local HyperFrames bundles, and Whisper caption safety auditing.
 
 ---
 
@@ -40,7 +40,9 @@ Explore the **[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/
 
 ---
 
-## Key Capabilities (v0.7.1)
+## Key Capabilities (v0.8.0)
+
+- **Central Illustration, Minigame & Local HyperFrames Studio (`medstory-studio-mcp` · 17 Tools):** Adds `medstory-studio-mcp` (`mcp_server/medstory_mcp_server.py`) for EQUATOR epistemic claim validation, blind clinical re-audits, prompt-injection defense, `verify_visual_finish` (`Pillow`), zero-cost SVG wireframe animatics + `clinical_teardown.md`, Nano Banana 3 prompt packs, 3 active-recall minigames, local HyperFrames video manifests, Edge TTS/WebVTT planning (HTML5 `<`/`>`-escaped), and Whisper caption numeric-grounding gates. Explore the live **[SPRINT v3 Studio →](https://lauyeehow1986-hub.github.io/medstory-agent/central-illustration-studio/index.html?case=sprint)** and **[PREVIEW SETTINGS + 1080p MP4 Player →](https://lauyeehow1986-hub.github.io/medstory-agent/central-illustration-studio/preview.html)**.
 
 - **Storyboard-First Dual-Output (`PanelBeat` + `scripts/render_storyboard_video.mjs`):** Unified learner-paced **Interactive Kinetic Storyboard Stage** (12–16 `PanelBeat`s bound to `ClinicalStoryIR` mechanism SVGs, cohort spotlights, 100-person icon arrays, harms/GRADE meters, and action panels; script-scaled captions `zh-Hans <= 9 CPS`, `en`/`ms`/`ar` `<= 20 CPS`; `<bdi>` RTL numeric isolation) paired with a collapsed secondary **"Watch, Download, or Share Video"** MP4 drawer compiled from the exact same DOM/SVG frames (`--profile=gentle|reduced`, `--aspect=16:9|9:16`, FFmpeg `loudnorm` CRF 26, lazy SW `RUNTIME_VIDEO_URLS` `206` Range caching).
 - **Zero-CDN Offline PWA & Multi-Locale QR Handouts:** Strict air-gapped Content Security Policy (`default-src 'self'`), lean `<300 KB` Service Worker core precache (`sw.js`), pure-Python ISO/IEC 18004 QR SVG encoder, CSP-safe `handout.js`, and per-locale `handout_{locale}.html`.
@@ -54,6 +56,7 @@ Explore the **[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/
 ### Option A — Run Anywhere via `uvx` (No Clone Required)
 ```bash
 uvx --from medstory-agent medstory-mcp
+uvx --from medstory-agent medstory-studio-mcp
 ```
 Ready-to-use client configs are included for Antigravity IDE (`.agents/mcp.json`), Gemini CLI (`.gemini/settings.json`), Claude Code (`.mcp.json`), Cursor (`.cursor/mcp.json`), VS Code (`.vscode/mcp.json`), and FastMCP CLI (`fastmcp.json`).
 

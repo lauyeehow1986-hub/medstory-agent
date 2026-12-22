@@ -3,7 +3,7 @@
   "name": "io.github.lauyeehow1986-hub/medstory-mcp",
   "title": "MedStory Patient Data Storytelling",
   "description": "Turn PubMed, PDFs, or health news into WCAG 2.2, dyslexia-friendly, multilingual patient stories.",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "repository": {
     "url": "https://github.com/lauyeehow1986-hub/medstory-agent",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "pypi",
       "identifier": "medstory-agent",
-      "version": "0.7.1",
+      "version": "0.8.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "medstory-agent"
-version = "0.7.1"
-description = "Fat-MCP + Thin-Skill medical publication data storytelling platform (Storyboard-First PanelBeat, 20 MCP tools, 6 Agent Skills, WCAG 2.2 AA, Zero-CDN Offline PWA, Clinic QR Handout)"
+version = "0.8.0"
+description = "Fat-MCP + Thin-Skill medical storytelling platform (37 tools across medstory-mcp & medstory-studio-mcp, Central Illustration Studio, local HyperFrames/Whisper safety, WCAG 2.2 AA, Zero-CDN PWA)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.12"
@@ -44,6 +44,7 @@ Changelog = "https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/CHANG
 [project.scripts]
 medstory = "mcp_server.cli:cli_main"
 medstory-mcp = "mcp_server.server:main"
+medstory-studio-mcp = "mcp_server.medstory_mcp_server:main"
 medstory-preflight = "mcp_server.tools.preflight:cli_main"
 medstory-review = "mcp_server.tools.clinician_review:cli_main"
 
@@ -57,11 +58,13 @@ artifacts = [
 
 [tool.hatch.build.targets.wheel.force-include]
 "skills" = "mcp_server/bundled_skills"
+".agents/skills" = "mcp_server/bundled_studio_skills"
 
 [tool.hatch.build.targets.sdist]
 include = [
     "mcp_server/**",
     "skills/**",
+    ".agents/skills/**",
     "tests/**",
     "evals/**",
     "examples/**",
