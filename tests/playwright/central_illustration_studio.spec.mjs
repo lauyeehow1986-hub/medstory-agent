@@ -13,6 +13,8 @@ const MIME = {
   ".md": "text/plain; charset=utf-8",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
 };
 
 function startStaticServer() {
@@ -27,7 +29,29 @@ function startStaticServer() {
         return;
       }
       const ext = path.extname(filePath).toLowerCase();
-      res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
+      const mime = MIME[ext] || "application/octet-stream";
+      const stat = fs.statSync(filePath);
+      const range = req.headers.range;
+      if (range && ext === ".mp4") {
+        const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+        if (m) {
+          const start = m[1] ? Number(m[1]) : 0;
+          const end = m[2] ? Number(m[2]) : stat.size - 1;
+          res.writeHead(206, {
+            "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+            "Accept-Ranges": "bytes",
+            "Content-Length": end - start + 1,
+            "Content-Type": mime,
+          });
+          fs.createReadStream(filePath, { start, end }).pipe(res);
+          return;
+        }
+      }
+      res.writeHead(200, {
+        "Content-Type": mime,
+        "Content-Length": stat.size,
+        "Accept-Ranges": ext === ".mp4" ? "bytes" : "none",
+      });
       fs.createReadStream(filePath).pipe(res);
     });
     server.listen(0, "127.0.0.1", () => {
@@ -164,25 +188,27 @@ test.describe("MedStory v2 Central Illustration & Minigame Studio", () => {
     });
 
     const sprintUrl = serverInfo.url.replace("index.html", "index.html?case=sprint");
-    await page.goto(sprintUrl, { waitUntil: "networkidle" });
+    await page.goto(sprintUrl, { waitUntil: "load" });
     await expect(page.locator("#case-select")).toHaveValue("sprint");
     await expect(page.locator("#zone_risk_safety")).toBeVisible();
     await expect(page.locator("#svg-headline tspan")).toHaveCount(2);
 
     await page.locator("#gov-tab-reav").click();
     await expect(page.locator("#gov-panel-reav")).toContainText("Whisper Caption Safety Gate");
+    await expect(page.locator("#gov-panel-reav video")).toBeVisible();
     await expect(page.locator("#gov-panel-reav img")).toBeVisible();
 
     let axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(axe.violations, JSON.stringify(axe.violations)).toEqual([]);
 
     const previewUrl = serverInfo.url.replace("index.html", "preview.html");
-    await page.goto(previewUrl, { waitUntil: "networkidle" });
+    await page.goto(previewUrl, { waitUntil: "load" });
     await page.locator("#font-serif").click();
     await page.locator("#ratio-169").click();
     await page.locator("#next-beat").click();
     await expect(page.locator("#beat-title")).toContainText("Fewer Heart Events");
     await expect(page.locator("#cmd-box")).toContainText("--resolution landscape");
+    await expect(page.locator("#hf-video")).toBeVisible();
 
     axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(axe.violations, JSON.stringify(axe.violations)).toEqual([]);

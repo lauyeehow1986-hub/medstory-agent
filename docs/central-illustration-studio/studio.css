@@ -495,3 +495,13 @@ button:disabled {
   margin-top: 0.5rem;
   border: 1px solid var(--border-soft);
 }
+
+.filmstrip-preview video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+  background: #0F172A;
+}

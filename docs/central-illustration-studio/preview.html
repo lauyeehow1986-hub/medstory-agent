@@ -87,6 +87,25 @@
       </div>
 
       <pre class="cmd-box" id="cmd-box">npx hyperframes render hyperframes_build/sprint_hf -o sprint_patient_9x16.mp4 --resolution portrait --fps 30</pre>
+
+      <section class="video-card" aria-labelledby="video-heading">
+        <h2 id="video-heading">Rendered Local HyperFrames Video (1920&times;1080 &middot; 30 fps &middot; 36.0s &middot; -14 LUFS)</h2>
+        <p class="sub video-sub">100% local HyperFrames v0.10.59 render with offline Windows System.Speech narration and audited WCAG 2.2 AA WebVTT captions.</p>
+        <video id="hf-video" class="hf-video" controls preload="metadata" playsinline poster="./assets/sprint_hyperframes_filmstrip.png">
+          <source src="./assets/sprint_clinical_abstract.mp4" type="video/mp4" />
+          <track kind="captions" src="./data/sprint_captions.vtt" srclang="en" label="English (Whisper-Audited)" default />
+          Your browser does not support HTML5 video playback.
+        </video>
+        <div class="beat-jump-row" role="group" aria-label="Jump to video beat">
+          <button type="button" class="btn beat-btn" data-seek="1.5" data-label="Beat 0 (0:01) — Hook &amp; Okabe-Ito Schematic">0:01 Hook</button>
+          <button type="button" class="btn beat-btn" data-seek="8.5" data-label="Beat 1 (0:08) — Systolic BP Target (-14.8 mmHg MCID)">0:08 BP Target</button>
+          <button type="button" class="btn beat-btn" data-seek="16.0" data-label="Beat 2 (0:16) — Heart Benefit (1.65% vs 2.19%/yr, HR 0.75)">0:16 Heart Benefit</button>
+          <button type="button" class="btn beat-btn" data-seek="22.0" data-label="Beat 3 (0:22) — Red Flags &amp; Safety Balance">0:22 Red Flags</button>
+          <button type="button" class="btn beat-btn" data-seek="27.5" data-label="Beat 4 (0:27) — Exclusions &amp; Shared Decision">0:27 Shared Decision</button>
+          <button type="button" class="btn beat-btn" data-seek="33.0" data-label="Beat 5 (0:33) — NIH Funding &amp; AI Disclosure">0:33 Disclosure</button>
+        </div>
+        <p class="sub status-note" id="video-status" role="status" aria-live="polite">Press play or choose a beat button to jump directly to that frame.</p>
+      </section>
     </main>
   </div>
 

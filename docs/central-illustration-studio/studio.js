@@ -458,14 +458,36 @@
       }
       reavPanel.appendChild(vgrid);
     }
-    if (cur.filmstrip) {
+    if (cur.video || cur.filmstrip) {
       const wrap = el("div", { class: "filmstrip-preview" });
-      wrap.appendChild(el("strong", null, "Verified Local HyperFrames v0.10.59 Render Filmstrip (1920×1080 · 30 fps · 36.0s · -14 LUFS)"));
-      wrap.appendChild(el("p", { class: "muted small-note" }, "Rendered locally with zero cloud credits and offline narration. Preview image shown below; raw MP4 stays local/gitignored."));
-      wrap.appendChild(el("img", {
-        src: cur.filmstrip,
-        alt: "2x2 keyframe filmstrip of the rendered SPRINT HyperFrames 1080p MP4 showing Hook, BP Target (-14.8 mmHg MCID), Heart Benefit (1.65% vs 2.19%/yr), and Red Flags"
-      }));
+      wrap.appendChild(el("strong", null, "Verified Local HyperFrames v0.10.59 Render (1920×1080 · 30 fps · 36.0s · -14 LUFS)"));
+      wrap.appendChild(el("p", { class: "muted small-note" }, "Rendered locally with zero cloud credits, offline narration, and audited WCAG 2.2 AA WebVTT captions."));
+      if (cur.video) {
+        const video = el("video", {
+          controls: "",
+          preload: "metadata",
+          playsinline: "",
+          poster: cur.filmstrip || "",
+          "aria-label": "SPRINT trial HyperFrames clinical video abstract"
+        });
+        video.appendChild(el("source", { src: cur.video, type: "video/mp4" }));
+        if (cur.captions) {
+          video.appendChild(el("track", {
+            kind: "captions",
+            src: cur.captions,
+            srclang: "en",
+            label: "English (Whisper-Audited)",
+            default: ""
+          }));
+        }
+        wrap.appendChild(video);
+      }
+      if (cur.filmstrip) {
+        wrap.appendChild(el("img", {
+          src: cur.filmstrip,
+          alt: "2x2 keyframe filmstrip of the rendered SPRINT HyperFrames 1080p MP4 showing Hook, BP Target (-14.8 mmHg MCID), Heart Benefit (1.65% vs 2.19%/yr), and Red Flags"
+        }));
+      }
       reavPanel.appendChild(wrap);
     }
     if (cur.reav) {
@@ -567,6 +589,8 @@
       const sprintArtifacts = {
         vf: sVf, journal, prompts: sPrompts, teardown: sTeardown,
         reav: sReav, hyperframes: sHyperframes, voiceover: sVoiceover, whisper: sWhisper,
+        video: "./assets/sprint_clinical_abstract.mp4",
+        captions: "./data/sprint_captions.vtt",
         filmstrip: "./assets/sprint_hyperframes_filmstrip.png"
       };
       state.artifacts = dapaArtifacts;

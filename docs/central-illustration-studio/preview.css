@@ -256,3 +256,52 @@ a:focus-visible {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.video-card {
+  width: 100%;
+  max-width: 720px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.video-card h2 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.video-sub {
+  margin-bottom: 10px;
+}
+
+.hf-video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #0F172A;
+}
+
+.beat-jump-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.beat-btn {
+  flex: 1 1 auto;
+  min-width: 44px;
+  padding: 0 12px;
+  font-size: 0.8rem;
+}
+
+.beat-btn[aria-pressed="true"] {
+  background: var(--oi-blue);
+  color: #FFFFFF;
+  border-color: var(--oi-blue);
+}

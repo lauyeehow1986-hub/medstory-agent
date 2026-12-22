@@ -82,6 +82,7 @@ def test_v3_sprint_studio_and_preview_assets():
     assert (STUDIO_DIR / "preview.js").exists()
     assert (STUDIO_DIR / "assets" / "sprint_schematic_base.png").exists()
     assert (STUDIO_DIR / "assets" / "sprint_hyperframes_filmstrip.png").exists()
+    assert (STUDIO_DIR / "assets" / "sprint_clinical_abstract.mp4").exists()
 
     preview_html = (STUDIO_DIR / "preview.html").read_text(encoding="utf-8")
     assert "Content-Security-Policy" in preview_html

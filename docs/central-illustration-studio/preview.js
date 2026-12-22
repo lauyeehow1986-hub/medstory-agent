@@ -129,4 +129,23 @@
   });
 
   render();
+
+  const videoEl = document.getElementById("hf-video");
+  const videoStatusEl = document.getElementById("video-status");
+  const beatButtons = document.querySelectorAll(".beat-btn");
+  if (videoEl && beatButtons.length) {
+    beatButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => {
+        beatButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const t = Number(btn.getAttribute("data-seek"));
+        videoEl.pause();
+        videoEl.currentTime = t;
+        if (videoStatusEl) {
+          videoStatusEl.textContent = "Frame seek: " + btn.getAttribute("data-label");
+        }
+      });
+    });
+  }
 })();
