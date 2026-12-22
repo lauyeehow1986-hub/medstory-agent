@@ -4,16 +4,16 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-0b4f8c.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/pyproject.toml)
-[![MCP Surface](https://img.shields.io/badge/FastMCP-20%20Tools%20%C2%B7%203%20Resources%20%C2%B7%206%20Skills-0b4f8c.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/mcp_server/server.py)
+[![MCP Surface](https://img.shields.io/badge/FastMCP-37%20Tools%20%C2%B7%203%20Resources%20%C2%B7%2010%20Skills-0b4f8c.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/mcp_server/server.py)
 [![Clinical Safety Evals](https://img.shields.io/badge/Safety%20Evals-20%2F20%20Passing-157347.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/evals/run_eval_harness.py)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2%20AA-0%20axe%20violations-157347.svg)](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/tests/playwright/a11y.spec.mjs)
 
 [![MedStory Patient Data Storytelling MCP server](https://mcprush.com/badge/medstory-patient-data-storytelling-mcp/card.svg)](https://mcprush.com/to/medstory-patient-data-storytelling-mcp?ref=badge)
 
 
-**Turn any PubMed URL, DOI, local clinical PDF, or mainstream health-news article into a zero-CDN, multilingual, dyslexia-friendly patient data story, Interactive Kinetic Storyboard, narrated MP4 explainer, and A4 clinic QR handout.**
+**Turn any PubMed URL, DOI, local clinical PDF, or mainstream health-news article into a zero-CDN, multilingual, dyslexia-friendly patient data story, Interactive Kinetic Storyboard, Central Illustration with active-recall minigames, local HyperFrames MP4 explainer, and A4 clinic QR handout.**
 
-**[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/medstory-agent/)** · **[Platform Roadmap →](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/docs/ROADMAP.md)** · **[Publishing Guide →](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/PUBLISHING.md)**
+**[Live Interactive Portal →](https://lauyeehow1986-hub.github.io/medstory-agent/)** · **[SPRINT v3 Studio →](https://lauyeehow1986-hub.github.io/medstory-agent/central-illustration-studio/index.html?case=sprint)** · **[Platform Roadmap →](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/docs/ROADMAP.md)** · **[Publishing Guide →](https://github.com/lauyeehow1986-hub/medstory-agent/blob/main/PUBLISHING.md)**
 
 ---
 
@@ -60,14 +60,14 @@ uvx --from medstory-agent medstory-studio-mcp
 ```
 Ready-to-use client configs are included for Antigravity IDE (`.agents/mcp.json`), Gemini CLI (`.gemini/settings.json`), Claude Code (`.mcp.json`), Cursor (`.cursor/mcp.json`), VS Code (`.vscode/mcp.json`), and FastMCP CLI (`fastmcp.json`).
 
-### Option B — Local Workspace, 6 Agent Skills & Pre-Flight
+### Option B — Local Workspace, 10 Agent Skills (6 Core + 4 v3 Studio) & Pre-Flight
 ```bash
 git clone https://github.com/lauyeehow1986-hub/medstory-agent.git
 cd medstory-agent
 cp .env.example .env                             # Add optional NCBI/OpenAlex keys + contact email
-./install.sh                                     # Windows PowerShell: .\install.ps1 (installs all 6 skills)
+./install.sh                                     # Windows PowerShell: .\install.ps1 (installs core skills)
 uv run medstory-preflight --live-network         # Probe runtime, manifests, 20 safety evals & 6 biomedical APIs
-npm run inspect:cli                              # Enumerate all 20 typed MCP tools over stdio JSON-RPC
+npm run inspect:cli                              # Enumerate medstory-mcp (20 tools) + pair with medstory-studio-mcp (17 tools)
 uv run python scripts/real_world_smoke.py https://pubmed.ncbi.nlm.nih.gov/31535829/
 ```
 
@@ -82,8 +82,9 @@ uv run medstory preflight --live-network
 
 ---
 
-## Architecture (`20` Tools · `3` Resources · `1` Prompt · `6` Skills)
+## Architecture (`37` Tools · `3` Resources · `1` Prompt · `10` Skills)
 
+### 1. Core Storytelling Server (`medstory-mcp` — 20 Tools)
 ```text
 PubMed / PDF / News ──▶ ingest_medical_source / ingest_local_pdf + find_higher_level_evidence
                     ──▶ convert_hr_or_to_absolute_risk / compute_clinical_risk_and_units / project_time_horizons / MCID
@@ -93,9 +94,22 @@ PubMed / PDF / News ──▶ ingest_medical_source / ingest_local_pdf + find_hi
                     ──▶ compile_medstory_bundle(offline_mode=True) ──▶ verify_wcag_and_fidelity_gate + Playwright axe-core
 ```
 
+### 2. Central Illustration & Video-Abstract Studio Server (`medstory-studio-mcp` — 17 Tools)
+```text
+Preflight / Safety  ──▶ medstory_doctor + audit_static_repo_security
+                    ──▶ validate_clinical_claims (EQUATOR + epistemic tiers) + assess_readability_and_cognitive_load
+                    ──▶ check_journal_central_illustration_spec + generate_wireframe_animatic_and_teardown
+                    ──▶ build_nanobanana3_prompt_pack + verify_visual_finish (Pillow Okabe-Ito / whitespace)
+                    ──▶ run_blind_clinical_audit + validate_storyboard_json + audit_wcag_and_okabe_ito
+                    ──▶ generate_minigame_blueprint (3 modes) + generate_ai_disclosure_and_provenance
+                    ──▶ build_hyperframes_video_bundle + build_local_voiceover_and_webvtt_plan
+                    ──▶ audit_whisper_captions_against_storyboard + build_reav_video_abstract_recipe
+```
+
 - **MCP Resources:** `medstory://schemas/unit-factors`, `medstory://catalog/pictograms`, `medstory://schemas/panel-beat-spec`
 - **MCP Prompt:** `medstory_from_url`
-- **Portable Skills (`skills/`):** `medstory-orchestrator`, `medstory-clinical-evidence`, `medstory-plain-easy-read`, `medstory-safe-localization`, `medstory-a11y-multimodal`, `medstory-motion-storyboard`
+- **Core Skills (`skills/`, 6):** `medstory-orchestrator`, `medstory-clinical-evidence`, `medstory-plain-easy-read`, `medstory-safe-localization`, `medstory-a11y-multimodal`, `medstory-motion-storyboard`
+- **v3 Studio & Video Skills (`.agents/skills/`, 4):** `medstory-central-illustration`, `medstory-interactive-storyboard`, `medstory-clinical-safety-auditor`, `medstory-reav-video-bridge`
 
 ---
 
